@@ -25,12 +25,12 @@ supervisor (`cron -f`, systemd, or the platform scheduler) so the daemon stays
 alive. If the platform collects scheduler logs, replace the redirections in the
 crontab so output goes to stdout instead.
 
-## Free deployment: Render web + Neon Postgres + GitHub Actions
+## Free deployment: Render web + Neon Postgres + self-hosted GitHub runner
 
 Render's own cron jobs are paid and Render Postgres expires after 30 days. To
 stay free permanently, use **Neon** for Postgres, Render's free web service for
-the app, and GitHub Actions for scheduling. No code changes are needed: all
-three only share the same `DATABASE_URL`.
+the app, and a **self-hosted GitHub Actions runner on your Windows PC** for
+scheduling.
 
 Neon's Free plan is permanent, needs no credit card, and does not pause for
 inactivity. It includes 1 GB storage and 100 CU-hours per project per month —
@@ -40,8 +40,12 @@ of inactivity. CockroachDB is no longer permanently free for new signups.
 Use Neon's **pooled connection string** as `DATABASE_URL` for both the Render
 web service and the GitHub secret.
 
+GitHub-hosted runners and Render's datacenter IPs cannot reliably connect to
+`api.data.gov.in`. Your local Windows PC can, so
 [`.github/workflows/scheduled-jobs.yml`](../.github/workflows/scheduled-jobs.yml)
-runs the commands from GitHub Actions against that same database.
+uses `runs-on: [self-hosted, windows]`. The runner checks out the repo, installs
+the pinned dependencies, and runs the same management commands against the same
+Neon `DATABASE_URL`.
 
 GitHub Actions schedules are **UTC**:
 
@@ -50,6 +54,8 @@ GitHub Actions schedules are **UTC**:
 | Price sync | `45 7,19 * * *` | 13:15 and 01:15 | `python manage.py sync_prices --limit 5000` |
 | Expire listings | `0 21 * * *` | 02:30 | `python manage.py expire_listings` |
 
+### GitHub secrets
+
 Create these repository secrets in GitHub (**Settings → Secrets and variables
 → Actions → New repository secret**):
 
@@ -57,18 +63,38 @@ Create these repository secrets in GitHub (**Settings → Secrets and variables
 |---|---|
 | `DATABASE_URL` | Neon **pooled connection string** |
 | `SECRET_KEY` | Long random Django key (not `change-me`) |
-| `ALLOWED_HOSTS` | Your Render hostname, e.g. `mandilink.onrender.com` |
-| `CSRF_TRUSTED_ORIGINS` | `https://mandilink.onrender.com` |
+| `ALLOWED_HOSTS` | Your Render hostname, e.g. `mandilink-ejti.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://mandilink-ejti.onrender.com` |
 | `DATA_GOV_API_KEY` | Your data.gov.in API key |
 
-The workflow uses `PGSSLMODE=require` and `HEALTH_MAX_SYNC_AGE_HOURS=30`.
-GitHub Actions free minutes are sufficient for two short jobs per day. The
-workflow can also be run manually from **Actions → Scheduled jobs → Run
-workflow**.
+Remove any old `RENDER_URL` or `SYNC_TOKEN` secrets: the self-hosted workflow
+does not use them.
 
-To switch from Render Postgres to Neon later, copy Neon's pooled connection
-string into the Render `DATABASE_URL` variable and the GitHub `DATABASE_URL`
-secret, then redeploy. The web service entrypoint runs migrations on startup.
+### Install the Windows runner
+
+1. Open **Settings → Actions → Runners → New self-hosted runner → Windows**.
+2. GitHub shows download and extraction commands. Run them in PowerShell from
+   a folder such as `C:\actions-runner`.
+3. Open PowerShell **as Administrator**, change to that folder, and run the
+   displayed `.\config.cmd` command. Add `--runasservice` to the end so the
+   runner starts automatically after a reboot:
+
+   ```powershell
+   .\config.cmd --url https://github.com/Anurag05656/MandiLink --token <TOKEN> --runasservice
+   ```
+
+   The token is temporary and must not be shared or committed. Accept the
+   default runner group, name and labels. The labels must include
+   `self-hosted`, `windows` and `x64`.
+4. Confirm the runner appears as **Idle** under **Settings → Actions →
+   Runners**.
+5. Keep the PC powered on, awake and online. If it is off during a scheduled
+   run, use **Actions → Scheduled jobs → Run workflow** when it is back online.
+
+The workflow uses `PGSSLMODE=require` and `HEALTH_MAX_SYNC_AGE_HOURS=30`.
+GitHub Actions free minutes are sufficient; the self-hosted runner itself is
+free. The workflow can also be run manually from **Actions → Scheduled jobs →
+Run workflow**.
 
 ## Render Blueprint (paid cron jobs)
 

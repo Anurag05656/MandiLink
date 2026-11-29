@@ -293,12 +293,15 @@ Postgres:
    `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_GOV_API_KEY`,
    `DATA_GOV_RESOURCE_ID`, `CACHE_URL`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`,
    `HEALTH_MAX_SYNC_AGE_HOURS` and the SMTP variables from `.env.example`.
-4. Add these GitHub repository secrets: `DATABASE_URL`, `SECRET_KEY`,
-   `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `DATA_GOV_API_KEY`.
+4. Add a Windows self-hosted runner under **Settings → Actions → Runners** and
+   add these GitHub repository secrets: `DATABASE_URL`, `SECRET_KEY`,
+   `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `DATA_GOV_API_KEY`. GitHub-hosted
+   runners and Render cannot reliably reach data.gov.in; the local runner can.
+   Keep that PC powered on and online for scheduled runs.
 5. [`scheduled-jobs.yml`](.github/workflows/scheduled-jobs.yml) runs
-   `sync_prices` at 13:15 and 01:15 IST and `expire_listings` at 02:30 IST.
-   Trigger it once from **Actions → Scheduled jobs → Run workflow**, then check
-   `https://<your-host>/healthz`.
+   `sync_prices` at 13:15 and 01:15 IST and `expire_listings` at 02:30 IST on
+   that runner. Trigger it once from **Actions → Scheduled jobs → Run
+   workflow**, then check `https://<your-host>/healthz`.
 
 See [`docs/scheduling.md`](docs/scheduling.md) for every value and verification
 steps.
