@@ -45,3 +45,8 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# --- Local project notes ---
+AGENTS.md
+ARCHITECTURE.md
+prompts.md
