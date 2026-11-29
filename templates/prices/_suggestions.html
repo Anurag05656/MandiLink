@@ -1,0 +1,13 @@
+{% if suggestions %}
+  <ul class="overflow-hidden rounded-xl border border-line bg-surface">
+    {% for item in suggestions %}
+      <li>
+        <a href="/prices/{{ item.slug }}/" class="flex min-h-11 items-center px-4 text-sm text-primary hover:bg-primary-soft">{{ item.name }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% elif term|length < 2 %}
+  <p class="px-1 text-sm text-muted">{% trans "Type at least 2 characters to see commodities." %}</p>
+{% else %}
+  <p class="px-1 text-sm text-muted">{% trans "No commodities found." %}</p>
+{% endif %}

@@ -1,0 +1,5 @@
+<div id="{{ bell_id|default:'notification-bell' }}"
+     hx-get="{% url 'alerts:bell' %}?bell_id={{ bell_id|default:'notification-bell'|urlencode }}&amp;next={{ request.get_full_path|urlencode }}"
+     hx-trigger="load, every 60s" hx-swap="innerHTML">
+  {% include "alerts/_bell_content.html" with bell_id=bell_id %}
+</div>

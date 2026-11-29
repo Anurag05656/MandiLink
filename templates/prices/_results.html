@@ -1,0 +1,47 @@
+{% spaceless %}{% if rows %}
+  <div class="price-table-wrap">
+    <table class="price-table">
+      <caption class="sr-only">{% with bt_var_1=page_obj.paginator.count%}{% blocktrans %}Latest mandi prices, {{ bt_var_1 }} records in total{% endblocktrans %}{% endwith %}</caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="{{ sort_headers.commodity.aria_sort }}"><a href="{% url 'explorer:explore' %}{{ sort_headers.commodity.url }}" hx-get="{% url 'explorer:explore' %}{{ sort_headers.commodity.url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center">{% trans "Commodity" %} <span aria-hidden="true">{{ sort_headers.commodity.arrow }}</span></a></th>
+          <th scope="col" aria-sort="{{ sort_headers.market.aria_sort }}"><a href="{% url 'explorer:explore' %}{{ sort_headers.market.url }}" hx-get="{% url 'explorer:explore' %}{{ sort_headers.market.url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center">{% trans "Market" %} <span aria-hidden="true">{{ sort_headers.market.arrow }}</span></a></th>
+          <th scope="col" aria-sort="{{ sort_headers.district.aria_sort }}"><a href="{% url 'explorer:explore' %}{{ sort_headers.district.url }}" hx-get="{% url 'explorer:explore' %}{{ sort_headers.district.url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center">{% trans "District" %} <span aria-hidden="true">{{ sort_headers.district.arrow }}</span></a></th>
+          <th scope="col" aria-sort="{{ sort_headers.min.aria_sort }}" class="num"><a href="{% url 'explorer:explore' %}{{ sort_headers.min.url }}" hx-get="{% url 'explorer:explore' %}{{ sort_headers.min.url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center">{% trans "Min" %} <span aria-hidden="true">{{ sort_headers.min.arrow }}</span></a></th>
+          <th scope="col" aria-sort="{{ sort_headers.modal.aria_sort }}" class="num"><a href="{% url 'explorer:explore' %}{{ sort_headers.modal.url }}" hx-get="{% url 'explorer:explore' %}{{ sort_headers.modal.url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center">{% trans "Modal" %} <span aria-hidden="true">{{ sort_headers.modal.arrow }}</span></a></th>
+          <th scope="col" aria-sort="{{ sort_headers.max.aria_sort }}" class="num"><a href="{% url 'explorer:explore' %}{{ sort_headers.max.url }}" hx-get="{% url 'explorer:explore' %}{{ sort_headers.max.url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center">{% trans "Max" %} <span aria-hidden="true">{{ sort_headers.max.arrow }}</span></a></th>
+          <th scope="col" aria-sort="{{ sort_headers.date.aria_sort }}"><a href="{% url 'explorer:explore' %}{{ sort_headers.date.url }}" hx-get="{% url 'explorer:explore' %}{{ sort_headers.date.url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center">{% trans "Date" %} <span aria-hidden="true">{{ sort_headers.date.arrow }}</span></a></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td data-label="{% trans 'Commodity' %}"><a href="/prices/{{ row.slug }}/" class="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">{{ row.commodity }}</a>{% if row.demo %}<span class="ms-2">{% include "components/badge.html" with kind='demo' label='Demo'|translate %}</span>{% endif %}</td>
+            <td data-label="{% trans 'Market' %}">{{ row.market }}</td>
+            <td data-label="{% trans 'District' %}">{{ row.district }}</td>
+            <td data-label="{% trans 'Min' %}" class="num"><span x-text="fmt({{ row.min_value|default_if_none:'null' }}, unit)">{{ row.min_price|default:'—'|inr_display }}</span></td>
+            <td data-label="{% trans 'Modal' %}" class="num"><strong><span x-text="fmt({{ row.modal_value|default_if_none:'null' }}, unit)">{{ row.modal_price|default:'—'|inr_display }}</span></strong></td>
+            <td data-label="{% trans 'Max' %}" class="num"><span x-text="fmt({{ row.max_value|default_if_none:'null' }}, unit)">{{ row.max_price|default:'—'|inr_display }}</span></td>
+            <td data-label="{% trans 'Date' %}">{{ row.date|date:"d M Y" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <nav aria-label="{% trans 'Price results pages' %}" class="mt-6 flex flex-wrap items-center justify-between gap-3">
+    {% if prev_url %}
+      <a href="{% url 'explorer:explore' %}{{ prev_url }}" hx-get="{% url 'explorer:explore' %}{{ prev_url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold hover:bg-primary-soft">{% trans "← Previous" %}</a>
+    {% else %}
+      <span class="inline-flex min-h-11 items-center px-4 text-sm text-muted">{% trans "← Previous" %}</span>
+    {% endif %}
+    <p class="text-sm text-muted">{% with bt_var_1=page_obj.number bt_var_2=page_obj.paginator.num_pages bt_var_3=page_obj.paginator.count%}{% blocktrans %}Page {{ bt_var_1 }} of {{ bt_var_2 }} · {{ bt_var_3 }} results{% endblocktrans %}{% endwith %}</p>
+    {% if next_url %}
+      <a href="{% url 'explorer:explore' %}{{ next_url }}" hx-get="{% url 'explorer:explore' %}{{ next_url }}" hx-target="#results" hx-push-url="true" class="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold hover:bg-primary-soft">{% trans "Next →" %}</a>
+    {% else %}
+      <span class="inline-flex min-h-11 items-center px-4 text-sm text-muted">{% trans "Next →" %}</span>
+    {% endif %}
+  </nav>
+{% else %}
+  {% include "components/empty_state.html" with heading='h2' title='No matching prices'|translate message='Try a different state, district, commodity or search term.'|translate action_label='Clear filters'|translate action_url='/prices/' %}
+{% endif %}{% endspaceless %}

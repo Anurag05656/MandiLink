@@ -1,0 +1,4 @@
+<option value="">{% trans "Select district" %}</option>
+{% for district in districts %}
+  <option value="{{ district }}" {% if district == selected %}selected{% endif %}>{{ district }}</option>
+{% endfor %}

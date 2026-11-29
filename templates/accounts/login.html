@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Sign in — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans 'Sign in to MandiLink to manage listings, offers and price alerts.' %}{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-md">
+    <section class="mb-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Welcome back" %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{% trans "Sign in" %}</h1>
+      <p class="mt-2 text-muted">{% trans "Use the email address you registered with." %}</p>
+    </section>
+
+    <form method="post" class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="mb-4 rounded-xl border border-line bg-cream p-4 text-sm text-down" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      {% include "accounts/_field.html" with field=form.username %}
+      {% include "accounts/_field.html" with field=form.password %}
+
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <div class="mt-6">
+        <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-base font-semibold text-white hover:bg-primary/90">
+          {% trans "Sign in" %}
+        </button>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <a href="{% url 'accounts:password_reset' %}" class="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">{% trans "Forgot password?" %}</a>
+          <a href="{% url 'accounts:signup' %}" class="inline-flex min-h-11 items-center text-muted hover:text-primary">{% trans "Create an account" %}</a>
+        </div>
+      </div>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Create your account — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans 'Create a farmer or buyer account on MandiLink.' %}{% endblock %}
+
+{% block content %}
+  <div x-data="{ role: '{{ form.role.value|default:'farmer'|escapejs }}' }" class="mx-auto max-w-2xl">
+    <section class="mb-6">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Join MandiLink" %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{% trans "Create your account" %}</h1>
+      <p class="mt-2 text-muted">{% trans "Farmers list produce; buyers discover it and send offers. You can change your details any time." %}</p>
+    </section>
+
+    <form method="post" class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      {% csrf_token %}
+
+      {% if throttle_error %}
+        <div class="mb-4 rounded-xl border border-line bg-cream p-4 text-sm text-down" role="alert">{{ throttle_error }}</div>
+      {% endif %}
+      {% if form.non_field_errors %}
+        <div class="mb-4 rounded-xl border border-line bg-cream p-4 text-sm text-down" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      <fieldset>
+        <legend class="text-sm font-semibold">{% trans "I am a" %}</legend>
+        <div class="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label="{% trans 'Account type' %}" @change="role = $event.target.value">
+          {% for radio in form.role %}
+            <label :class="role === '{{ radio.data.value|escapejs }}' ? 'border-line bg-primary-soft text-primary' : 'border-line bg-cream text-muted'"
+                   class="flex min-h-14 cursor-pointer items-center justify-center rounded-xl border px-4 text-sm font-semibold transition-colors">
+              {{ radio.tag }}
+              <span>{{ radio.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.role.errors %}<p class="mt-1 text-sm text-down" role="alert">{{ form.role.errors|first }}</p>{% endif %}
+      </fieldset>
+
+      <div class="mt-5 grid gap-4">
+        {% include "accounts/_field.html" with field=form.name %}
+        {% include "accounts/_field.html" with field=form.email %}
+        {% include "accounts/_field.html" with field=form.phone %}
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          {% include "accounts/_field.html" with field=form.state %}
+          {% include "accounts/_field.html" with field=form.district %}
+        </div>
+        <p class="mt-1 text-xs text-muted">{% trans "District options update after you choose a state." %}</p>
+
+        <div x-show="role === 'farmer'" x-cloak>
+          {% include "accounts/_field.html" with field=form.village %}
+        </div>
+        <div x-show="role === 'buyer'" x-cloak>
+          {% include "accounts/_field.html" with field=form.business_name %}
+        </div>
+
+        {% include "accounts/_field.html" with field=form.password %}
+        {% include "accounts/_field.html" with field=form.password2 %}
+      </div>
+
+      <div class="mt-6">
+        <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-base font-semibold text-white hover:bg-primary/90">
+          {% trans "Create account" %}
+        </button>
+        <p class="mt-4 text-center text-sm text-muted">
+          {% trans "Already have an account?" %} <a href="{% url 'accounts:login' %}" class="inline-flex min-h-11 items-center font-semibold text-primary hover:underline">{% trans "Sign in" %}</a>
+        </p>
+      </div>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Page not found — MandiLink" %}{% endblock %}
+{% block content %}
+  <section class="mx-auto max-w-xl py-16 text-center">
+    <p class="font-serif text-6xl font-semibold text-primary">404</p>
+    <h1 class="mt-4 font-serif text-3xl font-semibold">{% trans "This page isn't here" %}</h1>
+    <p class="mt-3 text-muted">{% trans "The link may have changed, or the page may not exist yet." %}</p>
+    <div class="mt-7">{% include "components/button.html" with label='Back to home'|translate href='/' %}</div>
+  </section>
+{% endblock %}

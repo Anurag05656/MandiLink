@@ -1,0 +1,19 @@
+# Core
+Django==5.2.19
+django-environ==0.14.0
+dj-database-url==3.1.2
+httpx==0.29.0
+
+# Serving
+whitenoise==6.12.0
+gunicorn==27.0.1
+psycopg[binary]==3.3.9
+
+# Frontend tooling
+django-tailwind-cli==4.10.0
+
+# Quality
+pytest==9.2.0
+pytest-django==4.14.0
+pytest-cov==7.1.0
+ruff==0.17.6

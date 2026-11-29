@@ -1,0 +1,21 @@
+{% if suggestions %}
+  <ul class="mt-1 overflow-hidden rounded-xl border border-line bg-surface" role="listbox" aria-label="{% trans 'Commodity suggestions' %}">
+    {% for item in suggestions %}
+      <li>
+        <button type="button" role="option" aria-selected="false"
+                data-name="{{ item.name }}" data-slug="{{ item.slug }}"
+                @click="selectSuggestionFromEvent($event)"
+                @keydown.down.prevent="$el.parentElement.nextElementSibling?.querySelector('button')?.focus()"
+                @keydown.up.prevent="$el.parentElement.previousElementSibling ? $el.parentElement.previousElementSibling.querySelector('button').focus() : document.getElementById('id_commodity_query')?.focus()"
+                @keydown.escape.stop="document.getElementById('commodity-suggestions')?.replaceChildren(); document.getElementById('id_commodity_query')?.focus()"
+                class="flex min-h-11 w-full items-center px-4 text-start text-sm text-primary hover:bg-primary-soft focus:bg-primary-soft">
+          {{ item.name }}
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+{% elif term|length < 2 %}
+  <p class="mt-1 px-1 text-sm text-muted">{% trans "Type at least 2 characters to see commodities." %}</p>
+{% else %}
+  <p class="mt-1 px-1 text-sm text-muted">{% trans "No commodities found." %}</p>
+{% endif %}

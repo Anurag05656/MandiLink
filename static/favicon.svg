@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MandiLink leaf">
+  <rect width="64" height="64" rx="14" fill="#1F5C3A"/>
+  <path d="M34 52C17 52 12 39 20 27c6-9 19-12 28-16 2 12 6 24 0 34-4 7-9 7-14 7Z" fill="#E6F0E9"/>
+  <path d="M10 54c5-11 14-17 26-23" fill="none" stroke="#E0A030" stroke-width="5" stroke-linecap="round"/>
+</svg>

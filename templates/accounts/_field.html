@@ -1,0 +1,16 @@
+<div>
+  <label for="{{ field.id_for_label }}" class="block text-sm font-semibold text-ink">{{ field.label }}</label>
+  {% if field.field.help_text %}
+    <p id="{{ field.id_for_label }}-hint"
+       class="mt-1.5 flex items-start gap-2 rounded-lg bg-cream px-2.5 py-1.5 text-xs leading-snug text-muted">
+      <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path>
+      </svg>
+      <span>{{ field.field.help_text }}</span>
+    </p>
+  {% endif %}
+  {{ field }}
+  {% if field.errors %}
+    <p id="{{ field.id_for_label }}-error" class="mt-1 text-sm text-down" role="alert">{{ field.errors|first }}</p>
+  {% endif %}
+</div>

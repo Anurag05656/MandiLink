@@ -1,0 +1,7 @@
+{% if phone %}
+  <div class="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
+    <a href="tel:{{ phone }}" class="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-3 text-sm font-semibold text-primary hover:bg-primary-soft">{% blocktrans %}Call {{ phone }}{% endblocktrans %}</a>
+    <a href="https://wa.me/91{{ phone }}" target="_blank" rel="noopener noreferrer"
+       class="inline-flex min-h-11 items-center rounded-xl bg-primary px-3 text-sm font-semibold text-white hover:bg-primary/90">{% trans "WhatsApp" %}</a>
+  </div>
+{% endif %}

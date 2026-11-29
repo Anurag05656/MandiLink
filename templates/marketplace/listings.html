@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Marketplace — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans "Fresh produce listed by farmers with contact details hidden until an offer is accepted." %}{% endblock %}
+
+{% block content %}
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Market linkage" %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{% trans "Marketplace" %}</h1>
+      <p class="mt-2 max-w-2xl text-muted">{% trans "Fresh produce listed by farmers. Prices are in ₹ per quintal; contact details stay private until an offer is accepted." %}</p>
+    </div>
+    {% if can_create %}
+      <a href="{% url 'marketplace:listing_new' %}" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">{% trans "List your produce" %}</a>
+    {% endif %}
+  </div>
+
+  <form id="filters" method="get" action="{% url 'marketplace:listings' %}"
+        hx-get="{% url 'marketplace:list_fragment' %}" hx-target="#listing-results" hx-swap="innerHTML"
+        hx-push-url="true" hx-trigger="change, input changed delay:300ms" hx-indicator="#listing-results-loading"
+        hx-on="htmx:before-request: document.getElementById('listing-results').setAttribute('aria-busy','true'); htmx:after-request: document.getElementById('listing-results').setAttribute('aria-busy','false')"
+        class="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <label for="{{ form.commodity.id_for_label }}" class="text-sm font-semibold">{{ form.commodity.label }}</label>
+        {{ form.commodity }}
+      </div>
+      <div>
+        <label for="{{ form.state.id_for_label }}" class="text-sm font-semibold">{{ form.state.label }}</label>
+        {{ form.state }}
+      </div>
+      <div>
+        <label for="{{ form.district.id_for_label }}" class="text-sm font-semibold">{{ form.district.label }}</label>
+        {{ form.district }}
+      </div>
+      <div>
+        <label for="{{ form.min_price.id_for_label }}" class="text-sm font-semibold">{{ form.min_price.label }}</label>
+        {{ form.min_price }}
+        {% if form.min_price.errors %}<p class="mt-1 text-sm text-down" role="alert">{{ form.min_price.errors|first }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="{{ form.max_price.id_for_label }}" class="text-sm font-semibold">{{ form.max_price.label }}</label>
+        {{ form.max_price }}
+        {% if form.max_price.errors %}<p class="mt-1 text-sm text-down" role="alert">{{ form.max_price.errors|first }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="{{ form.min_quantity.id_for_label }}" class="text-sm font-semibold">{{ form.min_quantity.label }}</label>
+        {{ form.min_quantity }}
+        {% if form.min_quantity.errors %}<p class="mt-1 text-sm text-down" role="alert">{{ form.min_quantity.errors|first }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="{{ form.max_quantity.id_for_label }}" class="text-sm font-semibold">{{ form.max_quantity.label }}</label>
+        {{ form.max_quantity }}
+        {% if form.max_quantity.errors %}<p class="mt-1 text-sm text-down" role="alert">{{ form.max_quantity.errors|first }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+      <p class="text-sm text-muted">{% trans "Filters update the grid without a full page load." %}</p>
+      <button type="submit" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-primary hover:bg-primary-soft">{% trans "Apply filters" %}</button>
+    </div>
+  </form>
+
+  <div class="htmx-indicator mt-6" id="listing-results-loading">
+    {% include "components/skeleton.html" with variant='card' %}
+  </div>
+  <div id="listing-results" class="mt-6" aria-live="polite" aria-busy="false">
+    {% include "marketplace/_list.html" %}
+  </div>
+{% endblock %}
+
+{% block footer_last_updated %}
+  <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% trans "Listings from farmers · contact hidden until accepted" %}</span>
+{% endblock %}

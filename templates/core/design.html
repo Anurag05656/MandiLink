@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% trans "Design system — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans 'Review MandiLink colours, typography and reusable components.' %}{% endblock %}
+
+{% block content %}
+  <div class="mb-10">
+    <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Phase 2 review" %}</p>
+    <h1 class="mt-2 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{% trans "Design system" %}</h1>
+    <p class="mt-3 max-w-2xl text-muted">{% trans "Colour, type and components from ARCHITECTURE.md §10. All values below are illustrative placeholders — not price data." %}</p>
+  </div>
+
+  <section class="mb-12">
+    {% include "components/section_heading.html" with eyebrow="Palette"|translate title="Colours"|translate description="Cream background, forest green primary, amber accent and AA-safe support tints."|translate %}
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl border border-line" style="background:#FAF8F3"></div><p class="mt-2 text-sm font-semibold">{% trans "Cream" %}</p><p class="text-xs text-muted">{% trans "#FAF8F3" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl border border-line" style="background:#FFFFFF"></div><p class="mt-2 text-sm font-semibold">{% trans "Surface" %}</p><p class="text-xs text-muted">{% trans "#FFFFFF" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl" style="background:#1B1F1A"></div><p class="mt-2 text-sm font-semibold">{% trans "Ink" %}</p><p class="text-xs text-muted">{% trans "#1B1F1A" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl" style="background:#6B7266"></div><p class="mt-2 text-sm font-semibold">{% trans "Muted" %}</p><p class="text-xs text-muted">{% trans "#6B7266" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl" style="background:#1F5C3A"></div><p class="mt-2 text-sm font-semibold">{% trans "Primary" %}</p><p class="text-xs text-muted">{% trans "#1F5C3A" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl border border-line" style="background:#E6F0E9"></div><p class="mt-2 text-sm font-semibold">{% trans "Primary soft" %}</p><p class="text-xs text-muted">{% trans "#E6F0E9" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl" style="background:#E0A030"></div><p class="mt-2 text-sm font-semibold">{% trans "Accent" %}</p><p class="text-xs text-muted">{% trans "#E0A030" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl" style="background:#2E7D4F"></div><p class="mt-2 text-sm font-semibold">{% trans "Up" %}</p><p class="text-xs text-muted">{% trans "#2E7D4F" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl" style="background:#C0392B"></div><p class="mt-2 text-sm font-semibold">{% trans "Down" %}</p><p class="text-xs text-muted">{% trans "#C0392B" %}</p></div>
+      <div class="rounded-2xl border border-line bg-cream p-3"><div class="h-12 rounded-xl border border-line" style="background:#E8E4DA"></div><p class="mt-2 text-sm font-semibold">{% trans "Border" %}</p><p class="text-xs text-muted">{% trans "#E8E4DA" %}</p></div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    {% include "components/section_heading.html" with eyebrow="Typography"|translate title="Type scale"|translate description="Fraunces for headings, Inter for body, Noto Sans Devanagari fallback."|translate %}
+    <div class="space-y-4 rounded-2xl border border-line bg-surface p-6">
+      <p class="font-serif text-4xl font-semibold">{% trans "Heading 1 — Fraunces" %}</p>
+      <p class="font-serif text-3xl font-semibold">{% trans "Heading 2 — Fraunces" %}</p>
+      <p class="font-serif text-2xl font-semibold">{% trans "Heading 3 — Fraunces" %}</p>
+      <p class="font-serif text-xl font-semibold">{% trans "Heading 4 — Fraunces" %}</p>
+      <p class="text-base">{% trans "Body 16px — Inter. जानकारी के लिए हिंदी समर्थन।" %}</p>
+      <p class="text-sm text-muted">{% trans "Small muted text — Inter, #6B7266." %}</p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    {% include "components/section_heading.html" with eyebrow="Controls"|translate title="Buttons and badges"|translate %}
+    <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-6">
+      {% include "components/button.html" with label='Primary action'|translate %}
+      {% include "components/button.html" with label='Secondary action'|translate variant='secondary' %}
+      {% include "components/button.html" with label='Ghost action'|translate variant='ghost' %}
+    </div>
+    <div class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-6">
+      {% include "components/badge.html" with kind='fresh' %}
+      {% include "components/badge.html" with kind='aging' %}
+      {% include "components/badge.html" with kind='stale' %}
+      {% include "components/badge.html" with kind='verified' %}
+      {% include "components/badge.html" with kind='demo' %}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    {% include "components/section_heading.html" with eyebrow="Data display"|translate title="Cards and tiles"|translate %}
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {% include "components/stat_tile.html" with label='Modal price'|translate value='₹—' subtext='₹ per quintal'|translate trend='up' change='+2.1%' %}
+      {% include "components/stat_tile.html" with label='Average'|translate value='₹—' subtext='Last 7 days'|translate trend='down' change='-1.4%' %}
+      {% include "components/stat_tile.html" with label='Markets'|translate value='—' subtext='Reporting today'|translate %}
+      {% include "components/stat_tile.html" with label='Freshness'|translate value='—' subtext='Days since arrival'|translate %}
+    </div>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      {% include "components/price_card.html" with commodity='Onion' market='Nashik APMC' modal='—' trend='up' change='+2.1%' date='Preview' badge='fresh' %}
+      {% include "components/price_card.html" with commodity='Wheat' market='Indore APMC' modal='—' trend='down' change='-1.4%' date='Preview' badge='demo' %}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    {% include "components/section_heading.html" with eyebrow="States"|translate title="Empty and loading"|translate %}
+    <div class="grid gap-4 lg:grid-cols-2">
+      {% include "components/empty_state.html" with title='No prices yet'|translate message='Try another commodity or market.'|translate action_label='Browse prices'|translate action_url='/prices/' %}
+      {% include "components/skeleton.html" with lines=4 %}
+    </div>
+    <div class="mt-4">{% include "components/skeleton.html" with variant='table' %}</div>
+  </section>
+
+  <section>
+    {% include "components/section_heading.html" with eyebrow="Feedback"|translate title="Toasts"|translate description="Click dismiss; this container also renders Django messages on every page."|translate %}
+  </section>
+{% endblock %}

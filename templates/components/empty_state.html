@@ -1,0 +1,17 @@
+{% trans "Nothing here yet" as default_empty_title %}{% trans "Try again" as default_action %}
+<div class="rounded-2xl border border-dashed border-line bg-surface px-6 py-12 text-center">
+  <svg class="mx-auto h-10 w-10 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 7h18v12H3zM8 7V4h8v3M8 13h8"></path>
+  </svg>
+  {% if heading == 'h2' %}
+    <h2 class="mt-4 font-serif text-xl font-semibold text-ink">{{ title|default:default_empty_title }}</h2>
+  {% elif heading == 'h4' %}
+    <h4 class="mt-4 font-serif text-xl font-semibold text-ink">{{ title|default:default_empty_title }}</h4>
+  {% else %}
+    <h3 class="mt-4 font-serif text-xl font-semibold text-ink">{{ title|default:default_empty_title }}</h3>
+  {% endif %}
+  {% if message %}<p class="mx-auto mt-2 max-w-md text-sm text-muted">{{ message }}</p>{% endif %}
+  {% if action_url %}
+    <div class="mt-5">{% include "components/button.html" with label=action_label|default:default_action href=action_url variant='secondary' %}</div>
+  {% endif %}
+</div>

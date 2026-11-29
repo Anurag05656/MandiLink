@@ -1,0 +1,29 @@
+{% if not has_commodity %}
+  <p class="text-sm text-muted">{% trans "Choose a commodity to see today's reference price." %}</p>
+{% elif reference.price %}
+  <div class="rounded-xl border border-line bg-cream p-4">
+    <div class="flex flex-wrap items-start justify-between gap-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">{% trans "Today's reference price" %}</p>
+        <p class="mt-1 font-serif text-2xl font-semibold text-ink">{{ reference.price|inr_display }} <span class="text-sm font-sans font-normal text-muted">{% trans "/qtl" %}</span></p>
+      </div>
+      {% if reference.has_demo %}{% include "components/badge.html" with kind='demo' %}{% endif %}
+    </div>
+    <p class="mt-2 text-xs text-muted">
+      {% with bt_var_1=reference.market_count bt_var_2=reference.market_count|pluralize %}{% blocktrans %}Average modal price across {{ bt_var_1 }} market{{ bt_var_2 }}{% endblocktrans %}{% endwith %}
+      {% if reference.latest_date %}{% with bt_var_1=reference.latest_date|date:"d M Y"%}{% blocktrans %}on {{ bt_var_1 }}{% endblocktrans %}{% endwith %}{% endif %}
+      {% if reference.state %}{% with bt_var_1=reference.state%}{% blocktrans %}in {{ bt_var_1 }}{% endblocktrans %}{% endwith %}{% endif %}.
+    </p>
+    {% if comparison %}
+      {% if comparison.warning %}
+        <p class="mt-3 rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent-ink" role="status">⚠ {{ comparison.message }}</p>
+      {% else %}
+        <p class="mt-2 text-xs text-muted">{{ comparison.message }}</p>
+      {% endif %}
+    {% endif %}
+  </div>
+{% else %}
+  <p class="rounded-xl border border-line bg-cream p-4 text-sm text-muted">
+    {% trans "No recorded price for this commodity" %}{% if reference.state %} {% with bt_var_1=reference.state%}{% blocktrans %}in {{ bt_var_1 }}{% endblocktrans %}{% endwith %}{% endif %} {% trans "yet. We only use real Agmarknet data, so there is no benchmark to show." %}
+  </p>
+{% endif %}

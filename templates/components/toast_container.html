@@ -1,0 +1,12 @@
+<div class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2 sm:items-end" aria-live="polite">
+  {% for toast in toasts %}
+    <div data-toast role="{% if toast.tags == 'error' %}alert{% else %}status{% endif %}"
+         class="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border {% if toast.tags == 'error' %}border-down/30 bg-red-50 text-down{% else %}border-line bg-surface{% endif %} px-4 py-3 text-sm shadow-sm">
+      <span class="flex-1">{{ toast }}</span>
+      <button type="button" data-dismiss-toast aria-label="{% trans 'Dismiss message' %}"
+              class="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-muted hover:bg-cream">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+  {% endfor %}
+</div>

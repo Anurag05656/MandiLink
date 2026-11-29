@@ -1,0 +1,4 @@
+<option value="">{% if state %}{% blocktrans %}Any market in {{ state }}{% endblocktrans %}{% else %}{% trans "Any market" %}{% endif %}</option>
+{% for market in markets %}
+  <option value="{{ market.pk }}" {% if selected == market.pk|stringformat:'s' %}selected{% endif %}>{{ market.name }} · {{ market.district }}</option>
+{% endfor %}

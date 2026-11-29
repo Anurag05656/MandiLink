@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{% trans "About — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans "How MandiLink explains mandi prices, market linkage and the limits of the data." %}{% endblock %}
+{% block og_title %}{% trans "About MandiLink" %}{% endblock %}
+{% block og_description %}{% trans "How MandiLink explains mandi prices, market linkage and the limits of the data." %}{% endblock %}
+
+{% block content %}
+  <article class="mx-auto max-w-3xl">
+    <header class="mb-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "About" %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold sm:text-4xl">{% trans "Know your price before you sell." %}</h1>
+      <p class="mt-3 text-muted">{% trans "MandiLink is a simple, farmer-friendly layer over public mandi information." %}</p>
+    </header>
+
+    <section class="mb-8" aria-labelledby="problem-heading">
+      <h2 id="problem-heading" class="font-serif text-2xl font-semibold">{% trans "The problem" %}</h2>
+      <p class="mt-2 text-sm leading-relaxed">{% trans "Most Indian farmers are small and sell soon after harvest, often to a local trader or commission agent near their village or mandi. The trader may know prices in many mandis; the farmer usually knows one or two. Without a reference price, trend or minimum support price, it is hard to judge an offer." %}</p>
+    </section>
+
+    <section class="mb-8" aria-labelledby="discovery-heading">
+      <h2 id="discovery-heading" class="font-serif text-2xl font-semibold">{% trans "What is price discovery?" %}</h2>
+      <p class="mt-2 text-sm leading-relaxed">{% trans "It is the way a market arrives at a price through supply, demand and information. Clearer information helps farmers judge whether an offer is fair. MandiLink shows recorded minimum, maximum and modal prices, trends, the spread across markets and a comparison with MSP where an official value has been entered." %}</p>
+    </section>
+
+    <section class="mb-8" aria-labelledby="linkage-heading">
+      <h2 id="linkage-heading" class="font-serif text-2xl font-semibold">{% trans "What is market linkage?" %}</h2>
+      <p class="mt-2 text-sm leading-relaxed">{% trans "It means connecting farmers with buyers and markets beyond their immediate locality, with fewer intermediaries. MandiLink lets farmers list produce, lets verified buyers send offers, and helps compare mandis before deciding where to sell." %}</p>
+    </section>
+
+    <section class="mb-8" aria-labelledby="helps-heading">
+      <h2 id="helps-heading" class="font-serif text-2xl font-semibold">{% trans "How MandiLink helps" %}</h2>
+      <ul class="mt-2 list-disc space-y-1 ps-5 text-sm leading-relaxed">
+        <li>{% trans "Check the latest recorded price before talking to a buyer." %}</li>
+        <li>{% trans "See how a commodity's average has moved over time." %}</li>
+        <li>{% trans "Compare mandis using a measured road distance or your own estimate." %}</li>
+        <li>{% trans "Create a price alert and receive a notification when a rule is met." %}</li>
+      </ul>
+    </section>
+
+    <section class="mb-8" aria-labelledby="source-heading">
+      <h2 id="source-heading" class="font-serif text-2xl font-semibold">{% trans "Where the data comes from" %}</h2>
+      <p class="mt-2 text-sm leading-relaxed">{% trans "Daily arrivals and prices come from Agmarknet, published through data.gov.in. Agmarknet is the Agricultural Marketing Information Network. e-NAM is the government's pan-India electronic trading platform that links mandis. MandiLink does not replace either service; it makes public information easier to read and act on." %}</p>
+      <p class="mt-2 text-sm leading-relaxed">{% trans "MSP is a price the government announces for selected crops. It is a floor reference, not a guarantee that every farmer sells at MSP. MSP values on MandiLink are entered by an administrator from official sources." %}</p>
+    </section>
+
+    <section class="mb-8" aria-labelledby="read-heading">
+      <h2 id="read-heading" class="font-serif text-2xl font-semibold">{% trans "How to read a price" %}</h2>
+      <dl class="mt-2 grid gap-3 text-sm sm:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-surface p-4"><dt class="font-semibold">{% trans "Modal price" %}</dt><dd class="mt-1 text-muted">{% trans "The most common traded price in that mandi that day." %}</dd></div>
+        <div class="rounded-2xl border border-line bg-surface p-4"><dt class="font-semibold">{% trans "Min / Max price" %}</dt><dd class="mt-1 text-muted">{% trans "The lowest and highest traded prices reported that day." %}</dd></div>
+        <div class="rounded-2xl border border-line bg-surface p-4"><dt class="font-semibold">{% trans "Arrival date" %}</dt><dd class="mt-1 text-muted">{% trans "The date to which the price record belongs." %}</dd></div>
+        <div class="rounded-2xl border border-line bg-surface p-4"><dt class="font-semibold">{% trans "Unit" %}</dt><dd class="mt-1 text-muted">{% trans "Prices are in rupees per quintal. One quintal is 100 kg; ₹ per kg is the same number divided by 100." %}</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="limits-heading">
+      <h2 id="limits-heading" class="font-serif text-2xl font-semibold">{% trans "Limitations" %}</h2>
+      <p class="mt-2 text-sm leading-relaxed">{% trans "The source publishes current or recent-day data, not deep history. Stored history grows only from the day prices are imported. Missing or non-numeric prices are left blank. MandiLink is informational and is not financial advice; check the real offer, quality and transport cost before you sell." %}</p>
+    </section>
+  </article>
+{% endblock %}

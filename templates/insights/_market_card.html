@@ -1,0 +1,47 @@
+{% load insight_tags %}
+<article class="rounded-2xl border p-5 {% if best %}border-accent bg-cream{% else %}border-line bg-surface{% endif %}">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      {% if best %}
+        <span class="inline-flex min-h-7 items-center gap-1 rounded-full bg-primary px-3 text-xs font-semibold text-white">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2Z"></path></svg>
+          {% trans "Best option" %}
+        </span>
+      {% endif %}
+      <h3 class="mt-2 font-serif text-xl font-semibold text-ink">{{ row.name }}</h3>
+      <p class="text-sm text-muted">{{ row.district }}</p>
+    </div>
+    {% if row.is_local %}
+      <span class="inline-flex min-h-7 items-center rounded-full bg-primary-soft px-3 text-xs font-semibold text-primary">{% trans "Local mandi" %}</span>
+    {% endif %}
+  </div>
+
+  {% if row.transport_basis == 'distance' and row.distance_km %}
+    <p class="mt-2 text-xs text-muted">{% with bt_var_1=row.distance_km %}{% blocktrans %}Approx. road distance: {{ bt_var_1 }} km{% endblocktrans %}{% endwith %}</p>
+  {% elif row.transport_basis == 'flat' %}
+    <p class="mt-2 text-xs text-muted">{% trans "Distance unavailable; flat estimate used." %}</p>
+  {% endif %}
+
+  <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4">
+    <div>
+      <dt class="text-xs font-medium uppercase tracking-wide text-muted">{% trans "Modal price" %}</dt>
+      <dd class="mt-1 text-xl font-semibold text-ink">{{ row.modal|inr }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs font-medium uppercase tracking-wide text-muted">{% trans "Net / quintal" %}</dt>
+      <dd class="mt-1 text-xl font-semibold text-primary">{{ row.net_per_qtl|inr }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs font-medium uppercase tracking-wide text-muted">{% trans "Total for your quantity" %}</dt>
+      <dd class="mt-1 text-xl font-semibold text-ink">{{ row.total|inr }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs font-medium uppercase tracking-wide text-muted">{% trans "Gain vs local" %}</dt>
+      <dd class="mt-1">
+        <span class="inline-flex min-h-7 items-center rounded-full px-3 text-xs font-semibold {{ row.gain_vs_local|tone_classes }}">{{ row.gain_vs_local|signed_inr }}</span>
+      </dd>
+    </div>
+  </dl>
+
+  <p class="mt-4 text-xs text-muted">{{ row.note }}</p>
+</article>

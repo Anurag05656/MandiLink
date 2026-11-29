@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if editing %}{% trans "Edit listing" %}{% else %}{% trans "List your produce" %}{% endif %} {% trans "— MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans 'List fresh produce for verified buyers to see and send offers.' %}{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-3xl"
+       x-data="listingForm({ slug: '{{ form.commodity.value|default:''|escapejs }}', name: '{{ commodity_name|escapejs }}' })">
+    <section class="mb-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% if editing %}{% trans "Update listing" %}{% else %}{% trans "New listing" %}{% endif %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+        {% if editing %}{% trans "Edit your listing" %}{% else %}{% trans "List your produce" %}{% endif %}
+      </h1>
+      <p class="mt-2 text-muted">{% trans "Your state and district are prefilled from your profile. Use today's reference price as a fairness check, not a fixed rule." %}</p>
+    </section>
+
+    <form id="listing-form" method="post" class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="mb-4 rounded-xl border border-line bg-cream p-4 text-sm text-down" role="alert">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+
+      <input type="hidden" name="commodity" value="{{ form.commodity.value|default:'' }}" :value="slug">
+
+      <div class="relative">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="id_commodity_query" class="text-sm font-semibold">{% trans "Commodity" %}</label>
+          <button type="button" x-show="slug" @click="clearCommodity()"
+                  class="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">{% trans "Change crop" %}</button>
+        </div>
+        <input id="id_commodity_query" name="commodity_query" type="text" maxlength="200"
+               value="{{ commodity_name }}" x-model="query" @input="onQueryInput()"
+               autocomplete="off" placeholder="{% trans 'Start typing a crop, e.g. Onion' %}"
+               aria-controls="commodity-suggestions" aria-autocomplete="list"
+               {% if form.commodity.errors %}aria-invalid="true" aria-describedby="commodity-error"{% endif %}
+               hx-get="{% url 'marketplace:commodity_suggestions' %}" hx-trigger="input changed delay:250ms"
+               hx-target="#commodity-suggestions" hx-swap="innerHTML" hx-include="#id_commodity_query"
+               class="mt-1 min-h-12 w-full rounded-xl border border-line bg-cream px-3 text-base text-ink">
+        <div id="commodity-suggestions" aria-live="polite"></div>
+        {% if form.commodity.errors %}<p id="commodity-error" class="mt-1 text-sm text-down" role="alert">{{ form.commodity.errors|first }}</p>{% endif %}
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {% include "accounts/_field.html" with field=form.variety %}
+        {% include "accounts/_field.html" with field=form.quantity_qtl %}
+      </div>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <div>{% include "accounts/_field.html" with field=form.asking_price %}</div>
+        <div>
+          <p class="text-sm font-semibold">{% trans "Price check" %}</p>
+          <div id="reference-price" aria-live="polite"
+               hx-get="{% url 'marketplace:reference_price' %}" hx-include="#listing-form"
+               hx-trigger="load, change from:#id_state, commodity-changed from:body, input changed delay:300ms from:#id_asking_price"
+               hx-indicator="#reference-loading">
+            {% include "marketplace/_reference_price.html" %}
+          </div>
+          <span id="reference-loading" class="htmx-indicator text-xs text-muted">{% trans "Checking price…" %}</span>
+        </div>
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {% include "accounts/_field.html" with field=form.state %}
+        {% include "accounts/_field.html" with field=form.district %}
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        {% include "accounts/_field.html" with field=form.available_from %}
+        <div>
+          {% include "accounts/_field.html" with field=form.notes %}
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+        <p class="text-sm text-muted">{% trans "Your phone number is never shown publicly." %}</p>
+        <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-primary/90 sm:w-auto">
+          {% if editing %}{% trans "Save changes" %}{% else %}{% trans "Publish listing" %}{% endif %}
+        </button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/marketplace.js' %}"></script>
+{% endblock %}

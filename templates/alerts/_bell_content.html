@@ -1,0 +1,44 @@
+<details id="{{ bell_id|default:'notification-bell' }}-content" class="relative"
+         x-data="{ open: false }" :open="open" @toggle="open = $event.target.open"
+         @keydown.escape="open = false; $refs.trigger.focus()" @click.outside="open = false">
+  <summary x-ref="trigger" class="flex min-h-11 cursor-pointer list-none items-center rounded-xl border border-line bg-surface px-3 text-sm font-medium"
+           aria-label="{% if bell_unread_count %}{% blocktrans with count=bell_unread_count %}Notifications, {{ count }} unread{% endblocktrans %}{% else %}{% trans "Notifications, no unread messages" %}{% endif %}">
+    <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+      <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+    </svg>
+    {% if bell_unread_count %}
+      <span class="ms-1 inline-flex items-center justify-center rounded-full bg-primary px-2 text-xs font-semibold text-white">{{ bell_unread_count }}</span>
+    {% endif %}
+  </summary>
+  <div class="absolute end-0 top-12 z-50 w-48 rounded-2xl border border-line bg-surface p-3 shadow-sm">
+    <div class="flex items-center justify-between gap-2 border-b border-line pb-4">
+      <h2 class="font-serif text-base font-semibold">{% trans "Notifications" %}</h2>
+      <a href="{% url 'alerts:notifications' %}" class="inline-flex min-h-11 items-center text-xs font-semibold text-primary hover:underline">{% trans "View all" %}</a>
+    </div>
+    {% if bell_notifications %}
+      <ul class="mt-2 space-y-2">
+        {% for notification in bell_notifications %}
+          <li class="rounded-xl px-2 py-2 text-sm hover:bg-cream">
+            {% if notification.url %}
+              <a href="{{ notification.url }}" class="inline-flex min-h-11 items-center text-start font-medium text-ink hover:text-primary hover:underline">{{ notification.message }}</a>
+            {% else %}
+              <span class="block font-medium">{{ notification.message }}</span>
+            {% endif %}
+            <span class="mt-1 block text-xs text-muted">{{ notification.created_at|date:"d M, H:i" }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="mt-3 px-2 text-sm text-muted">{% trans "No notifications yet. Price alerts and offers will appear here." %}</p>
+    {% endif %}
+    {% if bell_unread_count %}
+      <form action="{% url 'alerts:notifications_read_all' %}" method="post" class="mt-2 border-t border-line pt-2">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ bell_next|default:request.get_full_path }}">
+        <button type="submit" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-line px-3 text-sm font-semibold text-primary hover:bg-primary-soft">{% trans "Mark all read" %}</button>
+      </form>
+    {% endif %}
+  </div>
+</details>

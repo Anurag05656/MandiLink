@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{% trans "Price Explorer — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans "Filter the latest recorded mandi prices by commodity, state and district." %}{% endblock %}
+
+{% block content %}
+  <div x-data="{ unit: 'qtl', fmt(value, unit) { if (value === null || value === undefined) return '—'; return '₹' + (unit === 'kg' ? value / 100 : value).toFixed(2); } }">
+    <div class="mb-8">
+      {% if has_demo %}<div class="mb-4">{% include "components/badge.html" with kind='demo' %}</div>{% endif %}
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Live database" %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{% trans "Price Explorer" %}</h1>
+      <p class="mt-2 max-w-2xl text-muted">{% trans "Filter the latest recorded price for each market, commodity, variety and grade. Every figure comes from stored Agmarknet data." %}</p>
+    </div>
+
+    <form id="filters" action="{% url 'explorer:explore' %}" method="get"
+          hx-get="{% url 'explorer:explore' %}" hx-target="#results" hx-swap="innerHTML"
+          hx-indicator="#results-loading" hx-push-url="true"
+          hx-trigger="change, input changed delay:300ms"
+          hx-on="htmx:before-request: document.getElementById('results').setAttribute('aria-busy','true'); htmx:after-request: document.getElementById('results').setAttribute('aria-busy','false')"
+          class="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <label for="id_state" class="text-sm font-semibold">{% trans "State" %}</label>
+          <select id="id_state" name="state"
+                  hx-get="{% url 'explorer:districts' %}" hx-trigger="change"
+                  hx-include="#filters" hx-target="#id_district" hx-swap="innerHTML"
+                  class="mt-1 min-h-11 w-full rounded-xl border border-line bg-cream px-3 text-base">
+            <option value="">{% trans "All states" %}</option>
+            {% for state in states %}
+              <option value="{{ state }}" {% if state == filters.state %}selected{% endif %}>{{ state }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="id_district" class="text-sm font-semibold">{% trans "District" %}</label>
+          <select id="id_district" name="district" class="mt-1 min-h-11 w-full rounded-xl border border-line bg-cream px-3 text-base">
+            <option value="">{% trans "All districts" %}</option>
+            {% for district in districts %}
+              <option value="{{ district }}" {% if district == filters.district %}selected{% endif %}>{{ district }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="id_commodity" class="text-sm font-semibold">{% trans "Commodity" %}</label>
+          <select id="id_commodity" name="commodity" class="mt-1 min-h-11 w-full rounded-xl border border-line bg-cream px-3 text-base">
+            <option value="">{% trans "All commodities" %}</option>
+            {% for commodity in commodities %}
+              <option value="{{ commodity.slug }}" {% if commodity.slug == filters.commodity %}selected{% endif %}>{{ commodity.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="id_search" class="text-sm font-semibold">{% trans "Search" %}</label>
+          <input id="id_search" name="search" type="search" maxlength="100"
+                 value="{{ filters.search }}" placeholder="{% trans 'Market or commodity' %}"
+                 class="mt-1 min-h-11 w-full rounded-xl border border-line bg-cream px-3 text-base">
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+        <p class="text-sm text-muted">{% trans "Prices are shown for the latest date on which each market reported." %}</p>
+        <div class="flex items-center gap-2">
+          <span id="unit-label" class="text-sm font-medium">{% trans "Show prices in" %}</span>
+          <div class="inline-flex rounded-xl border border-line p-1" role="group" aria-labelledby="unit-label">
+            <button type="button" @click="unit = 'qtl'" :aria-pressed="unit === 'qtl'"
+                    :class="unit === 'qtl' ? 'bg-primary text-white' : 'text-ink hover:bg-primary-soft'"
+                    class="min-h-11 rounded-lg px-3 text-sm font-semibold">{% trans "₹/qtl" %}</button>
+            <button type="button" @click="unit = 'kg'" :aria-pressed="unit === 'kg'"
+                    :class="unit === 'kg' ? 'bg-primary text-white' : 'text-ink hover:bg-primary-soft'"
+                    class="min-h-11 rounded-lg px-3 text-sm font-semibold">{% trans "₹/kg" %}</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div id="results-loading" class="htmx-indicator mt-6">
+      {% include "components/skeleton.html" with variant='table' %}
+    </div>
+    <div id="results" class="mt-6" aria-live="polite" aria-busy="false">
+      {% include "prices/_results.html" %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .price-table-wrap{overflow:hidden;border:1px solid var(--color-line);border-radius:1rem;background:var(--color-surface)}
+    .price-table{width:100%;border-collapse:collapse;font-size:.875rem}
+    .price-table th{padding:.75rem 1rem;background:var(--color-primary-soft);text-align:start;font-weight:600}
+    .price-table td{padding:.75rem 1rem;border-top:1px solid var(--color-line)}
+    .price-table .num{text-align:end;font-variant-numeric:tabular-nums}
+    .price-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--color-cream) 60%,transparent)}
+    @media(max-width:767px){
+      .price-table-wrap{overflow:visible;border:0;background:transparent}
+      .price-table,.price-table tbody,.price-table tr,.price-table td{display:block;width:100%}
+      .price-table thead{display:none}
+      .price-table tbody tr{margin-bottom:.75rem;padding:.5rem 0;border:1px solid var(--color-line);border-radius:1rem;background:var(--color-surface)}
+      .price-table tbody tr:nth-child(even){background:var(--color-surface)}
+      .price-table td{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 1rem;border:0;text-align:end}
+      .price-table td::before{content:attr(data-label);flex:0 0 auto;color:var(--color-muted);font-size:.75rem;font-weight:500;text-align:start}
+    }
+  </style>
+{% endblock %}
+
+{% block footer_last_updated %}
+  <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% trans "Data: Agmarknet via data.gov.in" %}</span>
+{% endblock %}
+
+{% block scripts %}
+  <script nonce="{{ csp_nonce }}">
+    // Alpine does not initialise nodes inserted by HTMX on its own.
+    document.body.addEventListener('htmx:afterSwap', function (event) {
+      if (window.Alpine) { window.Alpine.initTree(event.detail.target); }
+    });
+  </script>
+{% endblock %}

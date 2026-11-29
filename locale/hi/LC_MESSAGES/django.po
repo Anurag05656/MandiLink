@@ -1,0 +1,2304 @@
+# Hindi translations for MandiLink.
+MandiLink Hindi translations.
+Copyright (C) 2026 MandiLink
+This file is distributed under the same license as the MandiLink package.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: MandiLink 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 00:00+0000\n"
+"PO-Revision-Date: 2026-11-29 00:00+0000\n"
+"Last-Translator: MandiLink\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " across India"
+msgstr "देश भर में"
+
+msgid "#1B1F1A"
+msgstr "#1B1F1A"
+
+msgid "#1F5C3A"
+msgstr "#1F5C3A"
+
+msgid "#2E7D4F"
+msgstr "#2E7D4F"
+
+msgid "#6B7266"
+msgstr "#6B7266"
+
+msgid "#C0392B"
+msgstr "#C0392B"
+
+msgid "#E0A030"
+msgstr "#E0A030"
+
+msgid "#E6F0E9"
+msgstr "#E6F0E9"
+
+msgid "#E8E4DA"
+msgstr "#E8E4DA"
+
+msgid "#FAF8F3"
+msgstr "#FAF8F3"
+
+msgid "#FFFFFF"
+msgstr "#FFFFFF"
+
+msgid "%(active_count)s active"
+msgstr "%(active_count)s ऐक्टिव है"
+
+msgid "%(active_count)s of %(alert_limit)s active alerts used."
+msgstr "%(alert_limit)s में से %(active_count)s सक्रिय अलर्ट इस्तेमाल किए गए।"
+
+msgid "%(available_qtl)s quintals available. Contact details unlock only if the farmer accepts."
+msgstr "%(available_qtl)s क्विंटल उपलब्ध हैं। संपर्क विवरण तभी अनलॉक होते हैं, जब किसान मंज़ूरी देता है।"
+
+msgid "%(bt_var_1)s %(bt_var_2)s/qtl ·"
+msgstr "%(bt_var_1)s %(bt_var_2)s/क्विंटल ·"
+
+msgid "%(bt_var_1)s MSP"
+msgstr "%(bt_var_1)s एमएसपी"
+
+msgid "%(bt_var_1)s account"
+msgstr "%(bt_var_1)s अकाउंट"
+
+msgid "%(bt_var_1)s average"
+msgstr "%(bt_var_1)s औसत"
+
+msgid "%(bt_var_1)s prices — MandiLink"
+msgstr "%(bt_var_1)s के दाम — MandiLink"
+
+msgid "%(bt_var_1)s qtl"
+msgstr "%(bt_var_1)s क्विंटल"
+
+msgid "%(bt_var_1)s · %(bt_var_2)s/qtl · %(bt_var_3)s qtl"
+msgstr "%(bt_var_1)s · %(bt_var_2)s/क्विंटल · %(bt_var_3)s क्विंटल"
+
+msgid "%(bt_var_1)s — MandiLink"
+msgstr "%(bt_var_1)s — मंडीलिंक"
+
+msgid "%(bt_var_1)s/qtl transport added"
+msgstr "%(bt_var_1)s/क्विंटल परिवहन जोड़ा गया"
+
+msgid "%(bt_var_1)s/qtl · %(bt_var_2)s qtl"
+msgstr "%(bt_var_1)s/क्विंटल · %(bt_var_2)s क्विंटल"
+
+msgid "%(bt_var_1)s/qtl · %(bt_var_2)s qtl · %(bt_var_3)s"
+msgstr "%(bt_var_1)s/क्विंटल · %(bt_var_2)s क्विंटल · %(bt_var_3)s"
+
+msgid "%(commodity)s %(direction)s ₹%(threshold)s/qtl in %(scope)s: latest modal ₹%(price)s/qtl on %(date)s."
+msgstr "%(scope)s में %(commodity)s %(direction)s ₹%(threshold)s/क्विंटल: नवीनतम मॉडल ₹%(price)s/क्विंटल, %(date)s को।"
+
+msgid "%(commodity)s%(scope)s has %(count)s recorded price date%(plural)s. A trend chart appears after at least three dates have been collected."
+msgstr "%(commodity)s%(scope)s के पास %(count)s रिकॉर्ड की गई कीमत की तारीख%(plural)s है। कम से कम तीन तारीखें इकट्ठा होने के बाद एक ट्रेंड चार्ट दिखाई देता है।"
+
+msgid "%(message)s\n\nManage your alerts: %(url)s"
+msgstr "%(message)s\n\nअपने अलर्ट मैनेज करें: %(url)s"
+
+msgid "%(total)s listing%(bt_var_1)s · 12 per page"
+msgstr "%(total)s लिस्टिंग%(bt_var_1)s · 12 प्रति पेज"
+
+msgid "%(unread_count)s unread message%(bt_var_1)s."
+msgstr "%(unread_count)s अपठित मैसेज%(bt_var_1)s।"
+
+msgid "%(unread_notifications_count)s unread"
+msgstr "%(unread_notifications_count)s अपठित"
+
+msgid "&#8964;"
+msgstr "⌄"
+
+msgid "&nearr;"
+msgstr "↗"
+
+msgid "&rarr;"
+msgstr "→"
+
+msgid "(opens in a new tab)"
+msgstr "(एक नए टैब में खुलता है)"
+
+msgid ". Other pending offers stay pending — you decide each one."
+msgstr ". अन्य लंबित ऑफ़र लंबित ही रहेंगे — आप हर एक के बारे में खुद फ़ैसला करेंगे।"
+
+msgid "/qtl"
+msgstr "/क्विंटल"
+
+msgid "10 active max"
+msgstr "अधिकतम 10 सक्रिय"
+
+msgid "10 digits, starting with 6–9. Do not include +91."
+msgstr "10 अंक, जिनकी शुरुआत 6–9 से होती है। +91 शामिल न करें।"
+
+msgid "30-day average"
+msgstr "30 दिनों का औसत"
+
+msgid "30D"
+msgstr "30 दिन"
+
+msgid "7D"
+msgstr "7 दिन"
+
+msgid "90D"
+msgstr "90 दिन"
+
+msgid "A listing is"
+msgstr "लिस्टिंग का मतलब है"
+
+msgid "About"
+msgstr "परिचय"
+
+msgid "About MandiLink"
+msgstr "मंडीलिंक के बारे में"
+
+msgid "About — MandiLink"
+msgstr "परिचय — मंडीलिंक"
+
+msgid "Above average"
+msgstr "2. औसत से अधिक"
+
+msgid "Accent"
+msgstr "लहजा"
+
+msgid "Accept"
+msgstr "स्वीकार करें"
+
+msgid "Accept offer"
+msgstr "ऑफ़र स्वीकार करें"
+
+msgid "Accepted"
+msgstr "स्‍वीकृत"
+
+msgid "Accepted offers already cover %(reserved)s quintals. Quantity cannot be smaller than that."
+msgstr "स्वीकृत ऑफ़र पहले से ही %(reserved)s क्विंटल को कवर करते हैं। मात्रा इससे कम नहीं हो सकती।"
+
+msgid "Accepting one offer reserves the listing. Other pending offers stay pending for you to decide."
+msgstr "किसी एक ऑफ़र को एक्सेप्ट करने से लिस्टिंग रिज़र्व हो जाती है। अन्य पेंडिंग ऑफ़र तब तक पेंडिंग बने रहते हैं, जब तक आप कोई फ़ैसला नहीं लेते।"
+
+msgid "Account recovery"
+msgstr "अकाउंट रिकवरी"
+
+msgid "Account security"
+msgstr "अकाउंट की सुरक्षा"
+
+msgid "Account type"
+msgstr "खाते का प्रकार"
+
+msgid "Accounts"
+msgstr "खाते"
+
+msgid "Across reporting mandis"
+msgstr "दाम बताने वाली सभी मंडियों में"
+
+msgid "Activate"
+msgstr "सक्रिय करना"
+
+msgid "Active"
+msgstr "ऐक्टिव"
+
+msgid "Added only for mandis outside your district. Default is zero."
+msgstr "सिर्फ़ आपके जिले के बाहर की मंडियों के लिए जोड़ा गया है। डिफ़ॉल्ट रूप से शून्य है।"
+
+msgid "Age in days after which a listing expires (default: 30)."
+msgstr "वह अवधि दिनों में, जिसके बाद लिस्टिंग की समय-सीमा खत्म हो जाती है (डिफ़ॉल्ट: 30)।"
+
+msgid "Aging"
+msgstr "थोड़ा पुराना"
+
+msgid "Alert deleted."
+msgstr "अलर्ट डिलीट किया गया।"
+
+msgid "Alert turned %(state)s."
+msgstr "अलर्ट %(state)s कर दिया गया।"
+
+msgid "Alerts"
+msgstr "अलर्ट"
+
+msgid "All India"
+msgstr "अखिल भारतीय"
+
+msgid "All India (no state filter)"
+msgstr "पूरा भारत (कोई राज्य फ़िल्टर नहीं)"
+
+msgid "All commodities"
+msgstr "सभी कमोडिटी"
+
+msgid "All districts"
+msgstr "सभी जिले"
+
+msgid "All notifications"
+msgstr "सभी सूचनाएँ"
+
+msgid "All notifications are already read."
+msgstr "सभी नोटिफ़िकेशन पहले ही पढ़ लिए गए हैं।"
+
+msgid "All set"
+msgstr "सब ठीक."
+
+msgid "All states"
+msgstr "सभी राज्य"
+
+msgid "All-India average"
+msgstr "अखिल भारतीय औसत"
+
+msgid "Almost done"
+msgstr "बस हो गया.."
+
+msgid "Already have an account?"
+msgstr "पहले से ही अकाउंट है?"
+
+msgid "An account with this email already exists."
+msgstr "इस ईमेल से जुड़ा अकाउंट पहले से मौजूद है।"
+
+msgid "An offer has been accepted, but other offers already received remain pending. Only the farmer decides what happens next."
+msgstr "एक ऑफ़र स्वीकार कर लिया गया है, लेकिन पहले से मिले अन्य ऑफ़र अभी भी लंबित हैं। इसके बाद क्या होगा, यह सिर्फ़ किसान तय करता है।"
+
+msgid "Any market"
+msgstr "कोई भी मार्केट"
+
+msgid "Any market in %(state)s"
+msgstr "%(state)s में कोई भी मार्केट"
+
+msgid "Any market in this state"
+msgstr "इस राज्य का कोई भी मार्केट"
+
+msgid "Apply"
+msgstr "आवेदन करें"
+
+msgid "Apply filters"
+msgstr "सारे फ़िल्टर्स लागू करें"
+
+msgid "Arrival date"
+msgstr "आने की तारीख़"
+
+msgid "Asking price"
+msgstr "मांगी गई कीमत"
+
+msgid "Asking price (₹/quintal)"
+msgstr "माँग-कीमत (₹/क्विंटल)"
+
+msgid "Asking price must be more than zero."
+msgstr "मांगी गई कीमत शून्य से ज़्यादा होनी चाहिए।"
+
+msgid "Availability cannot be more than a year from today."
+msgstr "उपलब्धता आज से एक साल से ज़्यादा नहीं हो सकती।"
+
+msgid "Available from"
+msgstr "उपलब्ध:"
+
+msgid "Average"
+msgstr "औसत"
+
+msgid "Average modal price"
+msgstr "औसत मॉडल दाम"
+
+msgid "Average modal price across %(bt_var_1)s market%(bt_var_2)s"
+msgstr "%(bt_var_1)s बाज़ार%(bt_var_2)s में औसत मॉडल दाम"
+
+msgid "Average modal price for %(commodity)s%(scope)s from %(start)s to %(end)s: started at %(first)s per quintal, ended at %(last)s per quintal; daily averages ranged from %(low)s to %(high)s per quintal across %(count)s recorded dates."
+msgstr "%(start)s से %(end)s तक %(commodity)s%(scope)s की औसत मॉडल कीमत: शुरुआत में प्रति क्विंटल %(first)s, अंत में प्रति क्विंटल %(last)s; %(count)s दर्ज की गई तारीखों में दैनिक औसत प्रति क्विंटल %(low)s से %(high)s तक रहे।"
+
+msgid "Back to home"
+msgstr "मुख्य पृष्ठ पर लौटें"
+
+msgid "Back to sign in"
+msgstr "साइन इन पर वापस जाएँ"
+
+msgid "Below average"
+msgstr "4. औसत से नीचे"
+
+msgid "Best Market Finder"
+msgstr "सबसे अच्छा मार्केट फ़ाइंडर"
+
+msgid "Best Market Finder — MandiLink"
+msgstr "सबसे अच्छा बाज़ार खोजें — मंडीलिंक"
+
+msgid "Best option"
+msgstr "सबसे अच्छा विकल्प"
+
+msgid "Between 0.1 and 10,000 quintals."
+msgstr "0.1 से 10,000 क्विंटल के बीच।"
+
+msgid "Biggest changes in average modal price versus the previous available date."
+msgstr "पिछली उपलब्ध तारीख़ की तुलना में औसत मॉडल दाम में सबसे बड़ा बदलाव।"
+
+msgid "Body 16px — Inter. जानकारी के लिए हिंदी समर्थन।"
+msgstr "बॉडी 16px — Inter. जानकारी के लिए हिंदी में सहायता।"
+
+msgid "Border"
+msgstr "किनारा"
+
+msgid "Browse listings"
+msgstr "सूचियाँ देखें"
+
+msgid "Browse prices"
+msgstr "दाम देखें"
+
+msgid "Browse the marketplace and send an offer to a farmer."
+msgstr "बाज़ार देखें और किसान को ऑफ़र भेजें।"
+
+msgid "Building history"
+msgstr "बिल्डिंग का इतिहास"
+
+msgid "Business name"
+msgstr "व्यवसाय का नाम"
+
+msgid "Buttons and badges"
+msgstr "बटन और बैज"
+
+msgid "Buyer"
+msgstr "खरीददार"
+
+msgid "Buyers must add a business name."
+msgstr "खरीदारों को व्यवसाय का नाम जोड़ना होगा।"
+
+msgid "Buyers will see this listing in the marketplace."
+msgstr "खरीदार इसे बाज़ार में देखेंगे।"
+
+msgid "Call %(phone)s"
+msgstr "%(phone)s पर कॉल करें"
+
+msgid "Cards and tiles"
+msgstr "कार्ड और टाइलें"
+
+msgid "Category"
+msgstr "स्कूल में पढ़ने वाले भाई/बहन"
+
+msgid "Change crop"
+msgstr "क्रॉप बदलें"
+
+msgid "Change password"
+msgstr "पासवर्ड बदलें"
+
+msgid "Change password — MandiLink"
+msgstr "पासवर्ड बदलें — MandiLink"
+
+msgid "Change the password for your MandiLink account."
+msgstr "अपने मंडीलिंक खाते का पासवर्ड बदलें।"
+
+msgid "Chart date range"
+msgstr "चार्ट की तारीख़ सीमा"
+
+msgid "Check price"
+msgstr "दाम देखें"
+
+msgid "Check the latest recorded price before talking to a buyer."
+msgstr "खरीदार से बात करने से पहले नवीनतम दर्ज दाम देखें।"
+
+msgid "Check your email"
+msgstr "अपना ईमेल देखें"
+
+msgid "Check your email for the MandiLink password reset link."
+msgstr "मंडीलिंक पासवर्ड रीसेट लिंक के लिए अपना ईमेल देखें।"
+
+msgid "Checking price…"
+msgstr "दाम जाँचे जा रहे हैं…"
+
+msgid "Choose Farmer or Buyer."
+msgstr "किसान या खरीदार चुनें।"
+
+msgid "Choose a commodity from the suggestions."
+msgstr "सुझावों में से कोई कमोडिटी चुनें।"
+
+msgid "Choose a commodity to see today's reference price."
+msgstr "आज का संदर्भ मूल्य देखने के लिए कोई कमोडिटी चुनें।"
+
+msgid "Choose a crop to compare mandis"
+msgstr "मंडियों की तुलना के लिए फसल चुनें"
+
+msgid "Choose a market in the selected state."
+msgstr "चुने गए राज्य में कोई मार्केट चुनें।"
+
+msgid "Choose a new password"
+msgstr "नया पासवर्ड चुनें"
+
+msgid "Choose a new password for your MandiLink account."
+msgstr "अपने मंडीलिंक खाते के लिए नया पासवर्ड चुनें।"
+
+msgid "Choose a new password — MandiLink"
+msgstr "नया पासवर्ड चुनें — MandiLink"
+
+msgid "Choose a strong password you have not used on other sites."
+msgstr "एक मज़बूत पासवर्ड चुनें, जिसका इस्तेमाल आपने किसी दूसरी साइट पर नहीं किया है।"
+
+msgid "Choose a valid availability date."
+msgstr "उपलब्धता की कोई मान्य तारीख चुनें।"
+
+msgid "Choose above or below."
+msgstr "ऊपर या नीचे चुनें।"
+
+msgid "Choose accept or reject."
+msgstr "'स्वीकार करें' या 'नामंज़ूर करें' चुनें।"
+
+msgid "Choose when the produce is available."
+msgstr "यह चुनें कि उत्पाद कब उपलब्ध होगा।"
+
+msgid "Choose your district."
+msgstr "अपना जिला चुनें।"
+
+msgid "Choose your state."
+msgstr "अपना राज्य चुनें।"
+
+msgid "Clear filters"
+msgstr "फ़िल्टर हटाएँ"
+
+msgid "Click dismiss; this container also renders Django messages on every page."
+msgstr "बंद करें दबाएँ; यह हर पृष्ठ पर Django संदेश भी दिखाता है।"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Close listing"
+msgstr "लिस्टिंग बंद करें"
+
+msgid "Colour, type and components from ARCHITECTURE.md §10. All values below are illustrative placeholders — not price data."
+msgstr "ARCHITECTURE.md §10 से रंग, प्रकार और कॉम्पोनेंट। नीचे दिए गए सभी मान उदाहरण के लिए दिए गए प्लेसहोल्डर हैं — ये कीमत के डेटा नहीं हैं।"
+
+msgid "Colours"
+msgstr "रंग"
+
+msgid "Commodities tracked"
+msgstr "वस्तुएँ दर्ज"
+
+msgid "Commodity"
+msgstr "वस्तु"
+
+msgid "Commodity suggestions"
+msgstr "वस्तुओं के सुझाव"
+
+msgid "Compare"
+msgstr "तुलना"
+
+msgid "Compare mandis"
+msgstr "मंडियों की तुलना करें"
+
+msgid "Compare mandis after adding your own transport estimate."
+msgstr "अपना परिवहन अनुमान जोड़कर मंडियों की तुलना करें।"
+
+msgid "Compare mandis after your own transport estimate."
+msgstr "अपने खुद के परिवहन अनुमान के बाद मंडियों की तुलना करें।"
+
+msgid "Compare mandis for a commodity and quantity using recorded prices and your transport estimate."
+msgstr "दर्ज दाम और आपके परिवहन अनुमान से किसी वस्तु और मात्रा के लिए मंडियों की तुलना करें।"
+
+msgid "Compared with the best local modal price in %(district)s (₹%(price)s/qtl)."
+msgstr "%(district)s (₹%(price)s/क्विंटल) में सबसे अच्छे स्थानीय मोडल मूल्य की तुलना में।"
+
+msgid "Comparing %(quantity_qtl)s qtl from %(bt_var_1)s."
+msgstr "%(bt_var_1)s से %(quantity_qtl)s क्विंटल की तुलना करना।"
+
+msgid "Condition"
+msgstr "स्थिति"
+
+msgid "Confirm password"
+msgstr "पासवर्ड कन्फ़र्म करें"
+
+msgid "Connect with buyers"
+msgstr "खरीदारों से जुड़ें"
+
+msgid "Controls"
+msgstr "नियंत्रण"
+
+msgid "Core"
+msgstr "कोर"
+
+msgid "Could not load this range. Showing the last available chart."
+msgstr "इस रेंज को लोड नहीं किया जा सका। सबसे हाल में उपलब्ध चार्ट दिखाया जा रहा है।"
+
+msgid "Cream"
+msgstr "क्रीम"
+
+msgid "Cream background, forest green primary, amber accent and AA-safe support tints."
+msgstr "क्रीम पृष्ठभूमि, जंगली हरा मुख्य रंग, एम्बर हाइलाइट और AA-सुरक्षित सहायक रंग।"
+
+msgid "Create a farmer or buyer account on MandiLink."
+msgstr "मंडीलिंक पर किसान या खरीदार खाता बनाएँ।"
+
+msgid "Create a price alert"
+msgstr "दाम अलर्ट बनाएँ"
+
+msgid "Create a price alert and receive a notification when a rule is met."
+msgstr "दाम अलर्ट बनाएँ और नियम पूरे होने पर सूचना पाएँ।"
+
+msgid "Create account"
+msgstr "अकाउंट बनाएँ"
+
+msgid "Create alert"
+msgstr "एक सतर्क बनाएँ"
+
+msgid "Create an account"
+msgstr "अकाउंट बनाएँ"
+
+msgid "Create an alert"
+msgstr "एक सतर्क बनाएँ"
+
+msgid "Create and manage price alerts for the commodities you track."
+msgstr "जिन वस्तुओं पर नज़र रखते हैं, उनके दाम अलर्ट बनाएँ और मैनेज करें।"
+
+msgid "Create your account"
+msgstr "अपना खाता बनाएं"
+
+msgid "Create your account — MandiLink"
+msgstr "अपना अकाउंट बनाएँ — MandiLink"
+
+msgid "Create your first alert above, or open a commodity page and use “Create alert”."
+msgstr "ऊपर अपना पहला अलर्ट बनाएँ, या किसी वस्तु के पृष्ठ पर जाकर “अलर्ट बनाएँ” का उपयोग करें।"
+
+msgid "Daily arrivals and prices come from Agmarknet, published through data.gov.in. Agmarknet is the Agricultural Marketing Information Network. e-NAM is the government's pan-India electronic trading platform that links mandis. MandiLink does not replace either service; it makes public information easier to read and act on."
+msgstr "रोज़ाना आवक और दाम अगमार्कनेट से आते हैं, जो data.gov.in पर प्रकाशित होते हैं। अगमार्कनेट कृषि विपणन सूचना नेटवर्क है। e-NAM सरकार का पूरे भारत का इलेक्ट्रॉनिक व्यापार मंच है जो मंडियों को जोड़ता है। मंडीलिंक इनमें से किसी की जगह नहीं लेता; यह सार्वजनिक जानकारी को पढ़ने और उस पर काम करने में आसान बनाता है।"
+
+msgid "Daily average, with the daily minimum–maximum range shaded behind it."
+msgstr "दैनिक औसत, जिसके पीछे दैनिक न्यूनतम–अधिकतम रेंज को शेड किया गया है।"
+
+msgid "Data at a glance"
+msgstr "एक नज़र में"
+
+msgid "Data display"
+msgstr "आँकड़ों का प्रदर्शन"
+
+msgid "Data last updated"
+msgstr "आँकड़े अंतिम बार अपडेट"
+
+msgid "Data: Agmarknet via data.gov.in"
+msgstr "डेटा: Agmarknet, data.gov.in के माध्यम से"
+
+msgid "Date"
+msgstr "दिनांक"
+
+msgid "Days must be a positive whole number."
+msgstr "दिनों की संख्या एक धनात्मक पूर्ण संख्या होनी चाहिए।"
+
+msgid "Days since arrival"
+msgstr "आने के बाद के दिन"
+
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgid "Demo"
+msgstr "डेमो"
+
+msgid "Demo data"
+msgstr "डेमो डेटा"
+
+msgid "Design review is only available in development."
+msgstr "डिज़ाइन की समीक्षा सिर्फ़ डेवलपमेंट के दौरान की जा सकती है।"
+
+msgid "Design system"
+msgstr "सिस्टम डिज़ाइन करें"
+
+msgid "Design system — MandiLink"
+msgstr "डिज़ाइन सिस्टम — MandiLink"
+
+msgid "Difference between highest and lowest modal price"
+msgstr "सबसे ऊँचे और सबसे निचले मॉडल दाम का अंतर"
+
+msgid "Dismiss message"
+msgstr "संदेश बंद करें"
+
+msgid "Distinct commodities with stored prices"
+msgstr "दर्ज दाम वाली अलग-अलग वस्तुएँ"
+
+msgid "District"
+msgstr "ज़िला"
+
+msgid "District options update after you choose a state."
+msgstr "आपके किसी राज्य का चुनाव करने के बाद डिस्ट्रिक्ट के विकल्प अपडेट हो जाते हैं।"
+
+msgid "Down"
+msgstr "नीचे"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Edit listing"
+msgstr "लिस्टिंग में बदलाव करें"
+
+msgid "Edit my profile"
+msgstr "मेरी प्रोफ़ाइल संपादित करें"
+
+msgid "Edit your listing"
+msgstr "अपनी लिस्टिंग में बदलाव करें"
+
+msgid "Email"
+msgstr "ईमेल"
+
+msgid "Email address"
+msgstr "ईमेल पता"
+
+msgid "Empty and loading"
+msgstr "खाली और लोड स्थिति"
+
+msgid "English"
+msgstr "अंग्रेज़ी"
+
+msgid "Enter a 10-digit Indian mobile number, e.g. 9876543210. Do not include +91."
+msgstr "10 अंकों का भारतीय मोबाइल नंबर डालें, जैसे 9876543210। +91 शामिल न करें।"
+
+msgid "Enter a price as a number, for example 2400."
+msgstr "कीमत को संख्या के रूप में डालें, जैसे कि 2400।"
+
+msgid "Enter a price as a number, for example 2450."
+msgstr "कीमत को संख्या के रूप में डालें, उदाहरण के लिए 2450।"
+
+msgid "Enter a smaller asking price."
+msgstr "मांगी गई कीमत से कम कीमत डालें।"
+
+msgid "Enter a smaller offer price."
+msgstr "ऑफ़र की कम कीमत डालें।"
+
+msgid "Enter a smaller quantity."
+msgstr "कम मात्रा डालें।"
+
+msgid "Enter a smaller threshold."
+msgstr "कोई छोटी सीमा डालें।"
+
+msgid "Enter a smaller transport cost."
+msgstr "ट्रांसपोर्ट की कम लागत डालें।"
+
+msgid "Enter a threshold price."
+msgstr "एक सीमा मूल्य डालें।"
+
+msgid "Enter a valid amount."
+msgstr "एक मान्य राशि डालें।"
+
+msgid "Enter a valid email address."
+msgstr "कृपया कोई मान्य ईमेल एड्रैस लिखें."
+
+msgid "Enter a valid price in rupees per quintal."
+msgstr "प्रति क्विंटल कीमत रुपए में डालें।"
+
+msgid "Enter how much produce you are listing."
+msgstr "दर्ज करें कि आप कितना उत्पाद लिस्ट कर रहे हैं।"
+
+msgid "Enter how much produce you want to sell."
+msgstr "दर्ज करें कि आप कितना उत्पाद बेचना चाहते हैं।"
+
+msgid "Enter how much you want to buy."
+msgstr "दर्ज करें कि आप कितना खरीदना चाहते हैं।"
+
+msgid "Enter quantity as a number, for example 20."
+msgstr "मात्रा को संख्या के रूप में डालें, जैसे कि 20।"
+
+msgid "Enter quantity as a number, for example 5 or 2.5."
+msgstr "मात्रा को संख्या के रूप में डालें, जैसे 5 या 2.5।"
+
+msgid "Enter the threshold as a number, for example 2500."
+msgstr "थ्रेशोल्ड को संख्या के रूप में डालें, उदाहरण के लिए 2500।"
+
+msgid "Enter transport cost as a number, for example 50."
+msgstr "परिवहन लागत को संख्या के रूप में डालें, जैसे कि 50।"
+
+msgid "Enter your asking price per quintal."
+msgstr "प्रति क्विंटल अपनी माँग की कीमत डालें।"
+
+msgid "Enter your email address."
+msgstr "अपना ईमेल पता डालें।"
+
+msgid "Enter your full name."
+msgstr "अपना पूरा नाम डालें।"
+
+msgid "Enter your mobile number."
+msgstr "अपना मोबाइल नंबर डालें."
+
+msgid "Enter your offered price per quintal."
+msgstr "प्रति क्विंटल अपना ऑफ़र किया गया मूल्य डालें।"
+
+msgid "Enter your registered email. We will send a reset link."
+msgstr "अपना रजिस्टर्ड ईमेल डालें। हम एक रीसेट लिंक भेजेंगे।"
+
+msgid "Error"
+msgstr "गड़बड़ी"
+
+msgid "Every market reporting this commodity, sorted by modal price from highest to lowest."
+msgstr "यह वस्तु बताने वाला हर बाज़ार, मॉडल दाम के अनुसार ऊँचे से निचले क्रम में।"
+
+msgid "Expired"
+msgstr "समय-सीमा खत्म हो गई"
+
+msgid "Extra transport (₹/quintal)"
+msgstr "अतिरिक्त परिवहन (₹/क्विंटल)"
+
+msgid "FPO, shop or firm name"
+msgstr "FPO, दुकान या फ़र्म का नाम"
+
+msgid "Failed"
+msgstr "विफल"
+
+msgid "Farmer"
+msgstr "किसान"
+
+msgid "Farmer listing"
+msgstr "किसान की लिस्टिंग"
+
+msgid "Farmer's notes"
+msgstr "किसान के नोट"
+
+msgid "Farmer's village"
+msgstr "किसानों का गाँव"
+
+msgid "Farmer: %(bt_var_1)s · %(bt_var_2)s"
+msgstr "किसान: %(bt_var_1)s · %(bt_var_2)s"
+
+msgid "Farmers list produce; buyers discover it and send offers. You can change your details any time."
+msgstr "किसान अपनी उपज लिस्ट करते हैं; खरीदार उसे देखते हैं और ऑफ़र भेजते हैं। आप किसी भी समय अपनी जानकारी बदल सकते हैं।"
+
+msgid "Farmers must add their village."
+msgstr "किसानों को अपना गाँव जोड़ना होगा।"
+
+msgid "Feedback"
+msgstr "सुझाव"
+
+msgid "Fetch and count rows without writing price data."
+msgstr "दाम डेटा लिखे बिना ही पंक्तियाँ प्राप्त करें और उनकी गिनती करें।"
+
+msgid "Fetch daily mandi prices from data.gov.in and upsert them idempotently."
+msgstr "data.gov.in से दैनिक मंडी की कीमतें प्राप्त करें और उन्हें आइडम्पोटेंट तरीके से अपडेट करें।"
+
+msgid "Fetched at"
+msgstr "इस समय लिया गया:"
+
+msgid "Filter the latest recorded mandi prices by commodity, state and district."
+msgstr "नवीनतम दर्ज मंडी दाम को वस्तु, राज्य और ज़िले से छाँटें।"
+
+msgid "Filter the latest recorded price for each market, commodity, variety and grade. Every figure comes from stored Agmarknet data."
+msgstr "प्रत्येक बाज़ार, कमोडिटी, किस्म और ग्रेड के लिए दर्ज की गई नवीनतम कीमत को फ़िल्टर करें। हर आँकड़ा स्टोर किए गए Agmarknet डेटा से लिया गया है।"
+
+msgid "Filters update the grid without a full page load."
+msgstr "फ़िल्टर पूरे पेज को लोड किए बिना ग्रिड को अपडेट करते हैं।"
+
+msgid "Find best markets"
+msgstr "सबसे अच्छे मार्केट ढूँढें"
+
+msgid "Find the best market for this crop"
+msgstr "इस फ़सल के लिए सबसे अच्छा बाज़ार ढूँढें"
+
+msgid "Finished at"
+msgstr "को खत्म हुआ"
+
+msgid "Forgot password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Fraunces for headings, Inter for body, Noto Sans Devanagari fallback."
+msgstr "शीर्षकों के लिए Fraunces, मुख्य पाठ के लिए Inter, देवनागरी के लिए Noto Sans फ़ॉलबैक।"
+
+msgid "Fresh"
+msgstr "ताज़ा"
+
+msgid "Fresh produce listed by farmers with contact details hidden until an offer is accepted."
+msgstr "किसानों की ताज़ी उपज की सूची; ऑफ़र स्वीकार होने तक संपर्क विवरण छिपे रहते हैं।"
+
+msgid "Fresh produce listed by farmers. Prices are in ₹ per quintal; contact details stay private until an offer is accepted."
+msgstr "किसानों द्वारा लिस्ट किए गए ताज़े उत्पाद। कीमतें प्रति क्विंटल ₹ में हैं; जब तक कोई ऑफ़र स्वीकार नहीं किया जाता, तब तक संपर्क विवरण गोपनीय रहते हैं।"
+
+msgid "Freshness"
+msgstr "ताज़गी"
+
+msgid "From %(bt_var_1)s · %(bt_var_2)s"
+msgstr "%(bt_var_1)s · %(bt_var_2)s से"
+
+msgid "Full name"
+msgstr "पूरा नाम"
+
+msgid "Gain vs local"
+msgstr "स्थानीय के मुकाबले फ़ायदा"
+
+msgid "Gainers"
+msgstr "दाम बढ़े"
+
+msgid "Gap"
+msgstr "अंतर"
+
+msgid "Generate demo price history for existing markets (DEBUG only)."
+msgstr "मौजूदा बाज़ारों के लिए डेमो प्राइस हिस्ट्री जनरेट करें (सिर्फ़ DEBUG)।"
+
+msgid "Generated from the name; collisions get a numeric suffix."
+msgstr "नाम से जनरेट किया गया; टकरावों को एक संख्यात्मक प्रत्यय मिलता है।"
+
+msgid "Ghost action"
+msgstr "हल्का बटन"
+
+msgid "Go"
+msgstr "इस पर जाएँ"
+
+msgid "Grade"
+msgstr "श्रेणीः (r)"
+
+msgid "Heading 1 — Fraunces"
+msgstr "शीर्षक 1 — फ्रॉन्स"
+
+msgid "Heading 2 — Fraunces"
+msgstr "शीर्षक 2 — फ्रॉन्स"
+
+msgid "Heading 3 — Fraunces"
+msgstr "शीर्षक 3 — फ्रॉन्स"
+
+msgid "Heading 4 — Fraunces"
+msgstr "शीर्षक 4 — फ्रॉंस"
+
+msgid "Highest market"
+msgstr "सबसे ऊँचा दाम वाला बाज़ार"
+
+msgid "Hindi text is available on the site; this stores your preference."
+msgstr "साइट पर हिंदी टेक्स्ट उपलब्ध है; यह आपकी पसंद को स्टोर करता है।"
+
+msgid "History builds up daily as we collect prices"
+msgstr "जैसे-जैसे दाम एकत्र होते हैं, इतिहास रोज़ बनता है"
+
+msgid "How MandiLink explains mandi prices, market linkage and the limits of the data."
+msgstr "मंडीलिंक मंडी दाम, बाज़ार जुड़ाव और आँकड़ों की सीमाएँ कैसे समझाता है।"
+
+msgid "How MandiLink helps"
+msgstr "मंडीलिंक कैसे मदद करता है"
+
+msgid "How is this calculated?"
+msgstr "इसका हिसाब कैसे लगाया जाता है?"
+
+msgid "How to read a price"
+msgstr "दाम कैसे पढ़ें"
+
+msgid "I am a"
+msgstr "कौन सा शब्द आपका सबसे अच्छा वर्णन करता है?"
+
+msgid "If an account exists for that email, a reset link is on its way. In development it is printed to the console."
+msgstr "अगर उस ईमेल के लिए कोई अकाउंट मौजूद है, तो उसे रीसेट करने का लिंक भेजा जा रहा है। डेवलपमेंट के दौरान इसे कंसोल पर प्रिंट किया जाता है।"
+
+msgid "If you did not request this, you can ignore this email. Thanks, The MandiLink team"
+msgstr "अगर आपने इसका अनुरोध नहीं किया है, तो आप इस ईमेल को नज़रअंदाज़ कर सकते हैं। धन्यवाद, MandiLink टीम"
+
+msgid "Inbox"
+msgstr "इनबॉक्स"
+
+msgid "Informational only. Not financial advice."
+msgstr "सिर्फ़ जानकारी के लिए। वित्तीय सलाह नहीं।"
+
+msgid "Ink"
+msgstr "स्याही"
+
+msgid "Insights"
+msgstr "इनसाइट्स"
+
+msgid "It is the way a market arrives at a price through supply, demand and information. Clearer information helps farmers judge whether an offer is fair. MandiLink shows recorded minimum, maximum and modal prices, trends, the spread across markets and a comparison with MSP where an official value has been entered."
+msgstr "यह वह तरीका है जिससे बाज़ार आपूर्ति, माँग और जानकारी के आधार पर दाम तय करता है। स्पष्ट जानकारी से किसान यह आँक सकते हैं कि ऑफ़र उचित है या नहीं। मंडीलिंक दर्ज न्यूनतम, अधिकतम और मॉडल दाम, रुझान, बाज़ारों के बीच अंतर और जहाँ आधिकारिक MSP दर्ज है वहाँ उसकी तुलना दिखाता है।"
+
+msgid "It means connecting farmers with buyers and markets beyond their immediate locality, with fewer intermediaries. MandiLink lets farmers list produce, lets verified buyers send offers, and helps compare mandis before deciding where to sell."
+msgstr "इसका अर्थ है किसानों को अपने आस-पास से परे खरीदारों और बाज़ारों से जोड़ना, कम बिचौलियों के साथ। मंडीलिंक किसानों को उपज सूचीबद्ध करने, सत्यापित खरीदारों को ऑफ़र भेजने और बेचने से पहले मंडियों की तुलना करने में मदद करता है।"
+
+msgid "Join MandiLink"
+msgstr "MandiLink में शामिल हों"
+
+msgid "Keep your contact details current so buyers and farmers can reach you."
+msgstr "अपनी संपर्क जानकारी को अपडेट रखें, ताकि खरीदार और किसान आपसे संपर्क कर सकें।"
+
+msgid "Know your price before you sell."
+msgstr "बेचने से पहले अपनी कीमत जानें।"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Last 7 days"
+msgstr "पिछले 7 दिन"
+
+msgid "Last triggered at"
+msgstr "पिछली बार ट्रिगर होने का समय"
+
+msgid "Last triggered: %(bt_var_1)s"
+msgstr "पिछली बार ट्रिगर किया गया: %(bt_var_1)s"
+
+msgid "Last updated: %(bt_var_1)s"
+msgstr "आखिरी अपडेट: %(bt_var_1)s"
+
+msgid "Last updated: —"
+msgstr "आख़िरी अपडेट: —"
+
+msgid "Latest mandi prices, %(bt_var_1)s records in total"
+msgstr "ताज़ा मंडी कीमतें, कुल %(bt_var_1)s रिकॉर्ड"
+
+msgid "Latest modal average"
+msgstr "सबसे नया मोडल औसत"
+
+msgid "Latest recorded modal price for the most-tracked commodities."
+msgstr "सबसे ज़्यादा देखी जाने वाली वस्तुओं का नवीनतम दर्ज मॉडल दाम।"
+
+msgid "Latest recorded prices from %(bt_var_1)s across %(bt_var_2)s market%(bt_var_3)s."
+msgstr "%(bt_var_1)s के नवीनतम दर्ज दाम, %(bt_var_2)s बाज़ार%(bt_var_3)s में।"
+
+msgid "Latest recorded prices: %(bt_var_1)s."
+msgstr "सबसे हाल में दर्ज की गई कीमतें: %(bt_var_1)s।"
+
+msgid "Limitations"
+msgstr "सीमाएँ"
+
+msgid "Line chart of daily average modal price with a shaded minimum to maximum band"
+msgstr "प्रतिदिन औसत मॉडल दाम का रेखा चार्ट, जिसमें न्यूनतम से अधिकतम दाम की छाया दिखी है"
+
+msgid "Link"
+msgstr "लिंक"
+
+msgid "List fresh produce for verified buyers to see and send offers."
+msgstr "ताज़ी उपज सूचीबद्ध करें ताकि सत्यापित खरीदार देखें और ऑफ़र भेजें।"
+
+msgid "List new produce"
+msgstr "नई उपज सूचीबद्ध करें"
+
+msgid "List produce"
+msgstr "उपज सूचीबद्ध करें"
+
+msgid "List your produce"
+msgstr "अपनी उपज लिस्ट करें"
+
+msgid "List your produce to start receiving offers from buyers."
+msgstr "खरीदारों से ऑफ़र पाने के लिए अपनी उपज सूचीबद्ध करें।"
+
+msgid "Listing"
+msgstr "सूची"
+
+msgid "Listing closed."
+msgstr "लिस्टिंग बंद की गई।"
+
+msgid "Listing marked as sold."
+msgstr "लिस्टिंग को बेचा गया के रूप में मार्क किया गया।"
+
+msgid "Listing pages"
+msgstr "सूची के पृष्ठ"
+
+msgid "Listing updated."
+msgstr "लिस्टिंग अपडेट की गई।"
+
+msgid "Listings from farmers · contact hidden until accepted"
+msgstr "किसानों की लिस्टिंग · संपर्क जानकारी तब तक छिपी रहेगी, जब तक स्वीकार नहीं किया जाता"
+
+msgid "Live database"
+msgstr "लाइव डेटाबेस"
+
+msgid "Loading"
+msgstr "लोड हो रहा है"
+
+msgid "Loading…"
+msgstr "लोड हो रहा है…"
+
+msgid "Local mandi"
+msgstr "स्थानीय मंडी"
+
+msgid "Location"
+msgstr "लोकेशन"
+
+msgid "Log out"
+msgstr "लॉग आउट"
+
+msgid "Login"
+msgstr "लॉग इन"
+
+msgid "Losers"
+msgstr "दाम घटे"
+
+msgid "Lowest market"
+msgstr "सबसे निचला दाम वाला बाज़ार"
+
+msgid "MSP (₹/qtl)"
+msgstr "न्यूनतम समर्थन मूल्य (₹/क्विंटल)"
+
+msgid "MSP and sell signal"
+msgstr "MSP और बिक्री का संकेत"
+
+msgid "MSP comparison"
+msgstr "एमएसपी (MSP) की तुलना"
+
+msgid "MSP is a price the government announces for selected crops. It is a floor reference, not a guarantee that every farmer sells at MSP. MSP values on MandiLink are entered by an administrator from official sources."
+msgstr "MSP वह दाम है जो सरकार कुछ चुनी हुई फसलों के लिए घोषित करती है। यह एक निचली सीमा का संदर्भ है, इस गारंटी का नहीं कि हर किसान MSP पर बेचेगा। मंडीलिंक पर MSP मान प्रशासक द्वारा आधिकारिक स्रोतों से दर्ज किए जाते हैं।"
+
+msgid "MSP not available for this crop"
+msgstr "इस फ़सल के लिए एमएसपी उपलब्ध नहीं है"
+
+msgid "Main navigation"
+msgstr "मुख्य नेविगेशन"
+
+msgid "Mandi prices, made clear"
+msgstr "मंडी के दाम, आसान भाषा में"
+
+msgid "MandiLink"
+msgstr "मंडीलिंक"
+
+msgid "MandiLink is a simple, farmer-friendly layer over public mandi information."
+msgstr "मंडीलिंक सार्वजनिक मंडी जानकारी पर आधारित एक सरल, किसान-अनुकूल परत है।"
+
+msgid "MandiLink price alert: %(commodity)s"
+msgstr "MandiLink प्राइस अलर्ट: %(commodity)s"
+
+msgid "MandiLink stores real Agmarknet prices. Check back once data has been imported."
+msgstr "मंडीलिंक असली अगमार्कनेट दाम रखता है। डेटा आने के बाद दोबारा देखें।"
+
+msgid "MandiLink — Know your price before you sell"
+msgstr "मंडीलिंक — बेचने से पहले अपनी कीमत जानें"
+
+msgid "MandiLink — know your price before you sell."
+msgstr "मंडीलिंक — बेचने से पहले अपनी कीमत जानें।"
+
+msgid "Mandis covered"
+msgstr "मंडियाँ शामिल"
+
+msgid "Mandis will appear here after the next successful price sync."
+msgstr "अगली सफल दाम सिंक के बाद मंडियाँ यहाँ दिखेंगी।"
+
+msgid "Mark all read"
+msgstr "सभी को 'पढ़ लिया गया' के रूप में मार्क करें"
+
+msgid "Mark open or reserved listings older than N days as expired."
+msgstr "N दिनों से ज़्यादा पुरानी खुली या रिज़र्व की गई लिस्टिंग को समय-सीमा समाप्त हो चुकी के रूप में चिह्नित करें।"
+
+msgid "Mark sold"
+msgstr "बिक चुका है के रूप में चिह्नित करें"
+
+msgid "Marked %(count)s %(label)s as read."
+msgstr "%(count)s %(label)s को पढ़ा हुआ मार्क किया गया।"
+
+msgid "Market"
+msgstr "बाज़ार"
+
+msgid "Market (optional)"
+msgstr "मार्केट (ज़रूरी नहीं)"
+
+msgid "Market linkage"
+msgstr "बाज़ार से संबंध"
+
+msgid "Market or commodity"
+msgstr "बाज़ार या वस्तु"
+
+msgid "Marketing year"
+msgstr "मार्केटिंग वर्ष"
+
+msgid "Marketplace"
+msgstr "बाज़ार"
+
+msgid "Marketplace dashboard"
+msgstr "बाज़ार डैशबोर्ड"
+
+msgid "Marketplace — MandiLink"
+msgstr "बाज़ार — मंडीलिंक"
+
+msgid "Markets"
+msgstr "बाज़ार"
+
+msgid "Markets on the latest date"
+msgstr "नवीनतम तारीख़ के बाज़ार"
+
+msgid "Markets reporting prices"
+msgstr "दाम बताने वाले बाज़ार"
+
+msgid "Max"
+msgstr "अधिकतम"
+
+msgid "Max price (₹/qtl)"
+msgstr "अधिकतम कीमत (₹/क्विंटल)"
+
+msgid "Max quintals"
+msgstr "अधिकतम क्विंटल"
+
+msgid "Max ₹/qtl"
+msgstr "अधिकतम ₹/क्विंटल"
+
+msgid "Maximum %(label)s must be at least the minimum."
+msgstr "अधिकतम %(label)s कम-से-कम न्यूनतम के बराबर होना चाहिए।"
+
+msgid "Message"
+msgstr "मैसेज"
+
+msgid "Message to the farmer"
+msgstr "किसान को मैसेज"
+
+msgid "Metric"
+msgstr "मापदंड"
+
+msgid "Min"
+msgstr "कम से कम"
+
+msgid "Min / Max price"
+msgstr "न्यूनतम / अधिकतम दाम"
+
+msgid "Min price (₹/qtl)"
+msgstr "न्यूनतम कीमत (₹/क्विंटल)"
+
+msgid "Min quintals"
+msgstr "न्यूनतम क्विंटल"
+
+msgid "Min ₹/qtl"
+msgstr "न्यूनतम ₹/क्विंटल"
+
+msgid "Mobile"
+msgstr "मोबाइल"
+
+msgid "Mobile number"
+msgstr "मोबाइल नंबर"
+
+msgid "Modal"
+msgstr "मोडल"
+
+msgid "Modal price"
+msgstr "मॉडल दाम"
+
+msgid "Modal price (₹/qtl)"
+msgstr "मोडल मूल्य (₹/क्विंटल)"
+
+msgid "Modal prices for %(bt_var_1)s on %(bt_var_2)s"
+msgstr "%(bt_var_2)s को %(bt_var_1)s के मॉडल दाम"
+
+msgid "Most Indian farmers are small and sell soon after harvest, often to a local trader or commission agent near their village or mandi. The trader may know prices in many mandis; the farmer usually knows one or two. Without a reference price, trend or minimum support price, it is hard to judge an offer."
+msgstr "अधिकतर भारतीय किसान छोटे हैं और फसल काटते ही जल्दी बेच देते हैं, अक्सर अपने गाँव या मंडी के पास के व्यापारी या कमीशन एजेंट को। व्यापारी कई मंडियों के दाम जानता है; किसान आमतौर पर एक-दो ही जानता है। संदर्भ दाम, रुझान या न्यूनतम समर्थन मूल्य के बिना ऑफ़र का सही मूल्याँकन कठिन होता है।"
+
+msgid "Movement"
+msgstr "बदलाव"
+
+msgid "Muted"
+msgstr "ब्रुश (B)"
+
+msgid "My alerts"
+msgstr "मेरे अलर्ट"
+
+msgid "My dashboard"
+msgstr "मेरा डैशबोर्ड"
+
+msgid "My dashboard — MandiLink"
+msgstr "मेरा डैशबोर्ड — MandiLink"
+
+msgid "My district"
+msgstr "मेरा जिला"
+
+msgid "My district (optional)"
+msgstr "मेरा जिला (ज़रूरी नहीं)"
+
+msgid "My listings"
+msgstr "मेरी लिस्टिंग"
+
+msgid "My offers"
+msgstr "मेरे ऑफ़र"
+
+msgid "My profile"
+msgstr "मेरी प्रोफ़ाइल"
+
+msgid "My profile — MandiLink"
+msgstr "मेरा प्रोफ़ाइल — MandiLink"
+
+msgid "Namaste, %(bt_var_1)s"
+msgstr "नमस्ते, %(bt_var_1)s"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Name (Hindi)"
+msgstr "नाम (हिंदी)"
+
+msgid "Name as supplied by the API, preserved for display."
+msgstr "API द्वारा दिया गया नाम, जिसे दिखाने के लिए सुरक्षित रखा गया है।"
+
+msgid "Near average"
+msgstr "औसत के करीब"
+
+msgid "Net / quintal"
+msgstr "शुद्ध / क्विंटल"
+
+msgid "Net price = modal price minus your extra transport cost for mandis outside your district. Gain is measured against the best modal price in your district."
+msgstr "शुद्ध कीमत = आपके जिले के बाहर स्थित मंडियों के लिए आपके अतिरिक्त परिवहन खर्च को मोडल कीमत से घटाने पर प्राप्त होने वाली राशि। लाभ की गणना आपके जिले में उपलब्ध सबसे अच्छी मॉडल कीमत के आधार पर की जाती है।"
+
+msgid "New listing"
+msgstr "नई लिस्टिंग"
+
+msgid "New offer from %(buyer)s: ₹%(price)s/qtl for %(quantity)s qtl of %(commodity)s."
+msgstr "%(buyer)s की ओर से नया ऑफ़र: %(commodity)s के %(quantity)s क्विंटल के लिए ₹%(price)s/क्विंटल।"
+
+msgid "Next →"
+msgstr "अगला"
+
+msgid "No alerts yet"
+msgstr "अभी कोई अलर्ट नहीं"
+
+msgid "No change"
+msgstr "कोई बदलाव नहीं आया है"
+
+msgid "No commodities found."
+msgstr "कोई कमोडिटी नहीं मिली।"
+
+msgid "No crops found. Check the spelling or browse Price Explorer."
+msgstr "कोई फ़सल नहीं मिली। स्पेलिंग की जाँच करें या प्राइस एक्सप्लोरर ब्राउज़ करें।"
+
+msgid "No listings match these filters"
+msgstr "इन फ़िल्टर से कोई सूची नहीं मिली"
+
+msgid "No listings yet"
+msgstr "अभी कोई सूची नहीं"
+
+msgid "No mandi prices found for these filters"
+msgstr "इन फ़िल्टर के लिए कोई मंडी दाम नहीं मिला"
+
+msgid "No market found in %(district)s; gain_vs_local is not available because there is no local baseline."
+msgstr "%(district)s में कोई मार्केट नहीं मिला; gain_vs_local उपलब्ध नहीं है, क्योंकि कोई लोकल बेसलाइन नहीं है।"
+
+msgid "No market prices yet"
+msgstr "अभी कोई बाज़ार दाम नहीं"
+
+msgid "No market reported"
+msgstr "कोई बाज़ार रिपोर्ट नहीं"
+
+msgid "No matching prices"
+msgstr "कोई मेल खाते दाम नहीं"
+
+msgid "No modal prices have been reported for %(commodity)s%(scope)s yet."
+msgstr "%(commodity)s%(scope)s के लिए अभी तक कोई भी मोडल मूल्य रिपोर्ट नहीं किए गए हैं।"
+
+msgid "No notifications yet"
+msgstr "अभी कोई सूचना नहीं"
+
+msgid "No notifications yet. New offers and their outcomes will appear here."
+msgstr "अभी तक कोई नोटिफ़िकेशन नहीं है। नए ऑफ़र और उनके नतीजे यहाँ दिखाई देंगे।"
+
+msgid "No notifications yet. Price alerts and offers will appear here."
+msgstr "अभी तक कोई सूचना नहीं है। दाम अलर्ट और ऑफ़र यहाँ दिखाई देंगे।"
+
+msgid "No offers received"
+msgstr "कोई ऑफ़र प्राप्त नहीं"
+
+msgid "No offers yet"
+msgstr "अभी कोई ऑफ़र नहीं"
+
+msgid "No official MSP row has been entered yet. We never guess a support price."
+msgstr "अभी तक कोई आधिकारिक MSP पंक्ति दर्ज नहीं की गई है। हम कभी भी समर्थन मूल्य का अनुमान नहीं लगाते।"
+
+msgid "No prices yet"
+msgstr "अभी कोई दाम नहीं"
+
+msgid "No recorded price for this commodity"
+msgstr "इस कमोडिटी के लिए कोई कीमत रिकॉर्ड नहीं की गई है"
+
+msgid "No stored price history is available for %(commodity)s%(scope)s."
+msgstr "%(commodity)s%(scope)s के लिए कोई भी संग्रहित मूल्य इतिहास उपलब्ध नहीं है।"
+
+msgid "No stored prices for this commodity yet. History appears after the next successful sync."
+msgstr "इस कमोडिटी के लिए अभी तक कोई कीमत स्टोर नहीं की गई है। अगली बार सिंक सफलतापूर्वक होने के बाद इतिहास दिखाई देगा।"
+
+msgid "Not available for your account — MandiLink"
+msgstr "आपके अकाउंट के लिए उपलब्ध नहीं है — MandiLink"
+
+msgid "Not enough history"
+msgstr "इतिहास पर्याप्त नहीं है"
+
+msgid "Not enough price history yet to compare today's average with the 30-day average. %(disclaimer)s"
+msgstr "आज के औसत की तुलना 30 दिनों के औसत से करने के लिए अभी तक पर्याप्त मूल्य इतिहास उपलब्ध नहीं है। %(disclaimer)s"
+
+msgid "Not financial advice."
+msgstr "आर्थिक सलाह"
+
+msgid "Notes"
+msgstr "टीप"
+
+msgid "Nothing here yet"
+msgstr "यहाँ अभी कुछ नहीं है"
+
+msgid "Nothing was sent anywhere — correct the details and try again."
+msgstr "कहीं भी कुछ भी नहीं भेजा गया — विवरण ठीक करें और फिर से कोशिश करें।"
+
+msgid "Notification pages"
+msgstr "सूचनाओं के पृष्ठ"
+
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+msgid "Notifications — MandiLink"
+msgstr "नोटिफ़िकेशन — MandiLink"
+
+msgid "Notifications, %(count)s unread"
+msgstr "सूचनाएँ, %(count)s अपठित"
+
+msgid "Notifications, no unread messages"
+msgstr "सूचनाएँ, कोई अपठित संदेश नहीं"
+
+msgid "Notify me when the price is"
+msgstr "जब दाम ऐसा हो, मुझे सूचित करें"
+
+msgid "Number of past days (default: 45)."
+msgstr "पिछले दिनों की संख्या (डिफ़ॉल्ट: 45)।"
+
+msgid "Offer accepted. The listing is now reserved."
+msgstr "ऑफ़र स्वीकार किया गया। अब लिस्टिंग रिज़र्व की गई है।"
+
+msgid "Offer price must be more than zero."
+msgstr "ऑफ़र की कीमत शून्य से ज़्यादा होनी चाहिए।"
+
+msgid "Offer withdrawn."
+msgstr "ऑफ़र वापस लिया गया।"
+
+msgid "Offered price (₹/quintal)"
+msgstr "प्रस्तावित मूल्य (₹/क्विंटल)"
+
+msgid "Offers received"
+msgstr "ऑफ़र मिले"
+
+msgid "Official source"
+msgstr "आधिकारिक स्रोत"
+
+msgid "Official source URL"
+msgstr "आधिकारिक स्रोत का URL"
+
+msgid "Official year label, e.g. 2026-27."
+msgstr "आधिकारिक वर्ष का लेबल, जैसे कि 2026-27।"
+
+msgid "Older →"
+msgstr "पुराना"
+
+msgid "Only %(available)s quintals are available."
+msgstr "सिर्फ़ %(available)s क्विंटल उपलब्ध हैं।"
+
+msgid "Only %(quantity)s quintals are available."
+msgstr "सिर्फ़ %(quantity)s क्विंटल उपलब्ध हैं।"
+
+msgid "Only buyer accounts can send offers."
+msgstr "सिर्फ़ खरीदार अकाउंट ही ऑफ़र भेज सकते हैं।"
+
+msgid "Only farmer accounts can manage listings."
+msgstr "सिर्फ़ किसान अकाउंट से ही लिस्टिंग मैनेज की जा सकती हैं।"
+
+msgid "Only pending offers can be withdrawn."
+msgstr "सिर्फ़ पेंडिंग ऑफ़र वापस लिए जा सकते हैं।"
+
+msgid "Only recorded mandi prices are used. No guesswork."
+msgstr "सिर्फ़ रिकॉर्ड किए गए मंडी के दाम इस्तेमाल किए जाते हैं। कोई अनुमान नहीं लगाया जाता।"
+
+msgid "Only sync this commodity."
+msgstr "सिर्फ़ इस कमोडिटी को सिंक करें।"
+
+msgid "Only sync this state."
+msgstr "सिर्फ़ इस राज्य को सिंक करें।"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Open explorer"
+msgstr "दाम खोजें"
+
+msgid "Optional delivery or quality details"
+msgstr "डिलीवरी या क्वालिटी से जुड़ी वैकल्पिक जानकारी"
+
+msgid "Optional grouping set by an admin, never inferred from the API."
+msgstr "एडमिन द्वारा सेट किया गया वैकल्पिक ग्रुपिंग सेट, जिसे कभी भी API से अनुमानित नहीं किया जाता।"
+
+msgid "Optional, e.g. Red Onion"
+msgstr "वैकल्पिक, जैसे लाल प्याज़"
+
+msgid "Page %(bt_var_1)s of %(bt_var_2)s · %(bt_var_3)s results"
+msgstr "पेज %(bt_var_1)s / %(bt_var_2)s · %(bt_var_3)s नतीजे"
+
+msgid "Page not found — MandiLink"
+msgstr "पेज नहीं मिला — MandiLink"
+
+msgid "Page size (default: 1000)."
+msgstr "पेज का आकार (डिफ़ॉल्ट: 1000)।"
+
+msgid "Palette"
+msgstr "रंग पैलेट"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Password reset — MandiLink"
+msgstr "पासवर्ड रीसेट — MandiLink"
+
+msgid "Passwords do not match."
+msgstr "पासवर्ड मेल नहीं खाते।"
+
+msgid "Path to the CSV file containing official MSP rows."
+msgstr "आधिकारिक MSP पंक्तियों वाली CSV फ़ाइल का पथ।"
+
+msgid "Pause"
+msgstr "रोकें"
+
+msgid "Paused"
+msgstr "रोके गए"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Phase 2 review"
+msgstr "चरण 2 की समीक्षा"
+
+msgid "Phone numbers are never shown publicly. They appear only on an accepted offer."
+msgstr "फ़ोन नंबर कभी भी सार्वजनिक रूप से नहीं दिखाए जाते। वे सिर्फ़ एक्सेप्ट किए गए ऑफ़र पर दिखाई देते हैं।"
+
+msgid "Pick a commodity, add your quantity and district, then we will rank the latest mandi prices for you."
+msgstr "वस्तु चुनें, मात्रा और ज़िला जोड़ें, फिर हम आपके लिए नवीनतम मंडी दाम क्रमबद्ध करेंगे।"
+
+msgid "Pick a strong password you have not used before."
+msgstr "एक मज़बूत पासवर्ड चुनें, जिसका आपने पहले कभी इस्तेमाल नहीं किया हो।"
+
+msgid "Please check these details"
+msgstr "कृपया इन विवरणों की जाँच करें"
+
+msgid "Post a listing and talk to local buyers without sharing your number publicly."
+msgstr "लिस्टिंग पोस्ट करें और अपना नंबर सार्वजनिक रूप से शेयर किए बिना स्थानीय खरीदारों से बात करें।"
+
+msgid "Preferred language"
+msgstr "पसंदीदा भाषा"
+
+msgid "Price Explorer"
+msgstr "दाम खोजें"
+
+msgid "Price Explorer — MandiLink"
+msgstr "दाम खोजें — मंडीलिंक"
+
+msgid "Price alert created."
+msgstr "दाम अलर्ट बनाया गया।"
+
+msgid "Price alerts"
+msgstr "दाम अलर्ट"
+
+msgid "Price alerts and marketplace offers will appear here when they need your attention."
+msgstr "दाम अलर्ट और बाज़ार ऑफ़र यहाँ तब दिखेंगे जब उन पर आपका ध्यान चाहिए।"
+
+msgid "Price alerts — MandiLink"
+msgstr "दाम अलर्ट — मंडीलिंक"
+
+msgid "Price check"
+msgstr "दाम जाँच"
+
+msgid "Price falls below"
+msgstr "कीमत इससे कम हो जाती है"
+
+msgid "Price results pages"
+msgstr "दामों के पृष्ठ"
+
+msgid "Price rises above"
+msgstr "दाम इससे ऊपर जाता है"
+
+msgid "Price snapshot"
+msgstr "दाम का स्नैपशॉट"
+
+msgid "Prices"
+msgstr "दाम"
+
+msgid "Prices are in rupees per quintal. One quintal is 100 kg; ₹ per kg is the same number divided by 100."
+msgstr "दाम ₹ प्रति क्विंटल में हैं। एक क्विंटल 100 किग्रा होता है; प्रति किग्रा दाम उसी संख्या को 100 से भाग देकर मिलता है।"
+
+msgid "Prices are shown for the latest date on which each market reported."
+msgstr "हर बाज़ार द्वारा रिपोर्ट की गई आखिरी तारीख के लिए कीमतें दिखाई गई हैं।"
+
+msgid "Prices will appear after the first sync"
+msgstr "पहली सिंक के बाद दाम यहाँ दिखेंगे"
+
+msgid "Primary"
+msgstr "प्राथमिक"
+
+msgid "Primary action"
+msgstr "मुख्य कार्रवाई"
+
+msgid "Primary soft"
+msgstr "प्राथमिक सॉफ़्ट"
+
+msgid "Produce listed by a farmer, with an indicative mandi reference price."
+msgstr "किसान की सूचीबद्ध उपज, संदर्भ के लिए अनुमानित मंडी दाम के साथ।"
+
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "Profile not set up"
+msgstr "प्रोफ़ाइल सेट नहीं हुई"
+
+msgid "Publish listing"
+msgstr "लिस्टिंग पब्लिश करें"
+
+msgid "Quality, packaging, minimum lot…"
+msgstr "क्वालिटी, पैकेजिंग, न्यूनतम लॉट…"
+
+msgid "Quantity"
+msgstr "मात्रा"
+
+msgid "Quantity (quintals)"
+msgstr "मात्रा (क्विंटल)"
+
+msgid "Quantity cannot be more than 10,000 quintals."
+msgstr "मात्रा 10,000 क्विंटल से ज़्यादा नहीं हो सकती।"
+
+msgid "Quantity must be at least 0.01 quintal."
+msgstr "मात्रा कम-से-कम 0.01 क्विंटल होनी चाहिए।"
+
+msgid "Quantity must be at least 0.1 quintal."
+msgstr "मात्रा कम-से-कम 0.1 क्विंटल होनी चाहिए।"
+
+msgid "Ranked options"
+msgstr "रैंकिंग के आधार पर विकल्प"
+
+msgid "Read"
+msgstr "पढ़ें"
+
+msgid "Read price alerts and marketplace notifications."
+msgstr "दाम अलर्ट और बाज़ार सूचनाएँ पढ़ें।"
+
+msgid "Ready to sell?"
+msgstr "बेचने के लिए तैयार हैं?"
+
+msgid "Real Agmarknet mandi prices, simple trends and local buyers in one calm place."
+msgstr "असली अगमार्कनेट मंडी दाम, आसान रुझान और स्थानीय खरीदार एक ही जगह।"
+
+msgid "Real Agmarknet prices, simple trends and local buyers — in one calm place."
+msgstr "असली अगमार्कनेट दाम, आसान रुझान और स्थानीय खरीदार — एक ही जगह।"
+
+msgid "Real mandi prices, simple trends and local buyers."
+msgstr "असली मंडी दाम, आसान रुझान और स्थानीय खरीदार।"
+
+msgid "Recent modal prices, trends and MSP comparison for one commodity across mandis."
+msgstr "किसी एक वस्तु के सभी मंडियों के हालिया मॉडल दाम, रुझान और MSP तुलना।"
+
+msgid "Reject"
+msgstr "नामंज़ूर करें"
+
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+msgid "Relative modal price: %(bt_var_1)s percent of the highest market"
+msgstr "सापेक्ष मोडल कीमत: सबसे ऊँचे बाज़ार की कीमत का %(bt_var_1)s प्रतिशत"
+
+msgid "Reporting today"
+msgstr "आज दाम बताने वाले"
+
+msgid "Request a fresh link and try again."
+msgstr "नया लिंक माँगें और फिर प्रयास करें।"
+
+msgid "Request a link to reset your MandiLink password."
+msgstr "मंडीलिंक पासवर्ड रीसेट करने का लिंक माँगें।"
+
+msgid "Request a new link"
+msgstr "नया लिंक माँगें"
+
+msgid "Reserved"
+msgstr "सुरक्षित"
+
+msgid "Reset link sent"
+msgstr "रीसेट लिंक भेजा गया"
+
+msgid "Reset link sent — MandiLink"
+msgstr "रीसेट लिंक भेजा गया — MandiLink"
+
+msgid "Reset password — MandiLink"
+msgstr "पासवर्ड रीसेट करें — MandiLink"
+
+msgid "Reset your password"
+msgstr "अपना पासवर्ड रीसेट करें"
+
+msgid "Review MandiLink colours, typography and reusable components."
+msgstr "मंडीलिंक के रंग, फ़ॉन्ट और दोबारा इस्तेमाल होने वाले घटक देखें।"
+
+msgid "Role"
+msgstr "भूमिका"
+
+msgid "Rows created"
+msgstr "पंक्तियाँ बनाई गईं"
+
+msgid "Rows fetched"
+msgstr "पंक्तियाँ फ़ेच की गईं"
+
+msgid "Rows skipped"
+msgstr "छोड़ी गई पंक्तियाँ"
+
+msgid "Rows updated"
+msgstr "पंक्तियाँ अपडेट की गईं"
+
+msgid "Running"
+msgstr "दौड़ लगाना"
+
+msgid "Save changes"
+msgstr "परिवर्तन सहेजें"
+
+msgid "Search"
+msgstr "खोज"
+
+msgid "Search a commodity"
+msgstr "वस्तु खोजें"
+
+msgid "Search prices"
+msgstr "दाम खोजें"
+
+msgid "Season"
+msgstr "मौसम"
+
+msgid "Secondary action"
+msgstr "दूसरा बटन"
+
+msgid "See how a commodity's average has moved over time."
+msgstr "देखें कि समय के साथ किसी वस्तु का औसत दाम कैसे बदला है।"
+
+msgid "See the latest modal, minimum and maximum prices reported across mandis."
+msgstr "सभी मंडियों में बताई गई नवीनतम मॉडल, न्यूनतम और अधिकतम कीमतों पर गौर करें।"
+
+msgid "See which mandi leaves you with the most money after transport. Prices come from our latest stored Agmarknet data; transport is your own estimate."
+msgstr "देखें कि कौन-सी मंडी आपको परिवहन के बाद सबसे ज़्यादा पैसे देती है। कीमतें हमारे द्वारा स्टोर किए गए नवीनतम एगमार्कनेट डेटा से ली गई हैं; परिवहन का खर्च आपका अपना अनुमान है।"
+
+msgid "Select district"
+msgstr "जिला चुनें"
+
+msgid "Select state"
+msgstr "राज्य चुनें"
+
+msgid "Sell signal"
+msgstr "सेल सिग्नल"
+
+msgid "Send an offer"
+msgstr "ऑफ़र भेजें"
+
+msgid "Send offer"
+msgstr "ऑफ़र भेजें"
+
+msgid "Send reset link"
+msgstr "रीसेट लिंक भेजें"
+
+msgid "Set new password"
+msgstr "नया पासवर्ड सेट करें"
+
+msgid "Show prices in"
+msgstr "कीमतें इस करेंसी में दिखाएँ"
+
+msgid "Sign in"
+msgstr "साइन इन करें"
+
+msgid "Sign in as a buyer"
+msgstr "खरीदार के रूप में साइन इन करें"
+
+msgid "Sign in to MandiLink to manage listings, offers and price alerts."
+msgstr "सूचियाँ, ऑफ़र और दाम अलर्ट मैनेज करने के लिए मंडीलिंक में साइन इन करें।"
+
+msgid "Sign in — MandiLink"
+msgstr "साइन इन करें — MandiLink"
+
+msgid "Sign up"
+msgstr "साइन अप"
+
+msgid "Simple by design"
+msgstr "सरल डिज़ाइन"
+
+msgid "Skip to content"
+msgstr "सामग्री पर जाएँ"
+
+msgid "Slug"
+msgstr "स्लग"
+
+msgid "Small muted text — Inter, #6B7266."
+msgstr "छोटा फीका टेक्स्ट — Inter, #6B7266."
+
+msgid "Snapshot"
+msgstr "झलक"
+
+msgid "Sold"
+msgstr "बिक गया"
+
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हुई है"
+
+msgid "Something went wrong — MandiLink"
+msgstr "कोई गड़बड़ी हुई — MandiLink"
+
+msgid "Source"
+msgstr "स्रोत"
+
+msgid "Spread (high − low)"
+msgstr "अंतर (ऊँचा − निचला)"
+
+msgid "Staff-set. Only verified buyers display a Verified badge."
+msgstr "स्टाफ़ द्वारा सेट किया गया। केवल वेरिफ़ाइड खरीदारों को वेरिफ़ाइड बैज दिखाया जाता है।"
+
+msgid "Stale"
+msgstr "पुराना"
+
+msgid "Start typing a crop, e.g. Onion"
+msgstr "फसल लिखना शुरू करें, जैसे प्याज़"
+
+msgid "Started at"
+msgstr "यहाँ सहेजें"
+
+msgid "State"
+msgstr "राज्य"
+
+msgid "State (optional)"
+msgstr "राज्य (ज़रूरी नहीं)"
+
+msgid "States"
+msgstr "राज्य"
+
+msgid "States and union territories"
+msgstr "राज्य और केंद्र शासित प्रदेश"
+
+msgid "States covered"
+msgstr "राज्य शामिल"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Stay ahead"
+msgstr "आगे रहें"
+
+msgid "Success"
+msgstr "सफल"
+
+msgid "Surface"
+msgstr "सतल चौड़ाई"
+
+msgid "The date to which the price record belongs."
+msgstr "वह तारीख़ जिससे दाम का रिकॉर्ड संबंधित है।"
+
+msgid "The farmer did not accept your offer for %(commodity)s."
+msgstr "किसान ने %(commodity)s के लिए आपका ऑफ़र स्वीकार नहीं किया।"
+
+msgid "The link may have changed, or the page may not exist yet."
+msgstr "हो सकता है कि लिंक बदल गया हो या फिर पेज अभी मौजूद न हो।"
+
+msgid "The lowest and highest traded prices reported that day."
+msgstr "उस दिन बताए गए सबसे निचले और सबसे ऊँचे व्यापार दाम।"
+
+msgid "The most common traded price in that mandi that day."
+msgstr "उस मंडी में उस दिन सबसे अधिक चलने वाला व्यापार दाम।"
+
+msgid "The problem"
+msgstr "समस्या"
+
+msgid "The shaded band shows the lowest to highest modal price reported each day."
+msgstr "छायांकित पट्टी हर दिन रिपोर्ट किए गए सबसे कम से सबसे ज़्यादा मॉडल दाम दिखाती है।"
+
+msgid "The source publishes current or recent-day data, not deep history. Stored history grows only from the day prices are imported. Missing or non-numeric prices are left blank. MandiLink is informational and is not financial advice; check the real offer, quality and transport cost before you sell."
+msgstr "स्रोत वर्तमान या हाल के दिनों के आँकड़े देता है, गहरा इतिहास नहीं। संग्रहीत इतिहास केवल उसी दिन से बढ़ता है जब से दाम आयात किए गए हैं। गुम या गैर-संख्यात्मक दाम खाली रखे जाते हैं। मंडीलिंक केवल सूचनात्मक है, वित्तीय सलाह नहीं; बेचने से पहले असली ऑफ़र, गुणवत्ता और परिवहन लागत जाँचें।"
+
+msgid "This account cannot open that page. Browse public mandi prices instead."
+msgstr "इस खाते से यह पृष्ठ नहीं खुल सकता। इसके बजाय सार्वजनिक मंडी दाम देखें।"
+
+msgid "This area is for %(required_role_label)s accounts. Your account has a different role."
+msgstr "यह क्षेत्र %(required_role_label)s अकाउंट के लिए है। आपके अकाउंट की भूमिका अलग है।"
+
+msgid "This is %(percent)s%% %(direction)s today's reference price."
+msgstr "यह %(percent)s%% %(direction)s आज का संदर्भ मूल्य है।"
+
+msgid "This is %(percent)s%% %(direction)s today's reference price. Please double-check your price before listing."
+msgstr "यह आज का %(percent)s%% %(direction)s रेफ़रेंस प्राइस है। लिस्टिंग से पहले कृपया अपनी कीमत को अच्छी तरह से जाँच लें।"
+
+msgid "This is close to today's reference price."
+msgstr "यह आज के संदर्भ मूल्य के करीब है।"
+
+msgid "This is your listing. Review the offers below."
+msgstr "यह आपकी लिस्टिंग है। नीचे दिए गए ऑफ़र पर गौर करें।"
+
+msgid "This listing is already sold."
+msgstr "यह लिस्टिंग पहले ही बिक चुकी है।"
+
+msgid "This listing is no longer open for new offers."
+msgstr "यह लिस्टिंग अब नए ऑफ़र के लिए उपलब्ध नहीं है।"
+
+msgid "This listing is reserved."
+msgstr "यह लिस्टिंग रिज़र्व की गई है।"
+
+msgid "This offer has already been decided."
+msgstr "इस ऑफ़र पर पहले ही फ़ैसला किया जा चुका है।"
+
+msgid "This page isn't here"
+msgstr "यह पेज यहाँ नहीं है"
+
+msgid "This page isn’t for your account"
+msgstr "यह पेज आपके अकाउंट के लिए नहीं है"
+
+msgid "This reset link is no longer valid"
+msgstr "यह रीसेट लिंक अब मान्य नहीं है"
+
+msgid "Threshold (₹/qtl)"
+msgstr "सीमा (₹/क्विंटल)"
+
+msgid "Threshold (₹/quintal)"
+msgstr "सीमा (₹/क्विंटल)"
+
+msgid "Threshold is in ₹ per quintal (100 kg). You can change or delete an alert any time."
+msgstr "थ्रेशोल्ड प्रति क्विंटल (100 किलोग्राम) पर ₹ में है। आप किसी भी समय अलर्ट बदल सकते हैं या डिलीट कर सकते हैं।"
+
+msgid "Threshold must be more than zero."
+msgstr "थ्रेशोल्ड शून्य से ज़्यादा होना चाहिए।"
+
+msgid "Toasts"
+msgstr "सूचना बॉक्स"
+
+msgid "Today"
+msgstr "आज"
+
+msgid "Today vs the 30-recorded-date average."
+msgstr "आज की तुलना में 30 रिकॉर्ड की गई तारीखों का औसत।"
+
+msgid "Today&rsquo;s average &divide; 30-day average. 1.05+ is above, 0.95 or less is below, between is near. Seven recorded dates minimum."
+msgstr "आज का औसत ÷ 30 दिनों का औसत। 1.05+ ज़्यादा है, 0.95 या इससे कम कम है, इनके बीच का मतलब है लगभग बराबर। कम-से-कम सात रिकॉर्ड की गई तारीखें।"
+
+msgid "Today's average is %(percent)s of the 30-day average, above the usual range. %(disclaimer)s"
+msgstr "आज का औसत 30 दिनों के औसत का %(percent)s है, जो सामान्य रेंज से ज़्यादा है। %(disclaimer)s"
+
+msgid "Today's average is %(percent)s of the 30-day average, below the usual range. %(disclaimer)s"
+msgstr "आज का औसत 30 दिनों के औसत का %(percent)s है, जो सामान्य रेंज से कम है। %(disclaimer)s"
+
+msgid "Today's average is %(percent)s of the 30-day average, close to the usual range. %(disclaimer)s"
+msgstr "आज का औसत 30 दिनों के औसत का %(percent)s है, जो सामान्य रेंज के करीब है। %(disclaimer)s"
+
+msgid "Today's prices"
+msgstr "आज के दाम"
+
+msgid "Today's reference price"
+msgstr "आज का संदर्भ मूल्य"
+
+msgid "Toggle navigation"
+msgstr "नेविगेशन खोलें या बंद करें"
+
+msgid "Too many accounts created from this connection. Please try again later."
+msgstr "इस कनेक्शन से बहुत सारे अकाउंट बनाए गए हैं। कृपया बाद में फिर से कोशिश करें।"
+
+msgid "Too many failed sign-in attempts. Please wait 10 minutes and try again."
+msgstr "साइन-इन करने की बहुत ज़्यादा बार नाकाम कोशिश की गई। कृपया 10 मिनट इंतज़ार करें और फिर से कोशिश करें।"
+
+msgid "Top %(bt_var_1)s mandis for %(commodity_name)s"
+msgstr "%(commodity_name)s के लिए टॉप %(bt_var_1)s मंडियाँ"
+
+msgid "Top movers"
+msgstr "सबसे ज़्यादा बदलाव"
+
+msgid "Total for your quantity"
+msgstr "आपकी तय की गई मात्रा के लिए कुल राशि"
+
+msgid "Transport cost cannot be negative."
+msgstr "ट्रांसपोर्ट की लागत नेगेटिव नहीं हो सकती।"
+
+msgid "Transport is a user-provided estimate, not a measured distance or a quoted freight charge. Check the real cost before you travel."
+msgstr "ट्रांसपोर्ट का खर्च यूज़र द्वारा दिया गया अनुमान है, न कि कोई मापी गई दूरी या बताई गई फ़्रेट की फ़ीस। यात्रा करने से पहले वास्तविक लागत की जाँच करें।"
+
+msgid "Trend"
+msgstr "चलता"
+
+msgid "Try a different state, district, commodity or search term."
+msgstr "दूसरा राज्य, ज़िला, वस्तु या खोज शब्द आज़माएँ।"
+
+msgid "Try a wider price or quantity range, or check back later."
+msgstr "दाम या मात्रा की सीमा बढ़ाएँ, या बाद में फिर देखें।"
+
+msgid "Try again"
+msgstr "फिर प्रयास करें"
+
+msgid "Try another commodity or market."
+msgstr "दूसरी वस्तु या बाज़ार आज़माएँ।"
+
+msgid "Try another state or commodity. Prices appear here after a successful data sync."
+msgstr "दूसरा राज्य या वस्तु आज़माएँ। सफल डेटा सिंक के बाद दाम यहाँ दिखेंगे।"
+
+msgid "Try onion, wheat or tomato"
+msgstr "जैसे प्याज़, गेहूँ या टमाटर"
+
+msgid "Type at least 2 characters to see commodities."
+msgstr "कमोडिटी देखने के लिए कम-से-कम 2 कैरेक्टर टाइप करें।"
+
+msgid "Type at least 2 characters to see crops."
+msgstr "फ़सलों को देखने के लिए कम-से-कम 2 कैरेक्टर टाइप करें।"
+
+msgid "Type scale"
+msgstr "अक्षर आकार"
+
+msgid "Typography"
+msgstr "टाइपोग्राफ़ी"
+
+msgid "Unit"
+msgstr "इकाई"
+
+msgid "Unread"
+msgstr "पढ़ा नहीं गया"
+
+msgid "Unsupported listing status."
+msgstr "लिस्टिंग का स्टेटस समर्थित नहीं है।"
+
+msgid "Up"
+msgstr "ऊपर"
+
+msgid "Up to %(quantity)s quintals available."
+msgstr "%(quantity)s क्विंटल तक उपलब्ध हैं।"
+
+msgid "Update listing"
+msgstr "लिस्टिंग अपडेट करें"
+
+msgid "Update password"
+msgstr "पासवर्ड अपडेट करें"
+
+msgid "Update your name, contact details, location and language."
+msgstr "अपना नाम, संपर्क विवरण, स्थान और भाषा अपडेट करें।"
+
+msgid "Use at least 8 characters and avoid common passwords."
+msgstr "कम से कम 8 कैरेक्टर का इस्तेमाल करें और आम पासवर्ड से बचें।"
+
+msgid "Use daily trends and market spreads to see where your crop fetches more."
+msgstr "अपनी फसल का ज़्यादा मूल्य कहाँ मिल सकता है, यह देखने के लिए दैनिक रुझानों और बाज़ार के स्प्रेड का इस्तेमाल करें।"
+
+msgid "Use no more than two decimal places."
+msgstr "दो से ज़्यादा दशमलव स्थान का इस्तेमाल न करें।"
+
+msgid "Use the email address you registered with."
+msgstr "ईमेल पता जिसे आपने पंजीकृत किया था इसके साथ..."
+
+msgid "Used as the local baseline. Leave blank if none applies."
+msgstr "स्थानीय बेसलाइन के रूप में इस्तेमाल किया जाता है। अगर कोई भी लागू नहीं होता है, तो इसे खाली छोड़ दें।"
+
+msgid "User"
+msgstr "यूज़र"
+
+msgid "Variety"
+msgstr "प्रकार"
+
+msgid "Verified"
+msgstr "सत्यापित"
+
+msgid "Verified buyer"
+msgstr "वेरिफ़ाइड खरीदार"
+
+msgid "View %(bt_var_1)s price details"
+msgstr "%(bt_var_1)s के दाम का ब्यौरा देखें"
+
+msgid "View all"
+msgstr "सभी देखें"
+
+msgid "View details"
+msgstr "विवरण देखें"
+
+msgid "View notifications →"
+msgstr "नोटिफ़िकेशन देखें →"
+
+msgid "Village"
+msgstr "गाँव"
+
+msgid "Vs latest modal average."
+msgstr "बनाम सबसे हालिया मोडल औसत।"
+
+msgid "We compare your threshold with the latest modal price. Alerts use recorded Agmarknet prices — market-specific, state-average or all-India, depending on the filters you choose."
+msgstr "हम आपकी थ्रेशोल्ड की तुलना नवीनतम मोडल कीमत से करते हैं। अलर्ट आपके द्वारा चुने गए फ़िल्टर के आधार पर — बाज़ार-विशिष्ट, राज्य-औसत या अखिल भारतीय — रिकॉर्ड किए गए एगमार्कनेट मूल्य का इस्तेमाल करते हैं।"
+
+msgid "We couldn't load this page. The last stored prices are safe — please try again shortly."
+msgstr "हम यह पृष्ठ लोड नहीं कर सके। अंतिम दर्ज दाम सुरक्षित हैं — कृपया थोड़ी देर बाद फिर से कोशिश करें।"
+
+msgid "We need at least three recorded price dates before a trend line is meaningful."
+msgstr "रुझान दिखाने के लिए कम से कम तीन दर्ज दाम तारीख़ें चाहिए।"
+
+msgid "We need two price dates before we can show movers."
+msgstr "बदलाव दिखाने के लिए दो दाम तारीख़ें चाहिए।"
+
+msgid "Welcome back"
+msgstr "फिर से स्वागत है।"
+
+msgid "Welcome to MandiLink. Your account is ready."
+msgstr "MandiLink में आपका स्वागत है। आपका अकाउंट तैयार है।"
+
+msgid "What is market linkage?"
+msgstr "बाज़ार जुड़ाव क्या है?"
+
+msgid "What is price discovery?"
+msgstr "दाम कैसे तय होते हैं?"
+
+msgid "WhatsApp"
+msgstr "वाट्सऐप"
+
+msgid "When MandiLink retrieved this row; set explicitly by the sync."
+msgstr "जब MandiLink ने इस पंक्ति को पुनर्प्राप्त किया; सिंक द्वारा स्पष्ट रूप से सेट किया गया।"
+
+msgid "When a buyer sends an offer, you will see it here."
+msgstr "खरीदार के ऑफ़र भेजने पर वे यहाँ दिखेंगे।"
+
+msgid "Where the data comes from"
+msgstr "आँकड़े कहाँ से आते हैं"
+
+msgid "Withdraw offer"
+msgstr "ऑफ़र वापस लें"
+
+msgid "Withdrawn"
+msgstr "वापस लिया गया"
+
+msgid "You already have %(active_count)s active alerts — the limit is %(alert_limit)s. Turn one off below to create another."
+msgstr "आपके पास पहले से ही %(active_count)s सक्रिय अलर्ट हैं — इनकी अधिकतम संख्या %(alert_limit)s है। कोई दूसरा अलर्ट बनाने के लिए नीचे दिए गए किसी एक को बंद करें।"
+
+msgid "You are all caught up."
+msgstr "आप सभी अपडेट देख चुके हैं।"
+
+msgid "You are signed in."
+msgstr "आपने साइन इन नहीं किया है. कृपया वोट करने के लिए <a rel=\"nofollow\" href=\"{0}\">साइन इन</a> करें, या निशुल्क अकाउंट के लिए <a rel=\"nofollow\" href=\"{1}\"> साइन अप</a> करें."
+
+msgid "You can have at most %(max)s active alerts. Turn one off first."
+msgstr "आपके पास ज़्यादा-से-ज़्यादा %(max)s सक्रिय अलर्ट हो सकते हैं। पहले एक को बंद करें।"
+
+msgid "You can now sign in with your new password."
+msgstr "अब आप अपने नए पासवर्ड से साइन इन कर सकते हैं।"
+
+msgid "You can only manage your own listings."
+msgstr "आप सिर्फ़ अपनी लिस्टिंग मैनेज कर सकते हैं।"
+
+msgid "You can only withdraw your own offers."
+msgstr "आप सिर्फ़ अपने ऑफ़र वापस ले सकते हैं।"
+
+msgid "You cannot make an offer on your own listing."
+msgstr "आप अपनी खुद की लिस्टिंग के लिए ऑफ़र नहीं दे सकते।"
+
+msgid "You don’t have permission to view this page."
+msgstr "आपके पास इस पेज को देखने की अनुमति नहीं है।"
+
+msgid "You're receiving this email because you requested a password reset for your MandiLink account. Please go to the following page and choose a new password: %(protocol)s://%(domain)s"
+msgstr "आपको यह ईमेल इसलिए मिला है, क्योंकि आपने अपने MandiLink अकाउंट के लिए पासवर्ड रीसेट करने का अनुरोध किया था। कृपया नीचे दिए गए पेज पर जाएँ और एक नया पासवर्ड चुनें: %(protocol)s://%(domain)s"
+
+msgid "Your MandiLink dashboard: listings, offers and alerts in one place."
+msgstr "आपका मंडीलिंक डैशबोर्ड: सूचियाँ, ऑफ़र और अलर्ट एक ही जगह।"
+
+msgid "Your MandiLink password has been reset. Sign in to continue."
+msgstr "आपका मंडीलिंक पासवर्ड रीसेट हो गया है। जारी रखने के लिए साइन इन करें।"
+
+msgid "Your account"
+msgstr "आपका अकाउंट"
+
+msgid "Your account does not have a profile yet."
+msgstr "आपके खाते में अभी प्रोफ़ाइल नहीं है।"
+
+msgid "Your listing is live."
+msgstr "आपकी लिस्टिंग लाइव है।"
+
+msgid "Your listings, offers and notifications in one place."
+msgstr "आपकी लिस्टिंग, ऑफ़र और नोटिफ़िकेशन एक ही जगह पर।"
+
+msgid "Your name"
+msgstr "Your name plz"
+
+msgid "Your offer (₹/quintal)"
+msgstr "आपका ऑफ़र (₹/क्विंटल)"
+
+msgid "Your offer for %(commodity)s was accepted. Contact details are now visible on your dashboard."
+msgstr "%(commodity)s के लिए आपका ऑफ़र स्वीकार कर लिया गया है। संपर्क विवरण अब आपके डैशबोर्ड पर दिखाई दे रहे हैं।"
+
+msgid "Your offer has been sent to the farmer."
+msgstr "आपका ऑफ़र किसान को भेज दिया गया है।"
+
+msgid "Your password has been changed"
+msgstr "आपका कूटशब्द बदला गया है ."
+
+msgid "Your phone number is never shown publicly."
+msgstr "आपका फ़ोन नंबर कभी सार्वजनिक नहीं दिखाया जाता।"
+
+msgid "Your profile has been updated."
+msgstr "आपकी प्रोफ़ाइल अपडेट हो गई है।"
+
+msgid "Your role cannot be changed here. Contact support if you need a different account type."
+msgstr "आपकी भूमिका यहाँ नहीं बदली जा सकती। दूसरे खाते प्रकार के लिए सहायता से संपर्क करें।"
+
+msgid "Your space"
+msgstr "आपका स्थान"
+
+msgid "Your state and district are prefilled from your profile. Use today's reference price as a fairness check, not a fixed rule."
+msgstr "आपका राज्य और ज़िला प्रोफ़ाइल से पहले से भरे गए हैं। आज के संदर्भ दाम का उपयोग नियम के रूप में नहीं, उचितता की जाँच के लिए करें।"
+
+msgid "Your village"
+msgstr "आपका गाँव"
+
+msgid "above"
+msgstr "ऊपर"
+
+msgid "below"
+msgstr "नीचे"
+
+msgid "commodity"
+msgstr "वस्तु"
+
+msgid "data.gov.in API"
+msgstr "data.gov.in API"
+
+msgid "decrease"
+msgstr "कमी"
+
+msgid "down"
+msgstr "नीचे"
+
+msgid "e.g. 20"
+msgstr "जैसे 20"
+
+msgid "farmer"
+msgstr "किसान"
+
+msgid "fell below"
+msgstr "नीचे गिरा"
+
+msgid "flat"
+msgstr "स्थिर"
+
+msgid "in %(bt_var_1)s"
+msgstr "%(bt_var_1)s में"
+
+msgid "increase"
+msgstr "वृद्धि"
+
+msgid "inquiry"
+msgstr "पूछताछ"
+
+msgid "listing"
+msgstr "सूची"
+
+msgid "market"
+msgstr "बाज़ार"
+
+msgid "minimum support price"
+msgstr "न्यूनतम समर्थन मूल्य"
+
+msgid "near"
+msgstr "पास"
+
+msgid "notification"
+msgstr "सूचना"
+
+msgid "notifications"
+msgstr "सूचनाएँ"
+
+msgid "off"
+msgstr "बंद"
+
+msgid "on"
+msgstr "चालू"
+
+msgid "on %(bt_var_1)s"
+msgstr "%(bt_var_1)s को"
+
+msgid "price alert"
+msgstr "दाम अलर्ट"
+
+msgid "price record"
+msgstr "दाम रिकॉर्ड"
+
+msgid "profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "reserved"
+msgstr "आरक्षित"
+
+msgid "rose above"
+msgstr "ऊपर गया"
+
+msgid "sync log"
+msgstr "सिंक लॉग"
+
+msgid "the latest date"
+msgstr "नवीनतम तारीख़"
+
+msgid "to send an offer."
+msgstr "ऑफ़र भेजने के लिए।"
+
+msgid "up"
+msgstr "ऊपर"
+
+msgid "yet. We only use real Agmarknet data, so there is no benchmark to show."
+msgstr "अभी। हम केवल असली अगमार्कनेट डेटा का उपयोग करते हैं, इसलिए कोई तुलना आधार नहीं है।"
+
+msgid "you@example.com"
+msgstr "आपका@उदाहरण.कॉम"
+
+msgid "your district"
+msgstr "आपका ज़िला"
+
+msgid "· %(bt_var_1)s/qtl · %(bt_var_2)s qtl"
+msgstr "· %(bt_var_1)s/क्विंटल · %(bt_var_2)s क्विंटल"
+
+msgid "· Page %(bt_var_1)s of %(bt_var_2)s"
+msgstr "· पृष्ठ %(bt_var_1)s / %(bt_var_2)s"
+
+msgid "हिंदी"
+msgstr "हिंदी"
+
+msgid "— MandiLink"
+msgstr "— मंडीलिंक"
+
+msgid "₹ per quintal"
+msgstr "₹  per quintal"
+
+msgid "₹/kg"
+msgstr "₹/किग्रा"
+
+msgid "₹/qtl"
+msgstr "₹/क्विंटल"
+
+msgid "← Back to marketplace"
+msgstr "← बाज़ार पर लौटें"
+
+msgid "← Newer"
+msgstr "← नया"
+
+msgid "← Previous"
+msgstr "← पिछला"
+
+msgid "← Price Explorer"
+msgstr "← दाम खोजें"
+
+msgid "Punjabi"
+msgstr "ਪੰਜਾਬੀ"
+
+msgid "Compare mandis for a commodity and quantity using recorded prices and a transport rate."
+msgstr "दर्ज कीमतों और परिवहन दर का उपयोग करके किसी फसल और मात्रा के लिए मंडियों की तुलना करें।"
+
+msgid "See which mandi leaves you with the most money after transport. Prices come from our latest stored Agmarknet data; add a rate for measured road distances."
+msgstr "देखें कि परिवहन के बाद कौन-सी मंडी आपको सबसे ज़्यादा पैसे देती है। कीमतें हमारे नवीनतम संग्रहीत Agmarknet आंकड़ों से हैं; मापी गई सड़क दूरी के लिए दर जोड़ें।"
+
+msgid "Transport rate (₹/quintal/km)"
+msgstr "परिवहन दर (₹/क्विंटल/किमी)"
+
+msgid "Enter a transport rate as a number, for example 2."
+msgstr "परिवहन दर अंकों में दर्ज करें, जैसे 2।"
+
+msgid "Transport rate cannot be negative."
+msgstr "परिवहन दर ऋणात्मक नहीं हो सकती।"
+
+msgid "Enter a smaller transport rate."
+msgstr "कम परिवहन दर दर्ज करें।"
+
+msgid "e.g. 2"
+msgstr "जैसे 2"
+
+msgid "Leave blank to use the flat estimate below."
+msgstr "नीचे दी गई एक समान दर का उपयोग करने के लिए खाली छोड़ें।"
+
+msgid "Used when a distance cannot be measured, or when you leave the rate blank."
+msgstr "जब दूरी मापी न जा सके या आप दर खाली छोड़ें, तब उपयोग किया जाता है।"
+
+msgid "₹%(bt_var_1)s/qtl/km × road km"
+msgstr "₹%(bt_var_1)s/क्विंटल/किमी × सड़क किमी"
+
+msgid "Road distances come from OpenStreetMap and OSRM. They are estimates, not quoted freight charges."
+msgstr "सड़क दूरियाँ OpenStreetMap और OSRM से आती हैं। ये अनुमान हैं, निर्धारित भाड़ा दरें नहीं।"
+
+msgid "Distance was unavailable for %(bt_var_1)s mandi(s); the flat estimate was used there."
+msgstr "%(bt_var_1)s मंडी/मंडियों के लिए दूरी उपलब्ध नहीं थी; वहाँ एक समान दर का उपयोग किया गया।"
+
+msgid "Net price = modal price minus transport. Distance-based rows use your ₹/quintal/km rate × an OpenStreetMap road distance; local mandis pay nothing."
+msgstr "शुद्ध कीमत = मोडल कीमत घटा परिवहन। दूरी-आधारित पंक्तियों में आपकी ₹/क्विंटल/किमी दर × OpenStreetMap सड़क दूरी ली गई है; स्थानीय मंडियों का परिवहन शून्य है।"
+
+msgid "Approx. road distance: %(bt_var_1)s km"
+msgstr "अनुमानित सड़क दूरी: %(bt_var_1)s किमी"
+
+msgid "Distance unavailable; flat estimate used."
+msgstr "दूरी उपलब्ध नहीं; एक समान दर ली गई।"
+
+msgid "Compare mandis using a measured road distance or your own estimate."
+msgstr "मापी गई सड़क दूरी या अपने अनुमान का उपयोग करके मंडियों की तुलना करें।"
+
+msgid "Compare mandis using road distance or your own estimate."
+msgstr "सड़क दूरी या अपने अनुमान का उपयोग करके मंडियों की तुलना करें।"
+
+msgid "Download price history (CSV)"
+msgstr "कीमत इतिहास डाउनलोड करें (CSV)"
+
+msgid "You are offline — MandiLink"
+msgstr "आप ऑफ़लाइन हैं — मंडीलिंक"
+
+msgid "MandiLink could not reach the server. Cached prices may be out of date."
+msgstr "मंडीलिंक सर्वर तक नहीं पहुँच सका। संग्रहीत कीमतें पुरानी हो सकती हैं।"
+
+msgid "Offline"
+msgstr "ऑफ़लाइन"
+
+msgid "You are offline"
+msgstr "आप ऑफ़लाइन हैं"
+
+msgid "This page was not saved on your device. Prices you saw earlier may still be available from the Price Explorer."
+msgstr "यह पृष्ठ आपके डिवाइस पर सहेजा नहीं गया था। आपकी पहले देखी गई कीमतें दाम खोजक में उपलब्ध हो सकती हैं।"
+
+msgid "Reconnect to refresh prices, then open the pages you want to keep for offline use."
+msgstr "कीमतें ताज़ा करने के लिए फिर से कनेक्ट करें, फिर वे पृष्ठ खोलें जिन्हें ऑफ़लाइन रखना चाहते हैं।"
+
+msgid "Open Price Explorer"
+msgstr "दाम खोजक खोलें"

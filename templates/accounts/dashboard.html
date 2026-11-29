@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}{% trans "My dashboard — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans 'Your MandiLink dashboard: listings, offers and alerts in one place.' %}{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-6xl">
+    <section class="mb-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Your space" %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{% with bt_var_1=request.user.first_name|default:request.user.username%}{% blocktrans %}Namaste, {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</h1>
+      <p class="mt-2 text-muted">{% trans "Your listings, offers and notifications in one place." %}</p>
+    </section>
+
+    {% if profile %}
+      <section class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-xl font-semibold">{% with bt_var_1=profile.get_role_display%}{% blocktrans %}{{ bt_var_1 }} account{% endblocktrans %}{% endwith %}</h2>
+            <p class="mt-1 text-sm text-muted">{{ profile.state }} · {{ profile.district }}</p>
+          </div>
+          {% if profile.role == 'buyer' and profile.is_verified %}
+            {% include "components/badge.html" with kind='verified' label='Verified'|translate %}
+          {% endif %}
+        </div>
+        <dl class="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-3">
+          <div><dt class="text-xs font-medium uppercase tracking-wide text-muted">{% trans "Email" %}</dt><dd class="mt-1 text-sm font-semibold">{{ request.user.email }}</dd></div>
+          <div><dt class="text-xs font-medium uppercase tracking-wide text-muted">{% trans "Mobile" %}</dt><dd class="mt-1 text-sm font-semibold">{{ profile.phone }}</dd></div>
+          <div><dt class="text-xs font-medium uppercase tracking-wide text-muted">{% trans "Language" %}</dt><dd class="mt-1 text-sm font-semibold">{{ profile.get_language_display }}</dd></div>
+        </dl>
+        <div class="mt-6 flex flex-wrap gap-3">
+          {% include "components/button.html" with label='Edit my profile'|translate href='/me/profile/' %}
+          {% include "components/button.html" with label='Change password'|translate href='/accounts/password-change/' variant='secondary' %}
+          {% if profile.role == 'farmer' %}
+            {% include "components/button.html" with label='List new produce'|translate href='/market/new/' variant='ghost' %}
+          {% endif %}
+        </div>
+      </section>
+    {% else %}
+      <section class="mb-6">{% include "components/empty_state.html" with title='Profile not set up'|translate message='Your account does not have a profile yet.'|translate %}</section>
+    {% endif %}
+
+    <section class="mt-8" aria-labelledby="notifications-heading">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="notifications-heading" class="font-serif text-xl font-semibold">{% trans "Notifications" %}</h2>
+        {% if unread_notifications_count %}<span class="rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">{% blocktrans %}{{ unread_notifications_count }} unread{% endblocktrans %}</span>{% endif %}
+      </div>
+      {% if notifications %}
+        <ul class="mt-3 space-y-2">
+          {% for notification in notifications %}
+            <li class="rounded-xl border border-line bg-surface px-4 py-3 text-sm">
+              {% if notification.url %}<a href="{{ notification.url }}" class="inline-flex min-h-11 items-center font-medium text-primary hover:underline">{{ notification.message }}</a>{% else %}{{ notification.message }}{% endif %}
+              <span class="ms-2 text-xs text-muted">{{ notification.created_at|date:"d M, H:i" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="mt-3 text-sm text-muted">{% trans "No notifications yet. New offers and their outcomes will appear here." %}</p>
+      {% endif %}
+    </section>
+
+    <nav class="mt-8 flex flex-wrap gap-2 border-b border-line" role="tablist" aria-label="{% trans 'Marketplace dashboard' %}">
+      {% if profile.role == 'farmer' %}
+        <a href="?tab=listings#my-listings" role="tab" aria-selected="{% if active_tab == 'listings' %}true{% else %}false{% endif %}"
+           class="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold {% if active_tab == 'listings' %}bg-primary-soft text-primary{% else %}text-muted hover:text-primary{% endif %}">
+          {% trans "My listings" %} <span class="rounded-full bg-primary-soft px-2 text-xs">{{ listing_count }}</span>
+        </a>
+        <a href="?tab=offers#offers-received" role="tab" aria-selected="{% if active_tab == 'offers' %}true{% else %}false{% endif %}"
+           class="inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold {% if active_tab == 'offers' %}bg-primary-soft text-primary{% else %}text-muted hover:text-primary{% endif %}">
+          {% trans "Offers received" %} <span class="rounded-full bg-primary-soft px-2 text-xs">{{ offers_count }}</span>
+        </a>
+      {% else %}
+        <a href="?tab=offers#my-offers" role="tab" aria-selected="true"
+           class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary-soft px-4 text-sm font-semibold text-primary">
+          {% trans "My offers" %} <span class="rounded-full bg-primary-soft px-2 text-xs">{{ offers_count }}</span>
+        </a>
+      {% endif %}
+    </nav>
+
+    {% if profile.role == 'farmer' and active_tab == 'listings' %}
+      <section id="my-listings" class="mt-6" role="tabpanel">
+        {% if listing_count and has_reserved_listing %}
+          <div class="mb-4 rounded-2xl border border-accent bg-accent-soft p-4 text-sm text-accent-ink" role="status">
+            {% trans "A listing is" %} <strong>{% trans "reserved" %}</strong>{% trans ". Other pending offers stay pending — you decide each one." %}
+          </div>
+        {% endif %}
+        {% if listings %}
+          <div class="space-y-3">
+            {% for listing in listings %}
+              <article class="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-serif text-base font-semibold">
+                      <a href="{% url 'marketplace:listing_detail' listing.pk %}" class="inline-flex min-h-11 items-center hover:text-primary hover:underline">{{ listing.commodity.name }}</a>
+                    </h3>
+                    <p class="text-sm text-muted">{% with bt_var_1=listing.asking_price|inr_display bt_var_2=listing.quantity_qtl bt_var_3=listing.district%}{% blocktrans %}{{ bt_var_1 }}/qtl · {{ bt_var_2 }} qtl · {{ bt_var_3 }}{% endblocktrans %}{% endwith %}</p>
+                  </div>
+                  {% include "marketplace/_status_badge.html" with status=listing.status %}
+                </div>
+                {% if listing.status == 'open' or listing.status == 'reserved' %}
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <a href="{% url 'marketplace:listing_edit' listing.pk %}" class="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-primary hover:bg-primary-soft">{% trans "Edit" %}</a>
+                    <form action="{% url 'marketplace:listing_sold' listing.pk %}" method="post">{% csrf_token %}
+                      <button type="submit" class="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-primary hover:bg-primary-soft">{% trans "Mark sold" %}</button>
+                    </form>
+                    <form action="{% url 'marketplace:listing_close' listing.pk %}" method="post">{% csrf_token %}
+                      <button type="submit" class="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-muted hover:bg-cream">{% trans "Close" %}</button>
+                    </form>
+                  </div>
+                {% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% include "components/empty_state.html" with title='No listings yet'|translate message='List your produce to start receiving offers from buyers.'|translate action_url='/market/new/' action_label='List produce'|translate %}
+        {% endif %}
+      </section>
+    {% elif profile.role == 'farmer' and active_tab == 'offers' %}
+      <section id="offers-received" class="mt-6" role="tabpanel">
+        {% if offers %}
+          <div class="space-y-3">
+            {% for inquiry in offers %}
+              <article class="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-semibold">{% with bt_var_1=inquiry.listing.commodity.name bt_var_2=inquiry.offered_price|inr_display bt_var_3=inquiry.quantity_qtl%}{% blocktrans %}{{ bt_var_1 }} · {{ bt_var_2 }}/qtl · {{ bt_var_3 }} qtl{% endblocktrans %}{% endwith %}</h3>
+                    <p class="text-sm text-muted">{% with bt_var_1=inquiry.buyer.get_full_name|default:inquiry.buyer.email bt_var_2=inquiry.created_at|date:"d M Y"%}{% blocktrans %}From {{ bt_var_1 }} · {{ bt_var_2 }}{% endblocktrans %}{% endwith %}</p>
+                  </div>
+                  {% include "marketplace/_inquiry_status_badge.html" with status=inquiry.status %}
+                </div>
+                {% if inquiry.message %}<p class="mt-3 text-sm text-muted">{{ inquiry.message }}</p>{% endif %}
+                {% if inquiry.status == 'pending' %}
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <form action="{% url 'marketplace:inquiry_respond' inquiry.pk %}" method="post">{% csrf_token %}
+                      <input type="hidden" name="decision" value="accept">
+                      <button type="submit" class="inline-flex min-h-11 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary/90">{% trans "Accept" %}</button>
+                    </form>
+                    <form action="{% url 'marketplace:inquiry_respond' inquiry.pk %}" method="post">{% csrf_token %}
+                      <input type="hidden" name="decision" value="reject">
+                      <button type="submit" class="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold text-muted hover:bg-cream">{% trans "Reject" %}</button>
+                    </form>
+                  </div>
+                {% endif %}
+                {% include "marketplace/_phone_links.html" with phone=inquiry.counterparty_phone %}
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% include "components/empty_state.html" with title='No offers received'|translate message='When a buyer sends an offer, you will see it here.'|translate %}
+        {% endif %}
+      </section>
+    {% elif profile.role == 'buyer' %}
+      <section id="my-offers" class="mt-6" role="tabpanel">
+        {% if offers %}
+          <div class="space-y-3">
+            {% for inquiry in offers %}
+              <article class="rounded-2xl border border-line bg-surface p-4 sm:p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-semibold">
+                      <a href="{% url 'marketplace:listing_detail' inquiry.listing.pk %}" class="inline-flex min-h-11 items-center hover:text-primary hover:underline">{{ inquiry.listing.commodity.name }}</a>
+                      {% with bt_var_1=inquiry.offered_price|inr_display bt_var_2=inquiry.quantity_qtl%}{% blocktrans %}· {{ bt_var_1 }}/qtl · {{ bt_var_2 }} qtl{% endblocktrans %}{% endwith %}
+                    </h3>
+                    <p class="text-sm text-muted">{% with bt_var_1=inquiry.listing.farmer.first_name|default:inquiry.listing.farmer.email bt_var_2=inquiry.created_at|date:"d M Y"%}{% blocktrans %}Farmer: {{ bt_var_1 }} · {{ bt_var_2 }}{% endblocktrans %}{% endwith %}</p>
+                  </div>
+                  {% include "marketplace/_inquiry_status_badge.html" with status=inquiry.status %}
+                </div>
+                {% if inquiry.message %}<p class="mt-3 text-sm text-muted">{{ inquiry.message }}</p>{% endif %}
+                {% if inquiry.status == 'pending' %}
+                  <form action="{% url 'marketplace:inquiry_withdraw' inquiry.pk %}" method="post" class="mt-4">{% csrf_token %}
+                    <button type="submit" class="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold text-muted hover:bg-cream">{% trans "Withdraw offer" %}</button>
+                  </form>
+                {% endif %}
+                {% include "marketplace/_phone_links.html" with phone=inquiry.counterparty_phone %}
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% include "components/empty_state.html" with title='No offers yet'|translate message='Browse the marketplace and send an offer to a farmer.'|translate action_url='/market/' action_label='Browse listings'|translate %}
+        {% endif %}
+      </section>
+    {% endif %}
+  </div>
+{% endblock %}

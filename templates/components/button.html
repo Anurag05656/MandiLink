@@ -1,0 +1,5 @@
+{% if href %}
+  <a href="{{ href }}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors duration-150 {% if variant == 'secondary' %}border border-line bg-surface text-ink hover:bg-cream{% elif variant == 'ghost' %}text-primary hover:bg-primary-soft{% else %}bg-primary text-white hover:bg-primary/90{% endif %} {{ extra_class|default:'' }}">{{ label|default:'Button' }}</a>
+{% else %}
+  <button type="{{ type|default:'button' }}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors duration-150 {% if variant == 'secondary' %}border border-line bg-surface text-ink hover:bg-cream{% elif variant == 'ghost' %}text-primary hover:bg-primary-soft{% else %}bg-primary text-white hover:bg-primary/90{% endif %} {{ extra_class|default:'' }}">{{ label|default:'Button' }}</button>
+{% endif %}

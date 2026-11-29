@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# --- Virtualenvs ---
+.venv/
+venv/
+env/
+
+# --- Secrets and local config ---
+.env
+.env.*
+!.env.example
+
+# --- Database ---
+db.sqlite3
+db.sqlite3-journal
+
+# --- Django ---
+staticfiles/
+media/
+# Compiled translation catalogs are committed so fresh clones work without gettext.
+
+# --- Frontend ---
+node_modules/
+.django_tailwind_cli/
+static/css/tailwind.css
+
+# --- Tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% load static insight_tags %}
+{% block title %}{% with bt_var_1=commodity.name%}{% blocktrans %}{{ bt_var_1 }} prices — MandiLink{% endblocktrans %}{% endwith %}{% endblock %}
+{% block meta_description %}{% trans "Recent modal prices, trends and MSP comparison for one commodity across mandis." %}{% endblock %}
+
+{% block content %}
+  {% spaceless %}
+  <div id="commodity-page" aria-live="polite" aria-busy="false" x-data="commodityDetail(JSON.parse(document.getElementById('commodity-detail-config').textContent))">
+    {{ detail_config|json_script:"commodity-detail-config" }}
+
+    <section class="mb-8" aria-labelledby="commodity-heading">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <a href="{% url 'explorer:explore' %}" class="inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">{% trans "← Price Explorer" %}</a>
+          {% if has_demo %}<div class="mt-3">{% include "components/badge.html" with kind='demo' %}</div>{% endif %}
+          <h1 id="commodity-heading" class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{{ commodity.name }}</h1>
+          <p class="mt-2 max-w-2xl text-muted">
+            {% if snapshot.latest_date %}
+              {% with bt_var_1=snapshot.latest_date|date:"d M Y" bt_var_2=snapshot.market_count bt_var_3=snapshot.market_count|pluralize %}{% blocktrans %}Latest recorded prices from {{ bt_var_1 }} across {{ bt_var_2 }} market{{ bt_var_3 }}.{% endblocktrans %}{% endwith %}
+            {% else %}
+              {% trans "No stored prices for this commodity yet. History appears after the next successful sync." %}
+            {% endif %}
+          </p>
+          {% url 'alerts:manage' as alerts_url %}
+          {% url 'explorer:export' commodity.slug as export_url %}
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="{{ alerts_url }}?commodity={{ commodity.slug|urlencode }}{% if selected_state %}&amp;state={{ selected_state|urlencode }}{% endif %}" class="flex min-h-11 items-center rounded-lg border border-line px-3 font-semibold text-primary hover:underline">{% trans "Create alert" %}</a>
+            <a href="{{ export_url }}?days=365{% if selected_state %}&amp;state={{ selected_state|urlencode }}{% endif %}" class="flex min-h-11 items-center rounded-lg border border-line px-3 font-semibold text-primary hover:underline">{% trans "Download price history (CSV)" %}</a>
+          </div>
+        </div>
+        <div>{% include "components/badge.html" with kind=snapshot.freshness %}</div>
+      </div>
+
+      <div class="mt-6 grid gap-4 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2 sm:items-end">
+        <div>
+          <label for="detail-state" class="text-sm font-semibold">{% trans "State" %}</label>
+          <form method="get" class="mt-1 flex gap-2">
+            <select id="detail-state" name="state"
+                    hx-get="{{ request.path }}" hx-trigger="change" hx-include="this"
+                    hx-select="#commodity-page" hx-target="#commodity-page" hx-swap="outerHTML"
+                    hx-push-url="true" hx-indicator="#detail-loading"
+                    hx-on="htmx:before-request: document.getElementById('commodity-page').setAttribute('aria-busy','true'); htmx:after-request: document.getElementById('commodity-page').setAttribute('aria-busy','false')"
+                    class="min-h-11 w-full rounded-xl border border-line bg-cream px-3 text-base">
+              <option value="" {% if not selected_state %}selected{% endif %}>{% trans "All India" %}</option>
+              {% for state in states %}
+                <option value="{{ state }}" {% if state == selected_state %}selected{% endif %}>{{ state }}</option>
+              {% endfor %}
+            </select>
+            <noscript><button type="submit" class="min-h-11 shrink-0 rounded-xl bg-primary px-4 text-sm font-semibold text-white">{% trans "Apply" %}</button></noscript>
+          </form>
+        </div>
+        <div class="sm:justify-self-end">
+          <span id="detail-unit-label" class="text-sm font-semibold">{% trans "Show prices in" %}</span>
+          <div class="mt-1 inline-flex rounded-xl border border-line p-1" role="group" aria-labelledby="detail-unit-label">
+            <button type="button" @click="setUnit('qtl')" :aria-pressed="unit === 'qtl'"
+                    :class="unit === 'qtl' ? 'bg-primary text-white' : 'text-ink hover:bg-primary-soft'"
+                    class="min-h-11 rounded-lg px-3 text-sm font-semibold">{% trans "₹/qtl" %}</button>
+            <button type="button" @click="setUnit('kg')" :aria-pressed="unit === 'kg'"
+                    :class="unit === 'kg' ? 'bg-primary text-white' : 'text-ink hover:bg-primary-soft'"
+                    class="min-h-11 rounded-lg px-3 text-sm font-semibold">{% trans "₹/kg" %}</button>
+          </div>
+        </div>
+      </div>
+      <div id="detail-loading" class="htmx-indicator mt-3">{% include "components/skeleton.html" %}</div>
+    </section>
+
+    <section aria-labelledby="detail-stats-heading" class="mb-12">
+      <h2 id="detail-stats-heading" class="sr-only">{% trans "Price snapshot" %}</h2>
+      {% with low_market=snapshot.cheapest_market.name|default:'No market reported'|translate high_market=snapshot.highest_market.name|default:'No market reported'|translate %}
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {% include "components/stat_tile.html" with show_unit=1 currency=1 label='Average modal price'|translate value=stats.avg.qtl value_kg=stats.avg.kg subtext='Across reporting mandis'|translate %}
+          {% include "components/stat_tile.html" with show_unit=1 currency=1 label='Lowest market'|translate value=stats.low.qtl value_kg=stats.low.kg subtext=low_market %}
+          {% include "components/stat_tile.html" with show_unit=1 currency=1 label='Highest market'|translate value=stats.high.qtl value_kg=stats.high.kg subtext=high_market %}
+          {% include "components/stat_tile.html" with show_unit=1 currency=1 label='Spread (high − low)'|translate value=stats.spread.qtl value_kg=stats.spread.kg subtext='Difference between highest and lowest modal price'|translate %}
+        </div>
+      {% endwith %}
+    </section>
+
+    <section aria-labelledby="trend-heading" class="mb-12 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Trend" %}</p>
+          <h2 id="trend-heading" class="mt-1 font-serif text-2xl font-semibold sm:text-3xl">{% trans "Average modal price" %}</h2>
+          <p class="mt-1 text-sm text-muted">{% trans "Daily average, with the daily minimum–maximum range shaded behind it." %}</p>
+        </div>
+        <div class="inline-flex flex-wrap gap-1 rounded-xl border border-line p-1" role="tablist" aria-label="{% trans 'Chart date range' %}">
+          {% for range in ranges %}
+            <button type="button" id="range-{{ range }}" role="tab" aria-controls="trend-panel"
+                    aria-selected="{% if range == initial_range %}true{% else %}false{% endif %}"
+                    @click="setRange({{ range }})"
+                    :aria-selected="range === {{ range }}"
+                    :class="range === {{ range }} ? 'bg-primary text-white' : 'text-ink hover:bg-primary-soft'"
+                    class="min-h-11 min-w-11 rounded-lg px-3 text-sm font-semibold">{{ range|day_range }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <p id="chart-summary" class="sr-only" aria-live="polite" x-text="summary">{{ chart_summary }}</p>
+
+      <div id="trend-panel" role="tabpanel" aria-labelledby="range-{{ initial_range }}" class="mt-6">
+        <div x-show.immediate="loading" x-cloak class="mb-4">{% include "components/skeleton.html" %}</div>
+
+        <div x-show.immediate="hasHistory" {% if not has_history %}x-cloak{% endif %} class="h-72 sm:h-80">
+          <canvas x-ref="chart" role="img" aria-describedby="chart-summary"
+                  aria-label="{% trans 'Line chart of daily average modal price with a shaded minimum to maximum band' %}"></canvas>
+        </div>
+
+        <div x-show.immediate="!hasHistory" {% if has_history %}x-cloak{% endif %}>
+          {% include "components/empty_state.html" with title='History builds up daily as we collect prices'|translate message='We need at least three recorded price dates before a trend line is meaningful.'|translate %}
+        </div>
+
+        <p x-show.immediate="loadError" x-cloak class="mt-3 text-sm text-down" role="status">{% trans "Could not load this range. Showing the last available chart." %}</p>
+      </div>
+
+      <p class="mt-4 text-xs text-muted">{% trans "The shaded band shows the lowest to highest modal price reported each day." %}</p>
+    </section>
+
+    <section aria-labelledby="markets-heading" class="mb-12">
+      {% include "components/section_heading.html" with heading_id='markets-heading' eyebrow='Markets'|translate title='Markets on the latest date'|translate description='Every market reporting this commodity, sorted by modal price from highest to lowest.'|translate %}
+      {% if markets %}
+        <div class="market-table-wrap">
+          <table class="market-table">
+            <caption class="sr-only">{% with bt_var_1=commodity.name bt_var_2=snapshot.latest_date|date:"d M Y" %}{% blocktrans %}Modal prices for {{ bt_var_1 }} on {{ bt_var_2 }}{% endblocktrans %}{% endwith %}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{% trans "Market" %}</th>
+                <th scope="col">{% trans "District" %}</th>
+                <th scope="col" class="num">{% trans "Modal price" %}</th>
+                <th scope="col" class="num">{% trans "Min" %}</th>
+                <th scope="col" class="num">{% trans "Max" %}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in markets %}
+                <tr>
+                  <td data-label="{% trans 'Market' %}"><strong>{{ row.name }}</strong></td>
+                  <td data-label="{% trans 'District' %}" class="muted">{{ row.district }}{% if row.state %}, {{ row.state }}{% endif %}</td>
+                  <td data-label="{% trans 'Modal' %}" class="num"><span x-text="formatPrice({{ row.modal|default_if_none:'null' }}, {{ row.modal_kg|default_if_none:'null' }}, unit)">{{ row.modal|default:'—'|inr_display }}</span><span class="bar"><i style="width: {{ row.bar_pct|floatformat:1 }}%"></i></span><span class="sr-only">{% with bt_var_1=row.bar_pct|floatformat:1%}{% blocktrans %}Relative modal price: {{ bt_var_1 }} percent of the highest market{% endblocktrans %}{% endwith %}</span></td>
+                  <td data-label="{% trans 'Min' %}" class="num"><span x-text="formatPrice({{ row.min_price|default_if_none:'null' }}, {{ row.min_kg|default_if_none:'null' }}, unit)">{{ row.min_price|default:'—'|inr_display }}</span></td>
+                  <td data-label="{% trans 'Max' %}" class="num"><span x-text="formatPrice({{ row.max_price|default_if_none:'null' }}, {{ row.max_kg|default_if_none:'null' }}, unit)">{{ row.max_price|default:'—'|inr_display }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        {% include "components/empty_state.html" with title='No market prices yet'|translate message='Mandis will appear here after the next successful price sync.'|translate %}
+      {% endif %}
+    </section>
+
+    {% url 'insights:compare' as compare_url %}
+    <section aria-labelledby="insights-heading">
+      <h2 id="insights-heading" class="sr-only">{% trans "MSP and sell signal" %}</h2>
+      <div class="insight-grid">
+        <article id="msp-card" class="insight-card">
+          <div class="insight-head">
+            <div>
+              <h3 class="insight-title">{% trans "MSP comparison" %}</h3>
+              <p class="insight-sub">{% trans "Vs latest modal average." %}</p>
+            </div>
+            {% if insights.msp %}<span class="insight-chip {{ insights.msp_gap.status|tone_classes }}">{% with bt_var_1=insights.msp_gap.status|title%}{% blocktrans %}{{ bt_var_1 }} MSP{% endblocktrans %}{% endwith %}</span>{% endif %}
+          </div>
+
+          {% if insights.msp %}
+            <p class="insight-value">{{ insights.msp.price_per_quintal|inr }}</p>
+            <p class="insight-sub">{{ insights.msp.season|default:'Season not stated' }}{% if insights.msp.season and insights.msp.marketing_year %}, {% endif %}{{ insights.msp.marketing_year|default:'Year not stated' }}</p>
+            <dl class="insight-meta">
+              <div><dt>{% trans "Latest modal average" %}</dt><dd>{{ insights.modal|inr }}</dd></div>
+              <div><dt>{% trans "Gap" %}</dt><dd>{{ insights.msp_gap.pct|signed_pct }}</dd></div>
+            </dl>
+            {% if insights.msp.source_url %}
+              <a href="{{ insights.msp.source_url }}" target="_blank" rel="noopener noreferrer" class="insight-link">{% trans "Official source" %} <span aria-hidden="true">{% trans "&nearr;" %}</span><span class="sr-only"> {% trans "(opens in a new tab)" %}</span></a>
+            {% endif %}
+          {% else %}
+            <div class="insight-empty">
+              <strong>{% trans "MSP not available for this crop" %}</strong>
+              <p class="insight-sub">{% trans "No official MSP row has been entered yet. We never guess a support price." %}</p>
+            </div>
+          {% endif %}
+        </article>
+
+        <article id="signal-card" class="insight-card">
+          <div class="insight-head">
+            <div>
+              <h3 class="insight-title">{% trans "Sell signal" %}</h3>
+              <p class="insight-sub">{% trans "Today vs the 30-recorded-date average." %}</p>
+            </div>
+            <span class="insight-chip {{ insights.signal.code|tone_classes }}">{% if insights.signal.code == 'above' %}{% trans "Above average" %}{% elif insights.signal.code == 'below' %}{% trans "Below average" %}{% elif insights.signal.code == 'near' %}{% trans "Near average" %}{% else %}{% trans "Not enough history" %}{% endif %}</span>
+          </div>
+
+          <p class="insight-note">{{ insights.signal.message }}</p>
+          <dl class="insight-meta">
+            <div><dt>{% trans "Today" %}</dt><dd>{{ insights.latest_avg|inr }}</dd></div>
+            <div><dt>{% trans "30-day average" %}</dt><dd>{{ insights.avg_30d|inr }}</dd></div>
+          </dl>
+          <div class="insight-help" x-data="{ helpOpen: false }">
+            <button type="button" @click="helpOpen = !helpOpen" :aria-expanded="helpOpen" aria-controls="signal-help-{{ commodity.slug }}">{% trans "How is this calculated?" %} <span aria-hidden="true">{% trans "&#8964;" %}</span></button>
+            <div id="signal-help-{{ commodity.slug }}" x-show="helpOpen" x-cloak class="insight-help-panel">
+              <p>{% trans "Today&rsquo;s average &divide; 30-day average. 1.05+ is above, 0.95 or less is below, between is near. Seven recorded dates minimum." %}</p>
+            </div>
+          </div>
+
+          <p class="insight-disclaimer">{% trans "Informational only. Not financial advice." %}</p>
+        </article>
+      </div>
+
+      <div class="insight-cta">
+        <div>
+          <p class="font-semibold text-primary">{% trans "Ready to sell?" %}</p>
+          <p class="insight-sub">{% trans "Compare mandis using road distance or your own estimate." %}</p>
+        </div>
+        <a href="{{ compare_url }}?commodity={{ commodity.slug|urlencode }}{% if selected_state %}&amp;state={{ selected_state|urlencode }}{% endif %}" class="cta-button">{% trans "Find the best market for this crop" %} <span aria-hidden="true">{% trans "&rarr;" %}</span></a>
+      </div>
+    </section>
+  </div>
+  {% endspaceless %}
+{% endblock %}
+
+{% block extra_head %}
+  <style>
+.market-table-wrap{overflow:hidden;border:1px solid var(--color-line);border-radius:1rem;background:var(--color-surface)}
+.market-table{width:100%;border-collapse:collapse;font-size:.875rem}
+.market-table th{padding:.75rem 1rem;background:var(--color-primary-soft);text-align:start;font-weight:600}
+.market-table td{padding:.75rem 1rem;border-top:1px solid var(--color-line)}
+.market-table .num{text-align:end;font-variant-numeric:tabular-nums}
+.market-table .muted{color:var(--color-muted)}
+.market-table .bar{display:block;height:.375rem;min-width:5rem;margin-top:.5rem;border-radius:9999px;background:var(--color-cream)}
+.market-table .bar i{display:block;height:100%;border-radius:9999px;background:var(--color-primary)}
+.market-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--color-cream) 60%,transparent)}
+.insight-grid{display:grid;gap:1rem}
+.insight-card{border:1px solid var(--color-line);border-radius:1rem;background:var(--color-surface);padding:1.25rem}
+.insight-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+.insight-title{font-family:var(--font-serif);font-size:1.125rem;font-weight:600}
+.insight-sub{margin-top:.25rem;font-size:.875rem;color:var(--color-ink)}
+.insight-chip{display:inline-flex;min-height:1.75rem;align-items:center;border-radius:9999px;padding:0 .75rem;font-size:.75rem;font-weight:600}
+.insight-value{margin-top:1.25rem;font-family:var(--font-serif);font-size:1.875rem;font-weight:600}
+.insight-meta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;border-top:1px solid var(--color-line);padding-top:1rem;font-size:.875rem}
+.insight-meta dt{color:var(--color-muted)}
+.insight-meta dd{font-weight:600}
+.insight-note{margin-top:1.25rem;font-size:.875rem;line-height:1.6}
+.insight-empty{margin-top:1.25rem;border-radius:.75rem;background:var(--color-cream);padding:1rem}
+.insight-link{display:inline-flex;min-height:2.75rem;align-items:center;gap:.25rem;margin-top:1rem;font-size:.875rem;font-weight:600;color:var(--color-primary);text-decoration:underline}
+.insight-help{margin-top:1rem}
+.insight-help button{display:inline-flex;min-height:2.75rem;align-items:center;gap:.25rem;padding:0 .5rem;font-size:.875rem;font-weight:600;color:var(--color-primary)}
+.insight-help-panel{margin-top:.5rem;border:1px solid var(--color-line);border-radius:.75rem;background:var(--color-cream);padding:1rem;font-size:.875rem;color:var(--color-muted)}
+.insight-disclaimer{margin-top:1rem;border-top:1px solid var(--color-line);padding-top:.75rem;font-size:.75rem;color:var(--color-muted)}
+.insight-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-top:1.5rem;border:1px solid var(--color-line);border-radius:1rem;background:var(--color-primary-soft);padding:1rem}
+.cta-button{display:inline-flex;min-height:2.75rem;align-items:center;justify-content:center;gap:.5rem;border-radius:.75rem;background:var(--color-primary);padding:0 1rem;font-size:.875rem;font-weight:600;color:#fff}
+@media(max-width:767px){.market-table-wrap{overflow:visible;border:0;background:transparent}.market-table,.market-table tbody,.market-table tr,.market-table td{display:block;width:100%}.market-table thead{display:none}.market-table tbody tr{margin-bottom:.75rem;padding:.5rem 0;border:1px solid var(--color-line);border-radius:1rem;background:var(--color-surface)}.market-table tbody tr:nth-child(even){background:var(--color-surface)}.market-table td{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.35rem 1rem;border:0;text-align:end}.market-table td::before{content:attr(data-label);flex:0 0 auto;color:var(--color-muted);font-size:.75rem;font-weight:500;text-align:start}}
+@media(min-width:768px){.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-cta{padding:1.25rem}}
+  </style>
+{% endblock %}
+
+{% block footer_last_updated %}
+  <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% with bt_var_1=last_updated|date:"d M Y, H:i"|default:'—'%}{% blocktrans %}Last updated: {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</span>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/commodity_detail.js' %}"></script>
+  <script nonce="{{ csp_nonce }}">document.body.addEventListener('htmx:beforeSwap',function(){if(!window.Alpine)return;const p=document.getElementById('commodity-page');if(p&&p._x_dataStack)window.Alpine.$data(p).teardown?.()});document.body.addEventListener('htmx:afterSwap',function(){if(!window.Alpine)return;const p=document.getElementById('commodity-page');if(p&&!p._x_dataStack)window.Alpine.initTree(p)});</script>
+{% endblock %}

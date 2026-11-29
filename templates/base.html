@@ -1,0 +1,194 @@
+{% load static tailwind_cli %}<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE|default:'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{% block meta_description %}{% trans "MandiLink — know your price before you sell." %}{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}{% trans "MandiLink — Know your price before you sell" %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{% trans "Real mandi prices, simple trends and local buyers." %}{% endblock %}">
+    <title>{% block title %}{% trans "MandiLink" %}{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    {% if pwa_enabled %}
+      <link rel="manifest" href="{% url 'core:manifest' %}">
+      <meta name="theme-color" content="#1F5C3A">
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-title" content="MandiLink">
+      <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+    {% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gurmukhi:wght@400;600&display=swap" rel="stylesheet">
+    {% tailwind_css %}
+    {% block extra_head %}{% endblock %}
+
+    <!-- Pinned, served locally: htmx 2.0.4 and Alpine.js 3.14.3. -->
+    <script src="{% static 'vendor/js/htmx.min.js' %}" defer></script>
+    <script src="{% static 'vendor/js/alpine.min.js' %}" defer></script>
+    <script src="{% static 'js/toasts.js' %}" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col bg-cream font-sans text-ink"
+        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-3 focus:text-surface">
+      {% trans "Skip to content" %}
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur-sm">
+      <nav class="mx-auto flex max-w-6xl flex-wrap items-center px-4" x-data="{ open: false }"
+           @keydown.escape.window="open = false; $refs.navToggle.focus()" aria-label="{% trans 'Main navigation' %}">
+        <a href="/" class="flex min-h-14 items-center gap-2 rounded-xl px-1 font-serif text-xl font-semibold text-primary">
+          <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+          </svg>
+          <span>{% trans "MandiLink" %}</span>
+        </a>
+
+        <div class="ms-auto hidden items-center gap-1 md:flex">
+          <a href="/prices/" class="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-primary-soft hover:text-primary">{% trans "Prices" %}</a>
+          <a href="{% url 'insights:compare' %}" class="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-primary-soft hover:text-primary">{% trans "Compare" %}</a>
+          <a href="/market/" class="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-primary-soft hover:text-primary">{% trans "Marketplace" %}</a>
+          <a href="/about/" class="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-primary-soft hover:text-primary">{% trans "About" %}</a>
+        </div>
+
+        <div class="ms-2 hidden items-center gap-2 md:flex">
+          {% if user.is_authenticated %}
+            {% include "alerts/_bell.html" with bell_id="notification-bell-desktop" %}
+          {% endif %}
+          <form action="{% url 'set_language' %}" method="post" class="flex items-center">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <label for="lang-desktop" class="sr-only">{% trans "Language" %}</label>
+            <select id="lang-desktop" name="language"
+                    class="min-h-11 rounded-xl border border-line bg-surface px-2 text-sm text-ink">
+              <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>{% trans "English" %}</option>
+              <option value="hi" {% if request.LANGUAGE_CODE == 'hi' %}selected{% endif %}>{% trans "हिंदी" %}</option>
+              <option value="pa" {% if request.LANGUAGE_CODE == 'pa' %}selected{% endif %}>{% trans "Punjabi" %}</option>
+            </select>
+            <noscript><button type="submit" class="min-h-11 rounded-xl border border-line px-3 text-sm">{% trans "Go" %}</button></noscript>
+          </form>
+          {% if user.is_authenticated %}
+            <details class="relative" x-data="{ open: false }" :open="open" @toggle="open = $event.target.open"
+                     @keydown.escape="open = false; $refs.accountTrigger.focus()" @click.outside="open = false">
+              <summary x-ref="accountTrigger" class="flex min-h-11 cursor-pointer list-none items-center rounded-xl border border-line bg-surface px-3 text-sm font-medium">
+                {{ user.first_name|default:user.username }}
+                {% if user.profile.role == 'buyer' and user.profile.is_verified %}
+                  <span class="ms-1 rounded-full bg-primary-soft px-2 text-xs font-semibold text-primary">{% trans "Verified" %}</span>
+                {% endif %}
+                <svg class="ms-1 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="absolute end-0 top-12 z-50 w-48 rounded-2xl border border-line bg-surface p-2 shadow-sm">
+                <a href="{% url 'alerts:manage' %}" class="block min-h-11 rounded-xl px-3 py-2 text-sm hover:bg-primary-soft">{% trans "Price alerts" %}</a>
+                <a href="{% url 'alerts:notifications' %}" class="block min-h-11 rounded-xl px-3 py-2 text-sm hover:bg-primary-soft">{% trans "Notifications" %}</a>
+                <a href="{% url 'accounts:dashboard' %}" class="block min-h-11 rounded-xl px-3 py-2 text-sm hover:bg-primary-soft">{% trans "My dashboard" %}</a>
+                <a href="{% url 'accounts:profile' %}" class="block min-h-11 rounded-xl px-3 py-2 text-sm hover:bg-primary-soft">{% trans "Profile" %}</a>
+                <a href="{% url 'accounts:password_change' %}" class="block min-h-11 rounded-xl px-3 py-2 text-sm hover:bg-primary-soft">{% trans "Change password" %}</a>
+                <form action="{% url 'accounts:logout' %}" method="post">
+                  {% csrf_token %}
+                  <button type="submit" class="min-h-11 w-full rounded-xl px-3 py-2 text-start text-sm hover:bg-primary-soft">{% trans "Log out" %}</button>
+                </form>
+              </div>
+            </details>
+          {% else %}
+            <a href="{% url 'accounts:login' %}" class="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-primary hover:bg-primary-soft">{% trans "Login" %}</a>
+            <a href="{% url 'accounts:signup' %}" class="flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90">{% trans "Sign up" %}</a>
+          {% endif %}
+        </div>
+
+        <button type="button" x-ref="navToggle" @click="open = !open; if (open) $nextTick(() => $refs.mobileNav.querySelector('a')?.focus())"
+                :aria-expanded="open" aria-controls="mobile-nav"
+                aria-label="{% trans 'Toggle navigation' %}"
+                class="ms-auto flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line md:hidden">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+
+        <div id="mobile-nav" x-ref="mobileNav" x-show="open" x-cloak x-transition:enter="transition duration-150"
+             x-transition:enter-start="opacity-0 -translate-y-1" class="w-full border-t border-line pb-4 pt-2 md:hidden">
+          <div class="flex flex-col gap-1">
+            <a href="/prices/" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "Prices" %}</a>
+            <a href="{% url 'insights:compare' %}" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "Compare" %}</a>
+            <a href="/market/" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "Marketplace" %}</a>
+            <a href="/about/" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "About" %}</a>
+          </div>
+          <div class="mt-3 flex flex-col gap-2 border-t border-line pt-3">
+            <form action="{% url 'set_language' %}" method="post" class="flex items-center">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <label for="lang-mobile" class="sr-only">{% trans "Language" %}</label>
+              <select id="lang-mobile" name="language"
+                      class="min-h-11 rounded-xl border border-line bg-surface px-2 text-sm">
+                <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>{% trans "English" %}</option>
+                <option value="hi" {% if request.LANGUAGE_CODE == 'hi' %}selected{% endif %}>{% trans "हिंदी" %}</option>
+                <option value="pa" {% if request.LANGUAGE_CODE == 'pa' %}selected{% endif %}>{% trans "Punjabi" %}</option>
+              </select>
+            </form>
+            {% if user.is_authenticated %}
+              {% include "alerts/_bell.html" with bell_id="notification-bell-mobile" %}
+              <a href="{% url 'alerts:manage' %}" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "Price alerts" %}</a>
+              <a href="{% url 'alerts:notifications' %}" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft md:hidden">{% trans "All notifications" %}</a>
+              <a href="{% url 'accounts:dashboard' %}" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "My dashboard" %}</a>
+              <a href="{% url 'accounts:profile' %}" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "Profile" %}</a>
+              <a href="{% url 'accounts:password_change' %}" class="flex min-h-11 items-center rounded-xl px-3 text-sm hover:bg-primary-soft">{% trans "Change password" %}</a>
+              <form action="{% url 'accounts:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="min-h-11 w-full rounded-xl px-3 text-start text-sm hover:bg-primary-soft">{% trans "Log out" %}</button>
+              </form>
+            {% else %}
+              <a href="{% url 'accounts:login' %}" class="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm">{% trans "Login" %}</a>
+              <a href="{% url 'accounts:signup' %}" class="flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-white">{% trans "Sign up" %}</a>
+            {% endif %}
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-12">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-line bg-surface/60">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>{% trans "Data: Agmarknet via data.gov.in" %}</p>
+        <div>{% block footer_last_updated %}<span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% trans "Last updated: —" %}</span>{% endblock %}</div>
+      </div>
+    </footer>
+
+    {% include "components/toast_container.html" with toasts=messages %}
+    {% if pwa_enabled %}
+      <script nonce="{{ csp_nonce }}">
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('{% url "core:service_worker" %}', { scope: '/' })
+              .then(function () { return navigator.serviceWorker.ready; })
+              .then(function (registration) {
+                if (!registration.active) { return; }
+                registration.active.postMessage({
+                  type: 'PRECACHE',
+                  urls: [
+                    '{% url "core:home" %}',
+                    '{% url "core:offline" %}',
+                    '{% url "explorer:explore" %}',
+                    '{% url "core:about" %}',
+                    '{% url "insights:compare" %}',
+                    '{% static "css/tailwind.css" %}',
+                    '{% static "vendor/js/htmx.min.js" %}',
+                    '{% static "vendor/js/alpine.min.js" %}',
+                    '{% static "favicon.svg" %}',
+                    '{% static "icons/icon-192.png" %}',
+                    '{% static "icons/icon-512.png" %}'
+                  ]
+                });
+              })
+              .catch(function () { /* Offline support is optional; the site still works. */ });
+          });
+        }
+      </script>
+    {% endif %}
+    <script nonce="{{ csp_nonce }}">document.querySelectorAll('#lang-desktop,#lang-mobile').forEach(s=>s.addEventListener('change',()=>s.form.submit()))</script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

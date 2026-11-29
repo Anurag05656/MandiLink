@@ -1,0 +1,10 @@
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    {% if eyebrow %}<p class="text-xs font-semibold uppercase tracking-widest text-primary">{{ eyebrow }}</p>{% endif %}
+    <h2 {% if heading_id %}id="{{ heading_id }}" {% endif %}class="mt-1 font-serif text-2xl font-semibold text-ink sm:text-3xl">{{ title|default:'Section' }}</h2>
+    {% if description %}<p class="mt-2 max-w-2xl text-sm text-muted">{{ description }}</p>{% endif %}
+  </div>
+  {% if action_url %}
+    {% include "components/button.html" with label=action_label|default:'View all' href=action_url variant='ghost' %}
+  {% endif %}
+</div>

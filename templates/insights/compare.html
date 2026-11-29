@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static insight_tags %}
+{% block title %}{% trans "Best Market Finder — MandiLink" %}{% endblock %}
+{% block meta_description %}{% trans "Compare mandis for a commodity and quantity using recorded prices and a transport rate." %}{% endblock %}
+
+{% block content %}
+  <div x-data="compareForm({ slug: '{{ form.commodity.value|default:''|escapejs }}', name: '{{ commodity_name|escapejs }}' })">
+    <section class="mb-8 max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">{% trans "Market linkage" %}</p>
+      <h1 class="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">{% trans "Best Market Finder" %}</h1>
+      <p class="mt-2 text-muted">{% trans "See which mandi leaves you with the most money after transport. Prices come from our latest stored Agmarknet data; add a rate for measured road distances." %}</p>
+    </section>
+
+    <form id="compare-form" method="get" action="{% url 'insights:compare' %}"
+          hx-get="{% url 'insights:compare' %}" hx-target="#compare-results" hx-swap="innerHTML show:#compare-results:top"
+          hx-indicator="#compare-loading" hx-push-url="true"
+          hx-on="htmx:before-request: document.getElementById('compare-results').setAttribute('aria-busy','true'); htmx:after-request: document.getElementById('compare-results').setAttribute('aria-busy','false')"
+          class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      <input type="hidden" name="submitted" value="1">
+      <input type="hidden" name="commodity" value="{{ form.commodity.value|default:'' }}" :value="slug">
+
+      <div class="relative">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="id_commodity_query" class="text-sm font-semibold">{% trans "Commodity" %}</label>
+            <button type="button" x-show="slug" @click="clearCommodity()"
+                    class="min-h-11 rounded-lg px-2 text-sm font-medium text-primary hover:bg-primary-soft">{% trans "Change crop" %}</button>
+          </div>
+          <input id="id_commodity_query" name="commodity_query" type="text" maxlength="200"
+                 value="{{ commodity_name|default:'' }}" x-model="query" @input="onQueryInput()"
+                 autocomplete="off" placeholder="{% trans 'Start typing a crop, e.g. Onion' %}"
+                 aria-controls="compare-suggestions" aria-autocomplete="list"
+                 {% if form.commodity.errors %}aria-invalid="true" aria-describedby="commodity-error"{% endif %}
+                 hx-get="{% url 'insights:suggestions' %}" hx-trigger="input changed delay:250ms"
+                 hx-target="#compare-suggestions" hx-swap="innerHTML"
+                 class="mt-1 min-h-12 w-full rounded-xl border border-line bg-cream px-4 text-base text-ink">
+          <div id="compare-suggestions" aria-live="polite"></div>
+          {% if form.commodity.errors %}
+            <p id="commodity-error" class="mt-1 text-sm text-down">{{ form.commodity.errors|first }}</p>
+          {% endif %}
+        </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <div>
+          <label for="id_state" class="text-sm font-semibold">{% trans "State" %}</label>
+          <select id="id_state" name="state"
+                  hx-get="{% url 'insights:districts' %}" hx-trigger="change"
+                  hx-include="#compare-form" hx-target="#id_district" hx-swap="innerHTML"
+                  class="mt-1 min-h-12 w-full rounded-xl border border-line bg-cream px-3 text-base">
+            <option value="">{% trans "All states" %}</option>
+            {% for state in states %}
+              <option value="{{ state }}" {% if state == form.state.value %}selected{% endif %}>{{ state }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="id_district" class="text-sm font-semibold">{% trans "My district" %}</label>
+          <select id="id_district" name="district"
+                  class="mt-1 min-h-12 w-full rounded-xl border border-line bg-cream px-3 text-base">
+            <option value="">{% trans "My district (optional)" %}</option>
+            {% for district in districts %}
+              <option value="{{ district }}" {% if district == form.district.value %}selected{% endif %}>{{ district }}</option>
+            {% endfor %}
+          </select>
+          <p class="mt-1 text-xs text-muted">{% trans "Used as the local baseline. Leave blank if none applies." %}</p>
+        </div>
+
+        <div>
+          <label for="id_quantity_qtl" class="text-sm font-semibold">{% trans "Quantity (quintals)" %}</label>
+          <input id="id_quantity_qtl" name="quantity_qtl" type="number" step="0.1" min="0.1" max="10000"
+                 inputmode="decimal" value="{{ form.quantity_qtl.value|default:'' }}"
+                 placeholder="{% trans 'e.g. 20' %}"
+                 {% if form.quantity_qtl.errors %}aria-invalid="true" aria-describedby="quantity-error"{% endif %}
+                 class="mt-1 min-h-12 w-full rounded-xl border border-line bg-cream px-3 text-base">
+          {% if form.quantity_qtl.errors %}<p id="quantity-error" class="mt-1 text-sm text-down">{{ form.quantity_qtl.errors|first }}</p>{% endif %}
+          <p class="mt-1 text-xs text-muted">{% trans "Between 0.1 and 10,000 quintals." %}</p>
+        </div>
+
+        <div>
+          <label for="id_rate_per_qtl_km" class="text-sm font-semibold">{% trans "Transport rate (₹/quintal/km)" %}</label>
+          <input id="id_rate_per_qtl_km" name="rate_per_qtl_km" type="number" step="0.01" min="0"
+                 inputmode="decimal" value="{{ form.rate_per_qtl_km.value|default:'' }}"
+                 placeholder="{% trans 'e.g. 2' %}"
+                 {% if form.rate_per_qtl_km.errors %}aria-invalid="true" aria-describedby="rate-error"{% endif %}
+                 class="mt-1 min-h-12 w-full rounded-xl border border-line bg-cream px-3 text-base">
+          {% if form.rate_per_qtl_km.errors %}<p id="rate-error" class="mt-1 text-sm text-down">{{ form.rate_per_qtl_km.errors|first }}</p>{% endif %}
+          <p class="mt-1 text-xs text-muted">{% trans "Leave blank to use the flat estimate below." %}</p>
+        </div>
+
+        <div>
+          <label for="id_transport_cost_per_qtl" class="text-sm font-semibold">{% trans "Extra transport (₹/quintal)" %}</label>
+          <input id="id_transport_cost_per_qtl" name="transport_cost_per_qtl" type="number" step="0.01" min="0"
+                 inputmode="decimal" value="{{ form.transport_cost_per_qtl.value|default:'0' }}"
+                 {% if form.transport_cost_per_qtl.errors %}aria-invalid="true" aria-describedby="transport-error"{% endif %}
+                 class="mt-1 min-h-12 w-full rounded-xl border border-line bg-cream px-3 text-base">
+          {% if form.transport_cost_per_qtl.errors %}<p id="transport-error" class="mt-1 text-sm text-down">{{ form.transport_cost_per_qtl.errors|first }}</p>{% endif %}
+          <p class="mt-1 text-xs text-muted">{% trans "Used when a distance cannot be measured, or when you leave the rate blank." %}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+        <p class="text-sm text-muted">{% trans "Only recorded mandi prices are used. No guesswork." %}</p>
+        <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-primary/90 sm:w-auto">
+          {% trans "Find best markets" %}
+          <span aria-hidden="true">→</span>
+        </button>
+        <noscript><button type="submit" class="min-h-12 rounded-xl border border-line px-4 text-sm">{% trans "Apply" %}</button></noscript>
+      </div>
+    </form>
+
+    <div id="compare-loading" class="htmx-indicator mt-6">{% include "components/skeleton.html" with variant='table' %}</div>
+    <div id="compare-results" aria-live="polite" aria-busy="false">
+      {% include "insights/_results.html" %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block footer_last_updated %}
+  <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% with bt_var_1=last_updated|date:"d M Y, H:i"|default:'—'%}{% blocktrans %}Last updated: {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</span>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/compare.js' %}"></script>
+{% endblock %}

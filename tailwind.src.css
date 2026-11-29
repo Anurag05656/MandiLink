@@ -1,0 +1,69 @@
+/* MandiLink design tokens — ARCHITECTURE.md §10. Built with `manage.py tailwind build`. */
+@import "tailwindcss";
+
+/* Templates and component includes are outside this file's directory. */
+@source "templates/**/*.html";
+@source "apps/**/*.py";
+
+@theme {
+  --color-cream: #FAF8F3;
+  --color-surface: #FFFFFF;
+  --color-ink: #1B1F1A;
+  --color-muted: #6B7266;
+  --color-primary: #1F5C3A;
+  --color-primary-soft: #E6F0E9;
+  --color-accent: #E0A030;
+  --color-up: #2E7D4F;
+  --color-down: #C0392B;
+  --color-line: #E8E4DA;
+
+  /* AA-safe tints derived from the accent for badges and chips. */
+  --color-accent-soft: #FFF4DC;
+  --color-accent-ink: #7A4E00;
+
+  --font-sans: "Inter", "Noto Sans Devanagari", "Noto Sans Gurmukhi", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", "Noto Sans Devanagari", "Noto Sans Gurmukhi", Georgia, serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+  }
+  body {
+    @apply bg-cream text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  [x-cloak] {
+    display: none !important;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+}
+
+/* HTMX indicators: hidden until the element (or an ancestor) is htmx-request. */
+.htmx-indicator {
+  display: none !important;
+}
+.htmx-indicator.htmx-request,
+.htmx-request .htmx-indicator {
+  display: block !important;
+}
+
+/* Motion is subtle and can be switched off entirely. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
