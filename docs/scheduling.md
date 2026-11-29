@@ -25,12 +25,23 @@ supervisor (`cron -f`, systemd, or the platform scheduler) so the daemon stays
 alive. If the platform collects scheduler logs, replace the redirections in the
 crontab so output goes to stdout instead.
 
-## Render free deployment + GitHub Actions (recommended for free)
+## Free deployment: Render web + Neon Postgres + GitHub Actions
 
-Render's own cron jobs are paid. To stay on the free plan, deploy the web
-service and Postgres manually, then let
+Render's own cron jobs are paid and Render Postgres expires after 30 days. To
+stay free permanently, use **Neon** for Postgres, Render's free web service for
+the app, and GitHub Actions for scheduling. No code changes are needed: all
+three only share the same `DATABASE_URL`.
+
+Neon's Free plan is permanent, needs no credit card, and does not pause for
+inactivity. It includes 1 GB storage and 100 CU-hours per project per month —
+plenty for this app. Supabase Free is a fallback, but it pauses after one week
+of inactivity. CockroachDB is no longer permanently free for new signups.
+
+Use Neon's **pooled connection string** as `DATABASE_URL` for both the Render
+web service and the GitHub secret.
+
 [`.github/workflows/scheduled-jobs.yml`](../.github/workflows/scheduled-jobs.yml)
-run the commands from GitHub Actions against the same `DATABASE_URL`.
+runs the commands from GitHub Actions against that same database.
 
 GitHub Actions schedules are **UTC**:
 
@@ -44,7 +55,7 @@ Create these repository secrets in GitHub (**Settings → Secrets and variables
 
 | Secret | Value |
 |---|---|
-| `DATABASE_URL` | Render Postgres **External Database URL** |
+| `DATABASE_URL` | Neon **pooled connection string** |
 | `SECRET_KEY` | Long random Django key (not `change-me`) |
 | `ALLOWED_HOSTS` | Your Render hostname, e.g. `mandilink.onrender.com` |
 | `CSRF_TRUSTED_ORIGINS` | `https://mandilink.onrender.com` |
@@ -55,8 +66,9 @@ GitHub Actions free minutes are sufficient for two short jobs per day. The
 workflow can also be run manually from **Actions → Scheduled jobs → Run
 workflow**.
 
-Render's free Postgres expires after 30 days; upgrade it before expiry if this
-is a permanent deployment.
+To switch from Render Postgres to Neon later, copy Neon's pooled connection
+string into the Render `DATABASE_URL` variable and the GitHub `DATABASE_URL`
+secret, then redeploy. The web service entrypoint runs migrations on startup.
 
 ## Render Blueprint (paid cron jobs)
 

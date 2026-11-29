@@ -280,12 +280,15 @@ or platform load balancer. Set `CSRF_TRUSTED_ORIGINS` to the public `https://` o
 ### Render free deployment
 
 Render's own cron jobs are paid, so the free setup uses GitHub Actions as the
-scheduler. Deploy the web service and Postgres manually in your Render project:
+scheduler. Deploy the web service on Render and use Neon for permanent free
+Postgres:
 
 1. **New → Web Service**: connect `Anurag05656/MandiLink`, branch `main`,
    runtime **Docker**, free plan, region Singapore, health check `/healthz`.
-2. **New → PostgreSQL**: free plan, same region. Copy the **External Database
-   URL** into the web service's `DATABASE_URL` environment variable.
+2. Create a permanent free Postgres database on **Neon**. Copy Neon's **pooled
+   connection string** into the web service's `DATABASE_URL` environment
+   variable. Neon Free does not expire or pause for inactivity; Render Postgres
+   expires after 30 days.
 3. Set the web service environment variables: `DJANGO_SETTINGS_MODULE`,
    `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_GOV_API_KEY`,
    `DATA_GOV_RESOURCE_ID`, `CACHE_URL`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`,
@@ -297,9 +300,8 @@ scheduler. Deploy the web service and Postgres manually in your Render project:
    Trigger it once from **Actions → Scheduled jobs → Run workflow**, then check
    `https://<your-host>/healthz`.
 
-Render's free Postgres expires after 30 days; upgrade it for a permanent
-deployment. See [`docs/scheduling.md`](docs/scheduling.md) for every value and
-verification steps.
+See [`docs/scheduling.md`](docs/scheduling.md) for every value and verification
+steps.
 
 ### Render Blueprint (paid cron jobs)
 
