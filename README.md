@@ -292,15 +292,13 @@ Postgres:
 3. Set the web service environment variables: `DJANGO_SETTINGS_MODULE`,
    `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_GOV_API_KEY`,
    `DATA_GOV_RESOURCE_ID`, `CACHE_URL`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`,
-   `HEALTH_MAX_SYNC_AGE_HOURS`, `SYNC_TOKEN` and the SMTP variables from
-   `.env.example`.
-4. Add these GitHub repository secrets: `RENDER_URL` (your public `https://`
-   host) and `SYNC_TOKEN` (the same token as the Render variable). GitHub
-   Actions does not need the database URL or data.gov.in key.
-5. [`scheduled-jobs.yml`](.github/workflows/scheduled-jobs.yml) calls the
-   token-protected `/internal/sync-prices/` endpoint at 13:15 and 01:15 IST and
-   `/internal/expire-listings/` at 02:30 IST. Trigger it once from **Actions →
-   Scheduled jobs → Run workflow**, then check `https://<your-host>/healthz`.
+   `HEALTH_MAX_SYNC_AGE_HOURS` and the SMTP variables from `.env.example`.
+4. Add these GitHub repository secrets: `DATABASE_URL`, `SECRET_KEY`,
+   `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `DATA_GOV_API_KEY`.
+5. [`scheduled-jobs.yml`](.github/workflows/scheduled-jobs.yml) runs
+   `sync_prices` at 13:15 and 01:15 IST and `expire_listings` at 02:30 IST.
+   Trigger it once from **Actions → Scheduled jobs → Run workflow**, then check
+   `https://<your-host>/healthz`.
 
 See [`docs/scheduling.md`](docs/scheduling.md) for every value and verification
 steps.
@@ -314,8 +312,8 @@ Render to run the scheduler itself.
 ### Manual / platform deployment
 
 1. Provision PostgreSQL and set `DATABASE_URL` (SQLite is refused in production).
-2. Set `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_GOV_API_KEY`,
-   `SYNC_TOKEN` and optionally `CACHE_URL` (Redis) from the platform's secret store.
+2. Set `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_GOV_API_KEY` and optionally
+   `CACHE_URL` (Redis) from the platform's secret store.
 3. Run `tailwind build`, `collectstatic --noinput` and `migrate --noinput` in the image build or
    release phase.
 4. Start gunicorn: `gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3`.

@@ -29,59 +29,46 @@ crontab so output goes to stdout instead.
 
 Render's own cron jobs are paid and Render Postgres expires after 30 days. To
 stay free permanently, use **Neon** for Postgres, Render's free web service for
-the app, and GitHub Actions for scheduling.
+the app, and GitHub Actions for scheduling. No code changes are needed: all
+three only share the same `DATABASE_URL`.
 
 Neon's Free plan is permanent, needs no credit card, and does not pause for
 inactivity. It includes 1 GB storage and 100 CU-hours per project per month —
 plenty for this app. Supabase Free is a fallback, but it pauses after one week
 of inactivity. CockroachDB is no longer permanently free for new signups.
 
-Use Neon's **pooled connection string** as the Render web service's
-`DATABASE_URL`. The web service entrypoint runs migrations on startup.
-
-GitHub-hosted runners cannot reliably connect to `api.data.gov.in`, and writing
-to Neon directly creates a second place to configure `DATABASE_URL`. The free
-workflow therefore only makes two authenticated HTTP calls to the Render web
-service, which already owns the API key and database:
-
-- `POST /internal/sync-prices/`
-- `POST /internal/expire-listings/`
-
-Both endpoints require `X-Sync-Token`. The token is compared with
-`hmac.compare_digest`; a missing or wrong token gets `403`. Neither endpoint
-accepts user-supplied limits or filters.
+Use Neon's **pooled connection string** as `DATABASE_URL` for both the Render
+web service and the GitHub secret.
 
 [`.github/workflows/scheduled-jobs.yml`](../.github/workflows/scheduled-jobs.yml)
-calls these endpoints. GitHub Actions schedules are **UTC**:
+runs the commands from GitHub Actions against that same database.
 
-| Job | GitHub schedule (UTC) | IST equivalent | Endpoint |
+GitHub Actions schedules are **UTC**:
+
+| Job | GitHub schedule (UTC) | IST equivalent | Command |
 |---|---|---|---|
-| Price sync | `45 7,19 * * *` | 13:15 and 01:15 | `POST /internal/sync-prices/` |
-| Expire listings | `0 21 * * *` | 02:30 | `POST /internal/expire-listings/` |
+| Price sync | `45 7,19 * * *` | 13:15 and 01:15 | `python manage.py sync_prices --limit 5000` |
+| Expire listings | `0 21 * * *` | 02:30 | `python manage.py expire_listings` |
 
-Generate one shared token:
-
-```sh
-python -c "import secrets; print(secrets.token_urlsafe(32))"
-```
-
-Add it as the Render environment variable `SYNC_TOKEN`, then create these two
-repository secrets in GitHub (**Settings → Secrets and variables → Actions →
-New repository secret**):
+Create these repository secrets in GitHub (**Settings → Secrets and variables
+→ Actions → New repository secret**):
 
 | Secret | Value |
 |---|---|
-| `RENDER_URL` | `https://mandilink-ejti.onrender.com` (no trailing slash) |
-| `SYNC_TOKEN` | The same token added to Render |
+| `DATABASE_URL` | Neon **pooled connection string** |
+| `SECRET_KEY` | Long random Django key (not `change-me`) |
+| `ALLOWED_HOSTS` | Your Render hostname, e.g. `mandilink.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://mandilink.onrender.com` |
+| `DATA_GOV_API_KEY` | Your data.gov.in API key |
 
-No `DATABASE_URL`, `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` or
-`DATA_GOV_API_KEY` GitHub secret is needed by this workflow. Delete any older
-copies if you no longer use them elsewhere.
+The workflow uses `PGSSLMODE=require` and `HEALTH_MAX_SYNC_AGE_HOURS=30`.
+GitHub Actions free minutes are sufficient for two short jobs per day. The
+workflow can also be run manually from **Actions → Scheduled jobs → Run
+workflow**.
 
-Each job first calls `/healthz` to wake the sleeping free web service, then
-makes the authenticated POST. GitHub Actions free minutes are sufficient for
-two short jobs per day. The workflow can also be run manually from **Actions →
-Scheduled jobs → Run workflow**.
+To switch from Render Postgres to Neon later, copy Neon's pooled connection
+string into the Render `DATABASE_URL` variable and the GitHub `DATABASE_URL`
+secret, then redeploy. The web service entrypoint runs migrations on startup.
 
 ## Render Blueprint (paid cron jobs)
 
@@ -100,13 +87,7 @@ as the web service; there is no need to run them inside the web container.
 ## Verification
 
 For the free setup, open **Actions → Scheduled jobs → Run workflow**, then
-check the `sync-prices` job log for:
-
-```json
-{"status":"success","job":"sync_prices","fetched":7995,"created":7995,...}
-```
-
-The Render service log contains the management command line:
+check the job log for:
 
 ```text
 Sync #N: success | fetched=... created=... updated=... skipped=...
@@ -120,12 +101,9 @@ Then check the web service:
 curl -fsS https://<your-host>/healthz
 
 # Locally, against the same DATABASE_URL
-python manage.py sync_prices --limit 5000 --dry-run
+python manage.py sync_prices --limit 10 --dry-run
 python manage.py healthcheck
 ```
-
-Do not use a small `--limit` for a full audit: `--limit 10` needs about 800 API
-pages and will take a long time.
 
 `/healthz` reports the age of the last successful sync. A missing or stale sync
 is reported but does not make the web process unhealthy; the site intentionally
