@@ -25,29 +25,46 @@ supervisor (`cron -f`, systemd, or the platform scheduler) so the daemon stays
 alive. If the platform collects scheduler logs, replace the redirections in the
 crontab so output goes to stdout instead.
 
-## Render (recommended)
+## Render free deployment + GitHub Actions (recommended for free)
 
-`render.yaml` at the repo root defines the web service, Postgres database and
-two cron jobs. Create a **Blueprint** from the repository in the Render
-dashboard. Render prompts for the values marked `sync: false` (API key, public
-hostname, CSRF origin and SMTP details); none of them are stored in Git.
+Render's own cron jobs are paid. To stay on the free plan, deploy the web
+service and Postgres manually, then let
+[`.github/workflows/scheduled-jobs.yml`](../.github/workflows/scheduled-jobs.yml)
+run the commands from GitHub Actions against the same `DATABASE_URL`.
 
-Render cron schedules use **UTC**. The Blueprint converts the IST times above:
+GitHub Actions schedules are **UTC**:
 
-| Job | Render schedule (UTC) | IST equivalent | Command |
+| Job | GitHub schedule (UTC) | IST equivalent | Command |
 |---|---|---|---|
 | Price sync | `45 7,19 * * *` | 13:15 and 01:15 | `python manage.py sync_prices --limit 5000` |
 | Expire listings | `0 21 * * *` | 02:30 | `python manage.py expire_listings` |
 
-The sync is unfiltered, so it fetches all states/commodities from Agmarknet.
-`--limit 5000` is the page size only; the client still paginates until the API
-returns a short page. Render guarantees a single active run per cron job and
-delays a scheduled run if the previous one is still active. Cron jobs have a
-minimum charge of $1/month each.
+Create these repository secrets in GitHub (**Settings → Secrets and variables
+→ Actions → New repository secret**):
 
-If you prefer to create the jobs manually, use the same commands and schedules
-in the Render dashboard and attach the same environment group as the web
-service.
+| Secret | Value |
+|---|---|
+| `DATABASE_URL` | Render Postgres **External Database URL** |
+| `SECRET_KEY` | Long random Django key (not `change-me`) |
+| `ALLOWED_HOSTS` | Your Render hostname, e.g. `mandilink.onrender.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://mandilink.onrender.com` |
+| `DATA_GOV_API_KEY` | Your data.gov.in API key |
+
+The workflow uses `PGSSLMODE=require` and `HEALTH_MAX_SYNC_AGE_HOURS=30`.
+GitHub Actions free minutes are sufficient for two short jobs per day. The
+workflow can also be run manually from **Actions → Scheduled jobs → Run
+workflow**.
+
+Render's free Postgres expires after 30 days; upgrade it before expiry if this
+is a permanent deployment.
+
+## Render Blueprint (paid cron jobs)
+
+`render.yaml` at the repo root defines the web service, Postgres database and
+two **paid** Render cron jobs. Use it only if you want Render itself to run the
+scheduler. Render prompts for the values marked `sync: false` (API key, public
+hostname, CSRF origin and SMTP details); none of them are stored in Git.
+Cron jobs have a minimum charge of $1/month each.
 
 ## Railway / Fly.io
 
@@ -57,8 +74,15 @@ as the web service; there is no need to run them inside the web container.
 
 ## Verification
 
-After the Blueprint deploys, open each cron job's **Runs** page in Render and
-click **Trigger Run**. Then check the web service:
+For the free setup, open **Actions → Scheduled jobs → Run workflow**, then
+check the job log for:
+
+```text
+Sync #N: success | fetched=... created=... updated=... skipped=...
+```
+
+For the paid Blueprint, use each cron job's **Runs → Trigger Run** page instead.
+Then check the web service:
 
 ```sh
 # Against the deployed service
@@ -69,7 +93,6 @@ python manage.py sync_prices --limit 10 --dry-run
 python manage.py healthcheck
 ```
 
-`/healthz` reports the age of the last successful sync. The Blueprint sets
-`HEALTH_MAX_SYNC_AGE_HOURS=30`, so a missed daily sync is visible quickly. A
-missing or stale sync is reported but does not make the web process unhealthy;
-the site intentionally keeps serving the last stored prices.
+`/healthz` reports the age of the last successful sync. A missing or stale sync
+is reported but does not make the web process unhealthy; the site intentionally
+keeps serving the last stored prices.
