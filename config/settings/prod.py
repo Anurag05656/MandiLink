@@ -29,6 +29,10 @@ if not CSRF_TRUSTED_ORIGINS:
 if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":  # noqa: F405
     raise ImproperlyConfigured("DATABASE_URL must point at PostgreSQL in production.")
 
+SYNC_TOKEN = env("SYNC_TOKEN")  # noqa: F405
+if not SYNC_TOKEN:  # noqa: F405
+    raise ImproperlyConfigured("SYNC_TOKEN must be set for the scheduled job endpoints.")
+
 DATABASES["default"]["CONN_MAX_AGE"] = 600  # noqa: F405
 DATABASES["default"]["CONN_HEALTH_CHECKS"] = True  # noqa: F405
 

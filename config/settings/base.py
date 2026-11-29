@@ -148,6 +148,10 @@ CACHES = {"default": env.cache("CACHE_URL", default="locmemcache://")}
 # The health endpoint treats data older than this as stale, not unhealthy.
 HEALTH_MAX_SYNC_AGE_HOURS = env.float("HEALTH_MAX_SYNC_AGE_HOURS", default=36)
 
+# Shared secret for the token-protected /internal/* scheduler endpoints. The
+# external scheduler only needs this value; it never sees the API or DB secrets.
+SYNC_TOKEN = env("SYNC_TOKEN", default="")
+
 # Free OpenStreetMap-backed distance lookup for the Best Market Finder. Results
 # are cached, and a failed lookup falls back to the user's flat estimate.
 DISTANCE_GEOCODE_URL = env(

@@ -2,7 +2,7 @@ name: Scheduled jobs
 
 on:
   schedule:
-    # Render/GitHub schedules are UTC.
+    # GitHub schedules are UTC.
     # 45 7,19 * * * = 13:15 and 01:15 IST (live Agmarknet sync)
     - cron: "45 7,19 * * *"
     # 0 21 * * * = 02:30 IST (expire stale listings)
@@ -19,55 +19,51 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DJANGO_SETTINGS_MODULE: config.settings.prod
-      SECRET_KEY: ${{ secrets.SECRET_KEY }}
-      ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
-      CSRF_TRUSTED_ORIGINS: ${{ secrets.CSRF_TRUSTED_ORIGINS }}
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
-      DATA_GOV_RESOURCE_ID: 9ef84268-d588-465a-a308-a864a43d0070
-      DEFAULT_STATE: ""
-      CACHE_URL: locmemcache://
-      HEALTH_MAX_SYNC_AGE_HOURS: "30"
-      LOG_LEVEL: INFO
-      PGSSLMODE: require
+      RENDER_URL: ${{ secrets.RENDER_URL }}
+      SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Validate secrets
+        run: |
+          test -n "$RENDER_URL"
+          test -n "$SYNC_TOKEN"
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
+      # Render's free web service sleeps when idle. A health request wakes it
+      # before the longer synchronous sync request.
+      - name: Wake Render web service
+        run: >-
+          curl --fail --silent --show-error --location
+          --retry 5 --retry-all-errors --retry-delay 5 --max-time 90
+          "$RENDER_URL/healthz"
 
-      - name: Install dependencies
-        run: python -m pip install --upgrade pip && pip install -r requirements.txt
-
-      - name: Sync live Agmarknet prices
-        run: python manage.py sync_prices --limit 5000 --settings=config.settings.prod
+      - name: Run price sync on Render
+        run: >-
+          curl --fail-with-body --silent --show-error --location
+          --retry 3 --retry-delay 10 --max-time 180
+          -X POST -H "X-Sync-Token: $SYNC_TOKEN"
+          "$RENDER_URL/internal/sync-prices/"
 
   expire-listings:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 21 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      DJANGO_SETTINGS_MODULE: config.settings.prod
-      SECRET_KEY: ${{ secrets.SECRET_KEY }}
-      ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
-      CSRF_TRUSTED_ORIGINS: ${{ secrets.CSRF_TRUSTED_ORIGINS }}
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      CACHE_URL: locmemcache://
-      LOG_LEVEL: INFO
-      PGSSLMODE: require
+      RENDER_URL: ${{ secrets.RENDER_URL }}
+      SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Validate secrets
+        run: |
+          test -n "$RENDER_URL"
+          test -n "$SYNC_TOKEN"
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
+      - name: Wake Render web service
+        run: >-
+          curl --fail --silent --show-error --location
+          --retry 5 --retry-all-errors --retry-delay 5 --max-time 90
+          "$RENDER_URL/healthz"
 
-      - name: Install dependencies
-        run: python -m pip install --upgrade pip && pip install -r requirements.txt
-
-      - name: Expire stale listings
-        run: python manage.py expire_listings --settings=config.settings.prod
+      - name: Expire stale listings on Render
+        run: >-
+          curl --fail-with-body --silent --show-error --location
+          --retry 3 --retry-delay 10 --max-time 120
+          -X POST -H "X-Sync-Token: $SYNC_TOKEN"
+          "$RENDER_URL/internal/expire-listings/"

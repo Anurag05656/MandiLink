@@ -77,6 +77,8 @@ envVarGroups:
         value: INFO
       - key: HEALTH_MAX_SYNC_AGE_HOURS
         value: "30"
+      - key: SYNC_TOKEN
+        generateValue: true
       - key: EMAIL_HOST
         sync: false
       - key: EMAIL_PORT
