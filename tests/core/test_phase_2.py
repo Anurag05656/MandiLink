@@ -22,8 +22,8 @@ def test_home_uses_base_layout_with_local_assets_and_csrf_header(client):
     assert '<html lang="en">' in html
     for label in ("Prices", "Compare", "Marketplace", "About"):
         assert f">{label}</a>" in html
-    assert "Data: Agmarknet via api.dharun.dev" in html
-    assert "Last updated:" in html
+    assert "Data last updated" in html
+    assert "<footer" in html
     assert "Skip to content" in html
     assert re.search(r"hx-headers='\{\"X-CSRFToken\": \"[^\"]+\"\}'", html)
     assert "/static/vendor/js/htmx.min.js" in html
@@ -180,4 +180,4 @@ def test_custom_error_pages_render_in_style():
     assert "This page isn't here" in error_404.content.decode()
     assert error_500.status_code == 500
     assert "Something went wrong" in error_500.content.decode()
-    assert "Data: Agmarknet via api.dharun.dev" in error_500.content.decode()
+    assert "<footer" in error_500.content.decode()

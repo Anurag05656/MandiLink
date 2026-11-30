@@ -101,12 +101,6 @@
   </style>
 {% endblock %}
 
-{% comment %}
-  The explorer has no single "last updated" value: each row carries its own
-  arrival date, and the footer already shows the unit, so this slot stays empty.
-{% endcomment %}
-{% block footer_last_updated %}{% endblock %}
-
 {% block scripts %}
   <script nonce="{{ csp_nonce }}">
     // Alpine does not initialise nodes inserted by HTMX on its own.

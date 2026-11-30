@@ -114,14 +114,6 @@
   </section>
 {% endblock %}
 
-{% block footer_last_updated %}
-  {% with updated=stats.last_updated|date:"d M Y, H:i" %}
-    <div>
-      <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">{% with bt_var_1=updated|default:'—'%}{% blocktrans %}Last updated: {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</span>
-    </div>
-  {% endwith %}
-{% endblock %}
-
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
 (()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const t=document.querySelectorAll("[data-count]");if(!t.length)return;const o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const n=e.target,s=n.querySelector("span")||n,v=Number(String(n.dataset.count).replace(/,/g,""));if(!Number.isFinite(v))return;const x=s.textContent.trim(),d=x.includes(".")?2:0;let b=0;s.textContent=(0).toLocaleString("en-IN");const f=now=>{b=b||now;const p=Math.min((now-b)/450,1);s.textContent=(v*p).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});p<1?requestAnimationFrame(f):s.textContent=x};requestAnimationFrame(f)}),{threshold:.5});t.forEach(n=>o.observe(n))})();

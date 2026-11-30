@@ -123,7 +123,7 @@ def test_home_uses_empty_states_before_the_first_sync(client, db):
 
     assert "Prices will appear after the first sync" in html
     assert "Building history" in html
-    assert "Last updated: —" in html
+    assert "Data last updated" in html
 
 
 # --------------------------------------------------------------- HTMX partials

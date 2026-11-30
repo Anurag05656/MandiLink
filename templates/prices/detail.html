@@ -251,12 +251,6 @@
   </style>
 {% endblock %}
 
-{% block footer_last_updated %}
-  <div>
-    <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">{% with bt_var_1=last_updated|date:"d M Y, H:i"|default:'—'%}{% blocktrans %}Last updated: {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</span>
-  </div>
-{% endblock %}
-
 {% block scripts %}
   <script src="{% static 'js/commodity_detail.js' %}"></script>
   <script nonce="{{ csp_nonce }}">document.body.addEventListener('htmx:beforeSwap',function(){if(!window.Alpine)return;const p=document.getElementById('commodity-page');if(p&&p._x_dataStack)window.Alpine.$data(p).teardown?.()});document.body.addEventListener('htmx:afterSwap',function(){if(!window.Alpine)return;const p=document.getElementById('commodity-page');if(p&&!p._x_dataStack)window.Alpine.initTree(p)});</script>

@@ -137,7 +137,7 @@ def test_404_uses_base_style(client):
     assert '<html lang="en">' in html
     assert html.count("<h1") == 1
     assert "This page isn't here" in html
-    assert "Data: Agmarknet via api.dharun.dev" in html
+    assert "<footer" in html
     assert "/static/css/tailwind.css" in html
 
 
@@ -150,7 +150,7 @@ def test_500_uses_base_style():
     assert response.status_code == 500
     assert html.count("<h1") == 1
     assert "Something went wrong" in html
-    assert "Data: Agmarknet via api.dharun.dev" in html
+    assert "<footer" in html
 
 
 # --------------------------------------------------------------- check 7

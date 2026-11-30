@@ -115,12 +115,6 @@
   </div>
 {% endblock %}
 
-{% block footer_last_updated %}
-  <div>
-    <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">{% with bt_var_1=last_updated|date:"d M Y, H:i"|default:'—'%}{% blocktrans %}Last updated: {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</span>
-  </div>
-{% endblock %}
-
 {% block scripts %}
   <script src="{% static 'js/compare.js' %}"></script>
 {% endblock %}
