@@ -12,7 +12,6 @@ jobs:
       SECRET_KEY: ci-only-9f2c8a1b7e6d4c3a8b5f0e2d7c6a1b4e9f3d8c2a7b6e5f1d0c9a8b7e6f4d3
       ALLOWED_HOSTS: testserver,localhost,127.0.0.1
       CSRF_TRUSTED_ORIGINS: https://example.com
-      DATA_GOV_API_KEY: ""
     steps:
       - uses: actions/checkout@v4
 

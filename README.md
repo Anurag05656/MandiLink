@@ -6,7 +6,7 @@ MandiLink is a Django web app that strengthens **market linkages and price disco
 A *mandi* is a wholesale agricultural market. *Price discovery* means seeing what produce actually
 traded for across nearby mandis, rather than accepting the first quote you hear. *Market linkage*
 means connecting a farmer to buyers beyond the nearest one or two mandis, with enough information
-to choose where to sell. MandiLink shows real daily Agmarknet prices (via data.gov.in), compares
+to choose where to sell. MandiLink shows real daily Agmarknet prices (via a data.gov.in mirror), compares
 them with MSP and a 30-day average, and adds a marketplace where farmers list produce and buyers
 send offers.
 
@@ -56,7 +56,7 @@ The UI is mobile-first, available in English, हिंदी and ਪੰਜਾ�
 
 - Python **3.12**
 - Git
-- Internet access on first run (Tailwind CLI download and the data.gov.in sync)
+- Internet access on first run (Tailwind CLI download and the Agmarknet mirror sync)
 - Optional: Docker + Docker Compose for production-style local runs
 
 ---
@@ -102,8 +102,9 @@ pip install -r requirements.txt
 cp .env.example .env        # Windows: copy .env.example .env
 ```
 
-The app runs with the development defaults. Add `DATA_GOV_API_KEY` before working with live
-prices. `.env` is git-ignored: **never commit it and never put secrets in code or templates.**
+The app runs with the development defaults. Live prices need no API key: the keyless
+[api.dharun.dev mirror](docs/api_notes.md) is used. `.env` is git-ignored: **never commit it
+and never put secrets in code or templates.**
 
 ### 4. Apply migrations, sync prices, build CSS, run
 
@@ -114,18 +115,18 @@ python manage.py tailwind build
 python manage.py runserver
 ```
 
-`sync_prices` needs a working `DATA_GOV_API_KEY` and internet access. If data.gov.in is
-unavailable, the command records a failed `SyncLog` and leaves previously stored prices untouched;
-you can still start the site. Open <http://127.0.0.1:8000/>. Hindi and Punjabi translations ship as
+`sync_prices` needs internet access but no credential. If the mirror is unavailable, the command
+records a failed `SyncLog` and leaves previously stored prices untouched; you can still start the
+site. Open <http://127.0.0.1:8000/>. Hindi and Punjabi translations ship as
 compiled catalogs, so no gettext toolchain is needed. After editing a `.po` file, run
 `python scripts/compile_translations.py` to regenerate the `.mo` files. The readiness probe is at
 <http://127.0.0.1:8000/healthz> (also available at `/health` for generic monitors) and reports
 database, cache and last-sync status.
 
-`python manage.py sync_prices` fetches the unfiltered all-India Agmarknet snapshot. The client
-sends an explicit `User-Agent` because the resource stalls on the default `python-httpx` header.
-Only states that reported to Agmarknet that day appear in the filters; the resource is a daily
-snapshot, so run the sync each day to build trend history.
+`python manage.py sync_prices` fetches the unfiltered all-India snapshot. The client lists the
+day's commodities, fetches each partition with `limit=1000`, and fails the sync if any partition is
+truncated. The mirror refreshes every three hours and holds a daily snapshot, so run the sync each
+day to build trend history; only states that reported that day appear in the filters.
 
 The Best Market Finder can measure real road distances when you enter a ₹/quintal/km rate. It uses
 the free OpenStreetMap Nominatim and OSRM endpoints, caches results for 30 days and throttles
@@ -171,9 +172,7 @@ Settings are split as `config/settings/{base,dev,prod}.py`. `manage.py` defaults
 | `EMAIL_PORT` / `EMAIL_USE_TLS` / `EMAIL_USE_SSL` | SMTP transport | `587` / `True` / `False` |
 | `EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD` | SMTP credentials | empty |
 | `DEFAULT_FROM_EMAIL` | Password-reset sender | `MandiLink <no-reply@mandilink.local>` |
-| `DATA_GOV_API_KEY` | data.gov.in API key (server-side only) | empty |
-| `DATA_GOV_RESOURCE_ID` | Agmarknet daily price resource | see `.env.example` |
-| `DEFAULT_STATE` | Optional state pre-filter | empty |
+| `DEFAULT_STATE` | Optional state pre-filter (prices need no API key) | empty |
 | `CSRF_TRUSTED_ORIGINS` | Production HTTPS origins | empty (required in prod) |
 | `SECURE_HSTS_SECONDS` | HSTS max age | `31536000` |
 | `LOG_LEVEL` | Structured log level | `INFO` |
@@ -212,7 +211,7 @@ python manage.py makemigrations --check --dry-run
 python manage.py migrate
 python manage.py runserver
 
-python manage.py sync_prices [--state X] [--commodity Y] [--limit N] [--dry-run]
+python manage.py sync_prices [--state X] [--commodity Y] [--limit 1-1000] [--dry-run]
 python manage.py seed_demo_history --days 45   # development only
 python manage.py import_msp path/to/official-msp.csv
 python manage.py expire_listings
@@ -239,7 +238,7 @@ python manage.py check --deploy --settings=config.settings.prod
 ## Data, sync and scheduling
 
 - Prices are **rupees per quintal (100 kg)**. The UI may also show ₹/kg (divide by 100).
-- Real data comes from **data.gov.in** (Agmarknet daily mandi prices). Prices are never hard-coded.
+- Real data comes from **Agmarknet via api.dharun.dev**, a keyless mirror of the official data.gov.in resource. Prices are never hard-coded.
 - Demo data is `source='demo'`, generated only by `seed_demo_history`, refused when
   `DEBUG=False`, and labelled "Demo data" in the UI.
 - MSP values are entered by an administrator from official sources; MandiLink never invents them.
@@ -248,9 +247,9 @@ python manage.py check --deploy --settings=config.settings.prod
 - Every page showing prices states how fresh they are.
 
 `deploy/crontab` schedules `sync_prices` at 01:15 and 13:15 and `expire_listings` at 02:30 daily.
-On the free Render setup, GitHub Actions creates the same two scheduled jobs; the paid
-[`render.yaml`](render.yaml) Blueprint uses Render cron jobs instead.
-See [`docs/scheduling.md`](docs/scheduling.md) for cron, Render/Railway/Fly.io scheduler setup
+On the free Render setup, GitHub-hosted Actions creates the same two scheduled jobs; no
+self-hosted runner is needed. [`render.yaml`](render.yaml) defines only the free web service.
+See [`docs/scheduling.md`](docs/scheduling.md) for cron, GitHub Actions, Railway/Fly.io setup
 and verification. Query-plan evidence for the main filters is in
 [`docs/performance.md`](docs/performance.md).
 
@@ -279,8 +278,8 @@ or platform load balancer. Set `CSRF_TRUSTED_ORIGINS` to the public `https://` o
 
 ### Render free deployment
 
-Render's own cron jobs are paid, so the free setup uses GitHub Actions as the
-scheduler. Deploy the web service on Render and use Neon for permanent free
+Render's own cron jobs are paid, so the free setup uses GitHub-hosted Actions as
+the scheduler. Deploy the web service on Render and use Neon for permanent free
 Postgres:
 
 1. **New → Web Service**: connect `Anurag05656/MandiLink`, branch `main`,
@@ -290,33 +289,32 @@ Postgres:
    variable. Neon Free does not expire or pause for inactivity; Render Postgres
    expires after 30 days.
 3. Set the web service environment variables: `DJANGO_SETTINGS_MODULE`,
-   `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_GOV_API_KEY`,
-   `DATA_GOV_RESOURCE_ID`, `CACHE_URL`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`,
-   `HEALTH_MAX_SYNC_AGE_HOURS` and the SMTP variables from `.env.example`.
-4. Add a Windows self-hosted runner under **Settings → Actions → Runners** and
-   add these GitHub repository secrets: `DATABASE_URL`, `SECRET_KEY`,
-   `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and `DATA_GOV_API_KEY`. GitHub-hosted
-   runners and Render cannot reliably reach data.gov.in; the local runner can.
-   Keep that PC powered on and online for scheduled runs.
+   `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `CACHE_URL`,
+   `SECURE_HSTS_SECONDS`, `LOG_LEVEL`, `HEALTH_MAX_SYNC_AGE_HOURS` and the SMTP
+   variables from `.env.example`. No price API key is needed.
+4. Add these GitHub repository secrets: `DATABASE_URL` (the same Neon pooled
+   string), `SECRET_KEY`, `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`. Remove old
+   `DATA_GOV_API_KEY`, `DATA_GOV_RESOURCE_ID`, `RENDER_URL`, `SYNC_TOKEN` and any
+   self-hosted runner.
 5. [`scheduled-jobs.yml`](.github/workflows/scheduled-jobs.yml) runs
-   `sync_prices` at 13:15 and 01:15 IST and `expire_listings` at 02:30 IST on
-   that runner. Trigger it once from **Actions → Scheduled jobs → Run
-   workflow**, then check `https://<your-host>/healthz`.
+   `sync_prices --limit 1000` at 13:15 and 01:15 IST and `expire_listings` at
+   02:30 IST on `ubuntu-latest`. Trigger it once from **Actions → Scheduled jobs
+   → Run workflow**, then check `https://<your-host>/healthz`.
 
 See [`docs/scheduling.md`](docs/scheduling.md) for every value and verification
 steps.
 
-### Render Blueprint (paid cron jobs)
+### Render Blueprint
 
-[`render.yaml`](render.yaml) provisions the web service, a Postgres database and
-two paid Render cron jobs with the same schedules. Use it only if you want
-Render to run the scheduler itself.
+[`render.yaml`](render.yaml) provisions only the free web service; you supply the
+Neon `DATABASE_URL`. Scheduling remains in GitHub Actions — the Blueprint does
+not create paid cron jobs or Render Postgres.
 
 ### Manual / platform deployment
 
 1. Provision PostgreSQL and set `DATABASE_URL` (SQLite is refused in production).
-2. Set `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_GOV_API_KEY` and optionally
-   `CACHE_URL` (Redis) from the platform's secret store.
+2. Set `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS` and optionally `CACHE_URL` (Redis)
+   from the platform's secret store.
 3. Run `tailwind build`, `collectstatic --noinput` and `migrate --noinput` in the image build or
    release phase.
 4. Start gunicorn: `gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3`.

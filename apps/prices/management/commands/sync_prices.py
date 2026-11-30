@@ -6,7 +6,7 @@ from apps.prices.services.sync import run_sync
 
 
 class Command(BaseCommand):
-    help=_("Fetch daily mandi prices from data.gov.in and upsert them idempotently.")
+    help=_("Fetch daily mandi prices from the Agmarknet mirror and upsert them idempotently.")
 
     def add_arguments(self, parser):
         parser.add_argument("--state", default=None, help=_("Only sync this state."))
@@ -14,7 +14,10 @@ class Command(BaseCommand):
             "--commodity", default=None, help=_("Only sync this commodity.")
         )
         parser.add_argument(
-            "--limit", type=int, default=None, help=_("Page size (default: 1000).")
+            "--limit",
+            type=int,
+            default=None,
+            help=_("Rows per commodity request (1-1000; default: 1000)."),
         )
         parser.add_argument(
             "--dry-run",

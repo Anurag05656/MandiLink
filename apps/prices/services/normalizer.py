@@ -1,7 +1,8 @@
-"""Pure, database-free normalisation of raw data.gov.in records.
+"""Pure, database-free normalisation of raw Agmarknet mirror records.
 
-Field names follow the confirmed API shape in docs/api_notes.md. Casing behaviour
-follows ARCHITECTURE.md §7 (trim, collapse spaces, title-case).
+Field names follow the confirmed Dharun API shape in docs/api_notes.md. The old
+``arrival_date`` (DD/MM/YYYY) field is still accepted for traceability; the
+mirror supplies ``date`` (YYYY-MM-DD). Casing behaviour follows ARCHITECTURE.md §7.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from decimal import Decimal, InvalidOperation
 
 NA_VALUES = frozenset({"", "na", "n/a", "n.a.", "-", "none", "null"})
 DATE_PATTERN = re.compile(r"\d{2}/\d{2}/\d{4}\Z")
+ISO_DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 
 
 def clean_text(value: object) -> str:
@@ -22,7 +24,7 @@ def clean_text(value: object) -> str:
 
 
 def parse_date(value: object) -> date | None:
-    """Parse a strict DD/MM/YYYY string into a date; return None when invalid."""
+    """Parse DD/MM/YYYY or YYYY-MM-DD into a date; return None when invalid."""
     if isinstance(value, datetime):
         return value.date()
     if isinstance(value, date):
@@ -31,10 +33,15 @@ def parse_date(value: object) -> date | None:
         return None
 
     text = str(value).strip()
-    if not DATE_PATTERN.fullmatch(text):
+    pattern, fmt = (
+        (ISO_DATE_PATTERN, "%Y-%m-%d")
+        if ISO_DATE_PATTERN.fullmatch(text)
+        else (DATE_PATTERN, "%d/%m/%Y")
+    )
+    if not pattern.fullmatch(text):
         return None
     try:
-        return datetime.strptime(text, "%d/%m/%Y").date()
+        return datetime.strptime(text, fmt).date()
     except ValueError:
         return None
 
@@ -62,7 +69,9 @@ def normalize_record(raw: object) -> dict | None:
 
     commodity = clean_text(raw.get("commodity"))
     market = clean_text(raw.get("market"))
-    arrival_date = parse_date(raw.get("arrival_date"))
+    # The Dharun mirror calls this ``date``; the direct data.gov.in resource
+    # called it ``arrival_date``. Accept both and store one canonical field.
+    arrival_date = parse_date(raw.get("date") or raw.get("arrival_date"))
     if not commodity or not market or arrival_date is None:
         return None
 
@@ -81,7 +90,7 @@ def normalize_record(raw: object) -> dict | None:
 
 
 def matches_filter(value: str, expected: str | None) -> bool:
-    """Case-insensitive comparison used to verify unreliable server-side filters."""
+    """Case-insensitive comparison used to verify requested filters locally."""
     if not expected:
         return True
     return re.sub(r"\s+", " ", value).strip().casefold() == re.sub(

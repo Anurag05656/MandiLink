@@ -1,221 +1,134 @@
-# data.gov.in Agmarknet daily mandi price API — confirmed notes
+# Agmarknet mandi price mirror — confirmed API notes
 
-Probed **2026-11-28** against the resource id configured in `.env.example`
-(`9ef84268-d588-465a-a308-a864a43d0070`). It works: HTTP 200, real rows. No substitute id
-was guessed.
+MandiLink reads daily mandi prices from **api.dharun.dev**, a free, keyless mirror of the
+official Agmarknet resource published on data.gov.in. Notes below come from the published
+documentation at <https://api.dharun.dev/docs/mandi> and live calls made on **2026-11-30**.
 
-All observations below came from live calls made by `scripts/probe_api.py` (httpx + django-environ,
-reads `.env`). That script redacts the API key from every line it prints. **The key is not in this
-document and must never be committed.**
+## Why the mirror
+
+The direct endpoint `https://api.data.gov.in/resource/<RESOURCE_ID>?api-key=...` works from a
+home/office connection but blocks or stalls on GitHub-hosted runner and Render datacenter IPs.
+That makes unattended scheduling impossible. The Dharun mirror republishes the **same official
+resource**:
+
+- Resource: <https://www.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070>
+- Name: “Current daily price of various commodities from various markets (Mandi)”
+- Licence: **Government Open Data License – India** (redistribution with attribution allowed)
+- Attribution shown in the UI: “Agmarknet via api.dharun.dev”
+- Refresh: the mirror checks the source **every 3 hours** and keeps the last **30 days**
+- No API key is needed for basic use. A free key only raises the rate limit; MandiLink does not
+  use one, so no price credential exists to leak.
+
+The mirror's server code is AGPL-3.0. Calling a public API does not require licensing the
+MandiLink codebase under AGPL; the *data* keeps its Government Open Data Licence terms.
 
 ---
 
-## 1. Endpoint and request shape
+## 1. Request shape
 
 ```
-GET https://api.data.gov.in/resource/<RESOURCE_ID>
-      ?api-key=<KEY>&format=json&limit=<N>&offset=<M>&filters[state]=<value>
+GET https://api.dharun.dev/v1/mandi?state=<value>&district=<value>&commodity=<value>&market=<value>&date=YYYY-MM-DD&limit=<N>
+GET https://api.dharun.dev/v1/mandi/commodities?state=<value>
 ```
 
-- Response is `application/json`; filters use literal square brackets in the parameter name
-  (httpx URL-encodes them).
-- Auth is a query parameter, `api-key`. There is no other auth header.
-- Observed response headers include `x-ratelimit-limit: -1` and `x-ratelimit-remaining: 0`.
-  Their meaning is unclear and they did not reliably predict failures — do not build logic on them.
+- All parameters are optional and ordinary query strings (no `api-key`, no header auth).
+- `limit` is 1–1000. There is **no usable `offset`**: `offset=2` returned the same first rows.
+- `date` accepts `YYYY-MM-DD` within the last 30 days; omitting it returns the latest day.
+- `/v1/mandi/commodities` lists every commodity reported on the latest day (optionally filtered
+  by state), with each commodity's market count and modal-price range.
+- Rate limit: 600 units/minute keyless (3000 with a free key). A full all-India sync uses about
+  168 requests (one catalogue call + one call per commodity), comfortably below the limit.
+- Send an explicit `User-Agent: MandiLink/1.0 ...` and `Accept: application/json`.
 
-## 2. Top-level response keys (confirmed)
-
-```
-active, catalog_uuid, count, created, created_date, desc, external_ws, external_ws_url,
-field, field_exposed, index_name, limit, message, offset, org, org_type, records, sector,
-source, status, target_bucket, title, total, updated, updated_date, version, visualizable
-```
-
-- `total` = **13,548** rows in the whole resource.
-- `count` = number of rows in *this* response (5 when `limit=5`, 100 when `limit=100`).
-- `limit` and `offset` are echoed back.
-- `updated_date` is an ISO-8601 dataset timestamp, e.g. `2026-11-28T12:00:51Z`.
-  This is metadata about the resource, **not** the arrival date of the price rows.
-
-## 3. Record fields (confirmed)
-
-Exactly ten fields, present on every sampled record:
-
-```
-state, district, market, commodity, variety, grade,
-arrival_date, min_price, max_price, modal_price
-```
-
-The response's `field` array confirms the exact names and declared types:
-
-| `id` (record key) | `name` (API display name) | `type` |
-|---|---|---|
-| `state` | `State` | `keyword` |
-| `district` | `District` | `keyword` |
-| `market` | `Market` | `keyword` |
-| `commodity` | `Commodity` | `keyword` |
-| `variety` | `Variety` | `keyword` |
-| `grade` | `Grade` | `keyword` |
-| `arrival_date` | `Arrival_Date` | `date` |
-| `min_price` | `Min_x0020_Price` | `double` |
-| `max_price` | `Max_x0020_Price` | `double` |
-| `modal_price` | `Modal_x0020_Price` | `double` |
-
-Use the `id` values as Python/Django field names; the `name` values contain SharePoint-style
-encodings (`x0020` = space) and are not suitable as identifiers. `field_exposed` is separate
-metadata, not the record shape.
-
-### Example response (key redacted, one record shown)
+## 2. Response envelope
 
 ```json
 {
-  "created_date": "2021-08-02T21:19:28Z",
-  "updated_date": "2026-11-28T12:00:51Z",
-  "active": "1",
-  "index_name": "9ef84268-d588-465a-a308-a864a43d0070",
-  "org": [
-    "Ministry of Agriculture and Farmers Welfare",
-    "Department of Agriculture and Farmers Welfare"
-  ],
-  "org_type": "Central",
-  "total": 13548,
-  "count": 5,
-  "limit": 5,
-  "offset": 0,
-  "records": [
-    {
-      "state": "Andhra Pradesh",
-      "district": "Prakasam",
-      "market": "Maddipadu APMC",
-      "commodity": "Bajra(Pearl Millet/Cumbu)",
-      "variety": "Bold",
-      "grade": "FAQ",
-      "arrival_date": "28/11/2026",
-      "min_price": 2900,
-      "max_price": 2900,
-      "modal_price": 2900
+  "data": [ /* records */ ],
+  "meta": {
+    "total": 7996,
+    "source": {
+      "name": "Current daily price of various commodities from various markets (Mandi)",
+      "url": "https://www.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+      "licence": "Government Open Data License - India",
+      "retrieved": "2026-11-29T12:34:22Z",
+      "attribution": "Mandi prices from Agmarknet, published on data.gov.in under the Government Open Data License - India."
     },
-    {
-      "state": "Keralam",
-      "district": "Kozhikode(Calicut)",
-      "market": "Mukkom Market",
-      "commodity": "Amaranthus",
-      "variety": "Amaranthus",
-      "grade": "FAQ",
-      "arrival_date": "28/11/2026",
-      "min_price": 3600,
-      "max_price": 3900,
-      "modal_price": 3800
-    },
-    {
-      "state": "Keralam",
-      "district": "Kozhikode(Calicut)",
-      "market": "Mukkom Market",
-      "commodity": "Ashgourd",
-      "variety": "Other",
-      "grade": "FAQ",
-      "arrival_date": "28/11/2026",
-      "min_price": 2400,
-      "max_price": 2600,
-      "modal_price": 2500
-    }
-  ]
+    "note": "Rupees a quintal (100 kg), as the market reported to Agmarknet: modal_price is the price most trades were made at. Not every market reports every day."
+  }
 }
 ```
 
-These are three **real, unmodified records** from the live `limit=5` response (the other two rows
-are omitted for brevity).
+`meta.total` is the number of matching rows **before** `limit` is applied. `meta.retrieved` is
+the mirror's source-fetch time, not the price date.
 
-## 4. Filter syntax (confirmed by live comparison)
+## 3. Record fields (all ten, confirmed)
 
-Probe values: `state="Andhra Pradesh"`, `commodity="Bajra(Pearl Millet/Cumbu)"`,
-`date="28/11/2026"`. "Match" is the share of returned rows whose field actually equals the
-requested value (whitespace/case-normalised).
+| Field | Type | Meaning |
+|---|---|---|
+| `date` | `YYYY-MM-DD` string | Arrival/price date. Stored as `PriceRecord.arrival_date`. |
+| `state` | string | State as reported by Agmarknet (e.g. `Keralam`). |
+| `district` | string | District. |
+| `market` | string | Mandi name. |
+| `commodity` | string | Commodity, sometimes with parentheses/slashes. |
+| `variety` | string | Variety. |
+| `grade` | string | Grade (often `FAQ`). |
+| `min_price` | number or `null` | Lowest traded price, ₹/quintal. |
+| `max_price` | number or `null` | Highest traded price, ₹/quintal. |
+| `modal_price` | number or `null` | Most common traded price, ₹/quintal. |
 
-| Request | HTTP | `total` | Rows | Match | Verdict |
-|---|---:|---:|---:|---:|---|
-| no filter | 200 | 13,548 | 100 | — | baseline |
-| `filters[state]=Andhra Pradesh` | 200 | 1,822 | 100 | 100% | **works, exact** |
-| `filters[state.keyword]=Andhra Pradesh` | 200 | 297 | 100 | 100% | works but a *different* result set; not interchangeable |
-| `filters[commodity]=Bajra(Pearl Millet/Cumbu)` | 200 | 104 | 100 | 89% | **not exact** — 11% of rows have another commodity |
-| `filters[commodity.keyword]=Bajra(Pearl Millet/Cumbu)` | 200 | 89 | 89 | 100% | exact for this value, but a different total again |
-| `filters[state]=…` + `filters[commodity]=…` | 200 | 35 | 35 | 6% | **unreliable when combined** |
-| `filters[arrival_date]=28/11/2026` | 200 | 13,548 | 100 | 100% | total unchanged — filter appears ignored |
-| `filters[arrival_date]=2026-11-28` | 200 | 13,548 | 100 | 0% | ISO format does not filter |
+Real sample from the live `limit=2` call:
 
-**Implications for the importer**
+```json
+{
+  "date": "2026-11-29",
+  "state": "Andhra Pradesh",
+  "district": "Anakapally",
+  "market": "Anakapally APMC",
+  "commodity": "Gur(Jaggery)",
+  "variety": "Anakapalli",
+  "grade": "Grade Range-2",
+  "min_price": 5250,
+  "max_price": 5250,
+  "modal_price": 5250
+}
+```
 
-- Use `filters[state]` for state-level syncs. Do **not** use `.keyword` when an exact match is meant.
-- Do not trust a server-side commodity filter by itself: always verify each returned row's
-  `commodity` before storing it (parentheses, slashes and spaces in names are likely the cause).
-- Do not rely on combining filters; fetch by state and verify commodity client-side.
-- Do **not** rely on `filters[arrival_date]`. The resource currently contains a single arrival
-  date, so a correct date filter would be indistinguishable from "ignored" here; `total` staying
-  at 13,548 shows it is not narrowing the result set. Filter by date after fetching.
+The direct data.gov.in resource used `arrival_date` in `DD/MM/YYYY`. The normaliser still accepts
+that legacy shape, but new syncs use `date` in ISO form.
 
-## 5. Pagination and limits (confirmed)
+## 4. Full-snapshot strategy
 
-| Params | HTTP | `total` | Rows | Notes |
-|---|---:|---:|---:|---|
-| `limit=100&offset=0` | 200 | 13,548 | 100 | first page |
-| `limit=100&offset=100` | 200 | 13,548 | 100 | **0 rows overlap** with page 1 → offset works |
-| `limit=1000` | 200 | 13,548 | 1000 | accepted |
-| `limit=5000` | 200 | 13,548 | 5000 | accepted |
-| `limit=10000` | 200 | 13,548 | 10000 | accepted |
-| `limit=25000` | 200 | 13,548 | 13548 | accepted; returned the entire resource in one page |
+Because `limit=1000` is a hard cap and there is no offset, a single request cannot return the
+whole day (7,996 rows on 2026-11-29; Tamil Nadu alone had 6,207). Partition by commodity:
 
-- No upper cap was observed up to 25,000. Because the whole resource is only 13,548 rows, we
-  cannot determine a hard cap beyond that from this dataset.
-- Recommended sync loop: `limit=1000` (or 5000), increment `offset` by the number of rows
-  received, stop when `offset >= total` or a page returns fewer rows than `limit`.
-- `total` is stable across pages.
+1. `GET /v1/mandi/commodities` → 167 commodity names for the latest day.
+2. For each name: `GET /v1/mandi?commodity=<name>&limit=1000`.
+3. Check `meta.total <= len(data)`. If any partition is truncated, raise and fail the sync.
+4. Verify `state`/`commodity` client-side before storing, then normalise and upsert.
 
-## 6. Data quality (confirmed on the first 1,000 rows)
+Observed 2026-11-29: all 167 commodity partitions had `total <= 1000` and their totals summed to
+7,996 — exactly the unfiltered `meta.total`. A state-scoped run passes `state` to both endpoints.
 
-- `arrival_date` is **`DD/MM/YYYY`** as a string (e.g. `28/11/2026`). No ISO dates in the data.
-- Only **1 distinct date** in a 1,000-row fetch: the resource is a *current-day* snapshot, not
-  history. Daily snapshots are therefore required to build a trend (as §3 of the architecture says).
-- `min_price`, `max_price`, `modal_price` arrive as **JSON numbers** (mostly integers, sometimes
-  floats), not strings. No empty or `NA` values in this sample.
-- Values are in **₹ per quintal**.
-- Name hygiene: state 17 distinct / 0 needing trim; district 108 / 0; market 204 / **47 needing
-  trim** (e.g. `Ranipettai(Uzhavar Sandhai )`), 93 Mixed-case and 2 UPPER; commodity 107 / 4
-  needing trim, 6 Mixed and 1 lower-case; variety 137 / 4 needing trim; grade 8 distinct.
-- Spelling to be aware of: the API uses **`Keralam`**, not `Kerala`.
-- 0 duplicate rows on (state, district, market, commodity, variety, grade, arrival_date) in the
-  sample; every record had all ten keys.
+## 5. Reliability and normalisation
 
-## 7. Reliability (confirmed)
+- Retry transport errors, HTTP 429 and HTTP 5xx with exponential backoff; other HTTP statuses fail
+  immediately. Error messages are sanitised before reaching `SyncLog`.
+- Treat missing/non-numeric prices as `None`, never zero. Quantise to two decimal places.
+- Collapse whitespace, then trim and title-case text fields per ARCHITECTURE.md §7.
+- Upsert key: (`market`, `commodity`, `variety`, `grade`, `arrival_date`); re-running a day updates
+  rows instead of duplicating them.
+- Fetch the complete snapshot before writing anything, so a late failure leaves the previous data
+  serving. Freshness in the UI uses the latest successful `SyncLog` and latest `arrival_date`.
 
-Requests intermittently returned **HTTP 502**, read timeouts, or an empty/non-JSON body, even with
-a valid key. The importer must retry with backoff and treat these as a failed sync rather than an
-empty dataset. This is exactly why `SyncLog` must record errors and the site must keep serving the
-last stored data.
+## 6. Alternatives checked (and rejected)
 
-The resource also stalled on the default `python-httpx/...` User-Agent while accepting an explicit
-identifiable `MandiLink/1.0 ...` header (and curl) immediately. `DataGovClient` therefore sends a
-fixed `User-Agent` and `Accept: application/json` on every request; keep those headers when
-changing the client.
+| Source | Reason not used |
+|---|---|
+| Direct `api.data.gov.in` | Blocked/stalled from GitHub-hosted and Render datacenter IPs; needs a key. |
+| eNAM | Partial market coverage only. |
+| Agmarknet 2.0 full report | Captcha / authentication required. |
+| `mandi-api.onrender.com` | Covers only five states. |
 
----
-
-## 8. Normalisation rules the importer must apply
-
-1. **Dates:** parse `arrival_date` strictly as `%d/%m/%Y` → `datetime.date`. Reject malformed dates
-   into `SyncLog` rather than guessing.
-2. **Prices:** coerce each value to `Decimal`, quantised to 2 places; treat `null`, `""`, `NA`,
-   `N/A` and non-numeric strings as `None`, never `0`. Keep the unit ₹/quintal; divide by 100 only
-   in the UI for ₹/kg.
-3. **Whitespace:** collapse runs of whitespace and strip leading/trailing space on `state`,
-   `district`, `market`, `commodity`, `variety`, `grade` before using them as lookup keys.
-4. **Casing — no title-case conversion:** do **not** apply title-case (`str.title()`) to API
-   names. Preserve the API casing as the display value: title-casing would break `FAQ`, `APMC`,
-   `Min_x0020_Price`-style data and Indian place names. Use a casefolded form only for dedupe and
-   matching.
-5. **Identity:** upsert `Commodity`/`Market` on the normalised name and store `PriceRecord` with the
-   unique key (`market`, `commodity`, `variety`, `grade`, `arrival_date`) from §6 of the architecture.
-6. **Verification:** when using any server-side filter, verify the returned rows actually match
-   the requested state/commodity/date before storing; discard non-matches.
-7. **Freshness:** record our own `fetched_at` and the max `arrival_date` separately from the
-   resource's `updated_date`; the UI badge uses the successful `SyncLog` and latest arrival date.
-8. **Idempotency:** re-running a sync over the same day must update, not duplicate, rows.
+The Dharun mirror is the only free source found with full Agmarknet coverage, machine-readable
+output, and reliable access from both Render and GitHub Actions.

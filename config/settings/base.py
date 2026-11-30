@@ -220,10 +220,7 @@ DEFAULT_FROM_EMAIL = (
     env("DEFAULT_FROM_EMAIL", default="") or "MandiLink <no-reply@mandilink.local>"
 )
 
-# ------------------------------------------------------------- data.gov.in API
-# Prices are rupees per quintal (100 kg). The key is server-side only.
-DATA_GOV_API_KEY = env("DATA_GOV_API_KEY", default="")
-DATA_GOV_RESOURCE_ID = env(
-    "DATA_GOV_RESOURCE_ID", default="9ef84268-d588-465a-a308-a864a43d0070"
-)
+# -------------------------------------------------- Agmarknet mirror (Dharun)
+# Keyless public mirror of the official data.gov.in Agmarknet resource. The
+# mirror refreshes every three hours; prices are rupees per quintal (100 kg).
 DEFAULT_STATE = env("DEFAULT_STATE", default="")

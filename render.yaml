@@ -1,11 +1,10 @@
-# Render Blueprint for MandiLink.
+# Optional Render Blueprint for the MandiLink web service only.
 #
-# Render cron schedules are always UTC. Django's TIME_ZONE is Asia/Kolkata.
-#   45 7,19 * * * = 13:15 and 01:15 IST (daily price sync)
-#   0 21   * * * = 02:30 IST (expire stale listings)
-#
-# Create this Blueprint from the repo in the Render dashboard. Values marked
-# `sync: false` are prompted for at creation time and are never stored here.
+# The free deployment does NOT use Render Postgres (it expires after 30 days) or
+# Render cron jobs (paid). Use Neon for the permanent free Postgres database and
+# GitHub Actions for scheduling; see docs/scheduling.md. Supply the Neon pooled
+# connection string as DATABASE_URL when creating the service. Values marked
+# `sync: false` are prompted for in the Render dashboard and are never stored here.
 
 services:
   - type: web
@@ -16,41 +15,7 @@ services:
     envVars:
       - fromGroup: mandilink-env
       - key: DATABASE_URL
-        fromDatabase:
-          name: mandilink-db
-          property: connectionString
-
-  - type: cron
-    name: mandilink-sync-prices
-    runtime: python
-    schedule: "45 7,19 * * *"
-    buildCommand: pip install -r requirements.txt
-    startCommand: python manage.py sync_prices --limit 5000
-    envVars:
-      - fromGroup: mandilink-env
-      - key: DATABASE_URL
-        fromDatabase:
-          name: mandilink-db
-          property: connectionString
-
-  - type: cron
-    name: mandilink-expire-listings
-    runtime: python
-    schedule: "0 21 * * *"
-    buildCommand: pip install -r requirements.txt
-    startCommand: python manage.py expire_listings
-    envVars:
-      - fromGroup: mandilink-env
-      - key: DATABASE_URL
-        fromDatabase:
-          name: mandilink-db
-          property: connectionString
-
-databases:
-  - name: mandilink-db
-    plan: free
-    databaseName: mandilink
-    user: mandilink
+        sync: false
 
 envVarGroups:
   - name: mandilink-env
@@ -58,15 +23,11 @@ envVarGroups:
       - key: DJANGO_SETTINGS_MODULE
         value: config.settings.prod
       - key: SECRET_KEY
-        generateValue: true
+        sync: false
       - key: ALLOWED_HOSTS
         sync: false
       - key: CSRF_TRUSTED_ORIGINS
         sync: false
-      - key: DATA_GOV_API_KEY
-        sync: false
-      - key: DATA_GOV_RESOURCE_ID
-        value: 9ef84268-d588-465a-a308-a864a43d0070
       - key: DEFAULT_STATE
         value: ""
       - key: CACHE_URL

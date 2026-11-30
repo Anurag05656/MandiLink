@@ -2,7 +2,7 @@
 
 All monetary values are ``DecimalField(max_digits=10, decimal_places=2)`` in ₹ per
 quintal (100 kg), as specified in ARCHITECTURE.md §6. Prices arrive from the
-data.gov.in API (``source='api'``) or from clearly-labelled demo seeding
+Agmarknet mirror (``source='api'``) or from clearly-labelled demo seeding
 (``source='demo'``); the UI must label demo rows.
 """
 
@@ -19,7 +19,7 @@ PRICE_FIELD_KWARGS = {"max_digits": 10, "decimal_places": 2}
 class SourceChoices(models.TextChoices):
     """Where a price row came from. Demo rows must always be labelled in the UI."""
 
-    API = "api", _("data.gov.in API")
+    API = "api", _("Agmarknet mirror API")
     DEMO = "demo", _("Demo data")
 
 

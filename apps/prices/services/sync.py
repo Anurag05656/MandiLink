@@ -22,7 +22,7 @@ from ..models import (
     SyncLog,
     SyncStatus,
 )
-from .api_client import DataGovClient, redact_key
+from .api_client import DharunClient, redact_secrets
 from .normalizer import matches_filter, normalize_record
 
 logger = logging.getLogger(__name__)
@@ -86,7 +86,7 @@ def run_sync(
     """Run one sync and return its SyncLog. Never raises on API failure."""
     owns_client = client is None
     if client is None:
-        client = DataGovClient()
+        client = DharunClient()
 
     log = SyncLog.objects.create(status=SyncStatus.RUNNING)
     fetched = created = updated = skipped = 0
@@ -104,16 +104,17 @@ def run_sync(
             updated += changed
             rows_by_key.clear()
 
-        for raw in _raw_rows(
-            client, state=state, commodity=commodity, limit=limit
-        ):
+        # Materialise the snapshot before writing: if any partition fails, no
+        # partial day is stored and the last complete prices keep serving.
+        raw_rows = list(_raw_rows(client, state=state, commodity=commodity, limit=limit))
+        for raw in raw_rows:
             fetched += 1
             record = normalize_record(raw)
             if record is None:
                 skipped += 1
                 continue
-            # The API's commodity filter (and combined filters) are unreliable:
-            # verify both client-side before storing anything.
+            # Verify filters client-side before storing anything, even though the
+            # mirror applies them exactly. This keeps injected fakes honest too.
             if not matches_filter(record["state"], state) or not matches_filter(
                 record["commodity"], commodity
             ):
@@ -161,7 +162,7 @@ def run_sync(
         log.status = SyncStatus.SUCCESS
     except Exception as exc:
         log.status = SyncStatus.FAILED
-        log.error = f"{type(exc).__name__}: {redact_key(exc)}"
+        log.error = f"{type(exc).__name__}: {redact_secrets(exc)}"
         logger.warning("Price sync failed (%s); stored data left untouched", type(exc).__name__)
     else:
         if not dry_run:

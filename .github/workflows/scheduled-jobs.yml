@@ -13,12 +13,12 @@ concurrency:
   group: mandilink-scheduled-jobs
   cancel-in-progress: false
 
-# data.gov.in blocks GitHub-hosted and Render datacenter IPs. This runner lives
-# on the owner's Windows PC, whose network can reach the API successfully.
+# The keyless Dharun mirror of the official Agmarknet resource is reachable
+# from GitHub-hosted runners, so no self-hosted runner is needed.
 jobs:
   sync-prices:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '45 7,19 * * *'
-    runs-on: [self-hosted, windows]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
       DJANGO_SETTINGS_MODULE: config.settings.prod
@@ -26,9 +26,6 @@ jobs:
       ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
       CSRF_TRUSTED_ORIGINS: ${{ secrets.CSRF_TRUSTED_ORIGINS }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
-      DATA_GOV_RESOURCE_ID: 9ef84268-d588-465a-a308-a864a43d0070
-      DEFAULT_STATE: ""
       CACHE_URL: locmemcache://
       HEALTH_MAX_SYNC_AGE_HOURS: "30"
       LOG_LEVEL: INFO
@@ -42,18 +39,16 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        shell: pwsh
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
       - name: Sync live Agmarknet prices
-        shell: pwsh
-        run: python manage.py sync_prices --limit 5000 --settings=config.settings.prod
+        run: python manage.py sync_prices --limit 1000 --settings=config.settings.prod
 
   expire-listings:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 21 * * *'
-    runs-on: [self-hosted, windows]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       DJANGO_SETTINGS_MODULE: config.settings.prod
@@ -73,11 +68,9 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        shell: pwsh
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
       - name: Expire stale listings
-        shell: pwsh
         run: python manage.py expire_listings --settings=config.settings.prod

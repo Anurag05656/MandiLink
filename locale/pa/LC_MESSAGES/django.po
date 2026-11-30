@@ -548,8 +548,8 @@ msgstr "ਆਪਣਾ ਖਾਤਾ ਬਣਾਓ — ਮੰਡੀਲਿੰਕ"
 msgid "Create your first alert above, or open a commodity page and use “Create alert”."
 msgstr "ਉੱਪਰ ਪਹਿਲਾ ਅਲਰਟ ਬਣਾਓ, ਜਾਂ ਵਸਤੂ ਪੰਨੇ 'ਤੇ ਜਾ ਕੇ “ਅਲਰਟ ਬਣਾਓ” ਦਬਾਓ।"
 
-msgid "Daily arrivals and prices come from Agmarknet, published through data.gov.in. Agmarknet is the Agricultural Marketing Information Network. e-NAM is the government's pan-India electronic trading platform that links mandis. MandiLink does not replace either service; it makes public information easier to read and act on."
-msgstr "ਰੋਜ਼ਾਨਾ ਆਗਮਨ ਅਤੇ ਕੀਮਤਾਂ Agmarknet ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ, ਜੋ data.gov.in ਰਾਹੀਂ ਪ੍ਰਕਾਸ਼ਿਤ ਹੁੰਦੀਆਂ ਹਨ। Agmarknet ਖੇਤੀਬਾੜੀ ਮਾਰਕੀਟਿੰਗ ਸੂਚਨਾ ਨੈੱਟਵਰਕ ਹੈ। e-NAM ਸਰਕਾਰ ਦਾ ਅਖਿਲ ਭਾਰਤੀ ਇਲੈਕਟ੍ਰਾਨਿਕ ਵਪਾਰ ਮੰਚ ਹੈ, ਜੋ ਮੰਡੀਆਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਮੰਡੀਲਿੰਕ ਇਨ੍ਹਾਂ ਦੋਵਾਂ ਸੇਵਾਵਾਂ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈਂਦਾ; ਇਹ ਜਨਤਕ ਜਾਣਕਾਰੀ ਨੂੰ ਪੜ੍ਹਨ ਅਤੇ ਵਰਤਣ ਵਿੱਚ ਸੌਖਾ ਬਣਾਉਂਦਾ ਹੈ।"
+msgid "Daily arrivals and prices come from Agmarknet, republished by the free api.dharun.dev mirror of data.gov.in. Agmarknet is the Agricultural Marketing Information Network. e-NAM is the government's pan-India electronic trading platform that links mandis. MandiLink does not replace either service; it makes public information easier to read and act on."
+msgstr "ਰੋਜ਼ਾਨਾ ਆਗਮਨ ਅਤੇ ਕੀਮਤਾਂ Agmarknet ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ, ਜੋ data.gov.in ਦੇ ਮੁਫ਼ਤ api.dharun.dev ਮਿਰਰ ਰਾਹੀਂ ਦੁਬਾਰਾ ਪ੍ਰਕਾਸ਼ਿਤ ਹੁੰਦੀਆਂ ਹਨ। Agmarknet ਖੇਤੀਬਾੜੀ ਮਾਰਕੀਟਿੰਗ ਸੂਚਨਾ ਨੈੱਟਵਰਕ ਹੈ। e-NAM ਸਰਕਾਰ ਦਾ ਅਖਿਲ ਭਾਰਤੀ ਇਲੈਕਟ੍ਰਾਨਿਕ ਵਪਾਰ ਮੰਚ ਹੈ, ਜੋ ਮੰਡੀਆਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਮੰਡੀਲਿੰਕ ਇਨ੍ਹਾਂ ਦੋਵਾਂ ਸੇਵਾਵਾਂ ਦੀ ਥਾਂ ਨਹੀਂ ਲੈਂਦਾ; ਇਹ ਜਨਤਕ ਜਾਣਕਾਰੀ ਨੂੰ ਪੜ੍ਹਨ ਅਤੇ ਵਰਤਣ ਵਿੱਚ ਸੌਖਾ ਬਣਾਉਂਦਾ ਹੈ।"
 
 msgid "Daily average, with the daily minimum–maximum range shaded behind it."
 msgstr "ਰੋਜ਼ਾਨਾ ਔਸਤ, ਪਿੱਛੇ ਛਾਂ ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਘੱਟੋ-ਘੱਟ–ਵੱਧ ਤੱਕ ਦੀ ਸੀਮਾ।"
@@ -563,8 +563,8 @@ msgstr "ਡਾਟਾ ਪ੍ਰਦਰਸ਼ਨ"
 msgid "Data last updated"
 msgstr "ਡਾਟਾ ਆਖ਼ਰੀ ਵਾਰ ਅਪਡੇਟ"
 
-msgid "Data: Agmarknet via data.gov.in"
-msgstr "ਡਾਟਾ: data.gov.in ਰਾਹੀਂ Agmarknet"
+msgid "Data: Agmarknet via api.dharun.dev"
+msgstr "ਡਾਟਾ: api.dharun.dev ਰਾਹੀਂ Agmarknet"
 
 msgid "Date"
 msgstr "ਮਿਤੀ"
@@ -755,8 +755,8 @@ msgstr "ਫੀਡਬੈਕ"
 msgid "Fetch and count rows without writing price data."
 msgstr "ਕੀਮਤ ਡਾਟਾ ਲਿਖੇ ਬਿਨਾਂ ਕਤਾਰਾਂ ਪ੍ਰਾਪਤ ਕਰੋ ਅਤੇ ਗਿਣੋ।"
 
-msgid "Fetch daily mandi prices from data.gov.in and upsert them idempotently."
-msgstr "data.gov.in ਤੋਂ ਰੋਜ਼ਾਨਾ ਮੰਡੀ ਕੀਮਤਾਂ ਪ੍ਰਾਪਤ ਕਰੋ ਅਤੇ ਆਈਡੈਂਟਿਕਲ ਰੂਪ ਵਿੱਚ ਅਪਡੇਟ ਕਰੋ।"
+msgid "Fetch daily mandi prices from the Agmarknet mirror and upsert them idempotently."
+msgstr "Agmarknet ਮਿਰਰ ਤੋਂ ਰੋਜ਼ਾਨਾ ਮੰਡੀ ਕੀਮਤਾਂ ਪ੍ਰਾਪਤ ਕਰੋ ਅਤੇ ਆਈਡੈਂਟਿਕਲ ਰੂਪ ਵਿੱਚ ਅਪਡੇਟ ਕਰੋ।"
 
 msgid "Fetched at"
 msgstr "ਪ੍ਰਾਪਤ ਕੀਤਾ ਗਿਆ"
@@ -1391,8 +1391,8 @@ msgstr "ਸਫ਼ਾ %(bt_var_1)s / %(bt_var_2)s · %(bt_var_3)s ਨਤੀਜੇ
 msgid "Page not found — MandiLink"
 msgstr "ਪੰਨਾ ਨਹੀਂ ਮਿਲਿਆ — ਮੰਡੀਲਿੰਕ"
 
-msgid "Page size (default: 1000)."
-msgstr "ਪੰਨੇ ਦਾ ਆਕਾਰ (ਡਿਫ਼ਾਲਟ: 1000)।"
+msgid "Rows per commodity request (1-1000; default: 1000)."
+msgstr "ਪ੍ਰਤੀ ਵਸਤੂ ਬੇਨਤੀ ਕਤਾਰਾਂ (1-1000; ਡਿਫ਼ਾਲਟ: 1000)।"
 
 msgid "Palette"
 msgstr "ਰੰਗ ਪੈਲੇਟ"
@@ -2099,8 +2099,8 @@ msgstr "ਹੇਠਾਂ"
 msgid "commodity"
 msgstr "ਵਸਤੂ"
 
-msgid "data.gov.in API"
-msgstr "data.gov.in API"
+msgid "Agmarknet mirror API"
+msgstr "Agmarknet ਮਿਰਰ API"
 
 msgid "decrease"
 msgstr "ਘਟੋ"
