@@ -116,7 +116,9 @@
 
 {% block footer_last_updated %}
   {% with updated=stats.last_updated|date:"d M Y, H:i" %}
-    <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% with bt_var_1=updated|default:'—'%}{% blocktrans %}Last updated: {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</span>
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white">{% with bt_var_1=updated|default:'—'%}{% blocktrans %}Last updated: {{ bt_var_1 }}{% endblocktrans %}{% endwith %}</span>
+    </div>
   {% endwith %}
 {% endblock %}
 

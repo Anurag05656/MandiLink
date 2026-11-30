@@ -150,10 +150,45 @@
       {% block content %}{% endblock %}
     </main>
 
-    <footer class="border-t border-line bg-surface/60">
-      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>{% trans "Data: Agmarknet via api.dharun.dev" %}</p>
-        <div>{% block footer_last_updated %}<span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% trans "Last updated: —" %}</span>{% endblock %}</div>
+    <footer class="mt-12 border-t-2 border-accent bg-primary text-white">
+      <div class="mx-auto max-w-6xl px-4 py-10 sm:py-12">
+        <div class="grid gap-8 sm:grid-cols-2">
+          <div>
+            <a href="/" class="inline-flex min-h-11 items-center gap-2 rounded-xl font-serif text-xl font-semibold text-white">
+              <svg class="h-6 w-6 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+              <span>{% trans "MandiLink" %}</span>
+            </a>
+            <p class="mt-3 max-w-sm text-sm leading-relaxed text-white/85">
+              {% trans "MandiLink is a simple, farmer-friendly layer over public mandi information." %}
+            </p>
+            <p class="mt-5">
+              <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90">
+                <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                {% trans "₹ per quintal" %}
+              </span>
+            </p>
+          </div>
+
+          <ul class="flex flex-wrap content-start gap-1 text-sm font-medium sm:justify-end">
+            <li><a href="/prices/" class="inline-flex min-h-11 items-center rounded-xl px-3 text-white/90 hover:bg-white/10 hover:text-white">{% trans "Prices" %}</a></li>
+            <li><a href="{% url 'insights:compare' %}" class="inline-flex min-h-11 items-center rounded-xl px-3 text-white/90 hover:bg-white/10 hover:text-white">{% trans "Compare" %}</a></li>
+            <li><a href="/market/" class="inline-flex min-h-11 items-center rounded-xl px-3 text-white/90 hover:bg-white/10 hover:text-white">{% trans "Marketplace" %}</a></li>
+            <li><a href="/about/" class="inline-flex min-h-11 items-center rounded-xl px-3 text-white/90 hover:bg-white/10 hover:text-white">{% trans "About" %}</a></li>
+          </ul>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-white/85 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            <span>&copy; {% now "Y" %} {% trans "MandiLink" %}</span>
+            <span aria-hidden="true" class="px-1 text-white/40">·</span>
+            <span>{% trans "Data: Agmarknet via api.dharun.dev" %}</span>
+          </p>
+          {% block footer_last_updated %}{# Pages that know a sync time add a chip here; others omit the slot. #}{% endblock %}
+        </div>
       </div>
     </footer>
 

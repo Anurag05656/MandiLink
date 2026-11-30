@@ -101,9 +101,11 @@
   </style>
 {% endblock %}
 
-{% block footer_last_updated %}
-  <span class="inline-flex items-center rounded-full border border-line bg-surface px-3 py-1 text-xs">{% trans "Data: Agmarknet via api.dharun.dev" %}</span>
-{% endblock %}
+{% comment %}
+  The explorer has no single "last updated" value: each row carries its own
+  arrival date, and the footer already shows the unit, so this slot stays empty.
+{% endcomment %}
+{% block footer_last_updated %}{% endblock %}
 
 {% block scripts %}
   <script nonce="{{ csp_nonce }}">
