@@ -150,20 +150,37 @@
       {% block content %}{% endblock %}
     </main>
 
-    <footer class="mt-10 border-t border-line bg-surface">
-      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-1 text-xs text-muted">
-        <p class="flex flex-wrap items-center gap-x-2">
-          <a href="/" class="hidden min-h-11 items-center font-serif text-sm font-semibold text-primary hover:underline sm:inline-flex">{% trans "MandiLink" %}</a>
-          <span>&copy; {% now "Y" %}</span>
-        </p>
-        <nav>
-          <ul class="flex flex-wrap items-center gap-x-5 font-medium">
-            <li><a href="/prices/" class="inline-flex min-h-11 items-center hover:text-primary hover:underline">{% trans "Prices" %}</a></li>
-            <li><a href="{% url 'insights:compare' %}" class="inline-flex min-h-11 items-center hover:text-primary hover:underline">{% trans "Compare" %}</a></li>
-            <li><a href="/market/" class="inline-flex min-h-11 items-center hover:text-primary hover:underline">{% trans "Marketplace" %}</a></li>
-            <li><a href="/about/" class="inline-flex min-h-11 items-center hover:text-primary hover:underline">{% trans "About" %}</a></li>
-          </ul>
-        </nav>
+    <footer class="mt-12 border-t border-line bg-surface">
+      <div class="mx-auto max-w-6xl px-4 py-5 sm:py-8">
+        <div class="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+          <a href="/" class="group flex items-center gap-3 text-center sm:text-left">
+            <span aria-hidden="true" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span class="flex flex-wrap items-baseline justify-center gap-x-2 font-serif text-base font-semibold text-ink transition-colors group-hover:text-primary sm:justify-start">
+                {% trans "MandiLink" %}
+                <span class="font-sans text-xs font-normal text-muted">&copy; {% now "Y" %}</span>
+              </span>
+              <span class="mt-0.5 block text-xs leading-relaxed text-muted">
+                {% trans "MandiLink is a simple, farmer-friendly layer over public mandi information." %}
+              </span>
+            </span>
+          </a>
+
+          <nav>
+            <ul class="flex flex-wrap items-center justify-center gap-1 text-sm font-medium text-ink">
+              <li><a href="/prices/" class="inline-flex min-h-11 items-center rounded-full px-3 transition-colors hover:bg-primary-soft hover:text-primary">{% trans "Prices" %}</a></li>
+              <li><a href="{% url 'insights:compare' %}" class="inline-flex min-h-11 items-center rounded-full px-3 transition-colors hover:bg-primary-soft hover:text-primary">{% trans "Compare" %}</a></li>
+              <li><a href="/market/" class="inline-flex min-h-11 items-center rounded-full px-3 transition-colors hover:bg-primary-soft hover:text-primary">{% trans "Marketplace" %}</a></li>
+              <li><a href="/about/" class="inline-flex min-h-11 items-center rounded-full px-3 transition-colors hover:bg-primary-soft hover:text-primary">{% trans "About" %}</a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
 
