@@ -23,6 +23,17 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
+      - name: Cache Tailwind CLI
+        uses: actions/cache@v4
+        with:
+          path: .django_tailwind_cli
+          key: tailwind-cli-${{ runner.os }}-${{ hashFiles('config/settings/base.py') }}
+
+      - name: Build CSS
+        # static/css/tailwind.css is a build artifact and not committed, but
+        # tests assert its tokens, palette colours and page weight.
+        run: python manage.py tailwind build
+
       - name: Lint
         run: ruff check .
 

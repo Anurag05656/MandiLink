@@ -220,7 +220,7 @@ python manage.py healthcheck
 pytest                          # test suite
 pytest --cov=apps               # with coverage
 ruff check .                    # lint
-python manage.py tailwind build # after template/style changes
+python manage.py tailwind build # after template/style changes; CI builds it before tests
 ```
 
 Production `check --deploy` needs dummy env values in CI and real values in deployment:
