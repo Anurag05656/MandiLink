@@ -59,12 +59,19 @@ GitHub Actions schedules are **UTC**:
 Create these repository secrets in GitHub (**Settings → Secrets and variables
 → Actions → New repository secret**):
 
-| Secret | Value |
-|---|---|
-| `DATABASE_URL` | Neon **pooled connection string** |
-| `SECRET_KEY` | Long random Django key (not `change-me`) |
-| `ALLOWED_HOSTS` | Your Render hostname, e.g. `mandilink-ejti.onrender.com` |
-| `CSRF_TRUSTED_ORIGINS` | `https://mandilink-ejti.onrender.com` |
+| Secret | Value | Required |
+|---|---|---|
+| `DATABASE_URL` | Neon **pooled connection string** | Yes |
+| `SECRET_KEY` | Long random Django key (not `change-me`) | Yes |
+| `ALLOWED_HOSTS` | Your Render hostname, e.g. `mandilink-ejti.onrender.com` | Optional (defaults to the deployed host) |
+| `CSRF_TRUSTED_ORIGINS` | `https://mandilink-ejti.onrender.com` | Optional (defaults to the deployed origin) |
+
+Scheduled management commands never serve HTTP, so the two host lists are only
+needed to satisfy the production settings module; the workflow supplies the
+deployed hostname when the secrets are absent. A preflight step fails the run
+with an explicit message naming any missing required secret, and the sync job
+runs `manage.py migrate --check` before syncing so a wrong or unreachable
+`DATABASE_URL` shows up as a database error rather than a silent no-op.
 
 Remove obsolete secrets: `DATA_GOV_API_KEY`, `DATA_GOV_RESOURCE_ID`,
 `RENDER_URL` and `SYNC_TOKEN`. The workflow does not use any of them; the mirror
@@ -90,11 +97,17 @@ as the web service; there is no need to run them inside the web container.
 
 ## Verification
 
-Open **Actions → Scheduled jobs → Run workflow**, then check the job log for:
+Open **Actions → Scheduled jobs → Run workflow**, then check the job log:
 
 ```text
 Sync #N: success | fetched=... created=... updated=... skipped=...
+{"cache": {...}, "database": {...}, "status": "ok", "sync": {"age_hours": ..., "status": "ok"}}
 ```
+
+The run turns red when the sync records a failure (for example the mirror is
+unreachable) and when the required secrets are missing, so a green run always
+means fresh rows were written. The site itself keeps serving the last stored
+prices during a failed sync — only the scheduler run is marked failed.
 
 Then check the web service:
 
@@ -110,3 +123,7 @@ python manage.py healthcheck
 `/healthz` reports the age of the last successful sync. A missing or stale sync
 is reported but does not make the web process unhealthy; the site intentionally
 keeps serving the last stored prices.
+
+GitHub pauses `schedule:` triggers in public repositories after 60 days without
+repository activity. Any push re-enables them, and **Actions → Scheduled jobs →
+Run workflow** is always available as a manual fallback.

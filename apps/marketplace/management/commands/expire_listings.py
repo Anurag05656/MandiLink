@@ -6,7 +6,7 @@ Run from cron or a platform scheduler, e.g. once a day.
 from __future__ import annotations
 
 from django.core.management.base import BaseCommand, CommandError
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext as _
 
 from apps.marketplace.services import expire_old_listings
 

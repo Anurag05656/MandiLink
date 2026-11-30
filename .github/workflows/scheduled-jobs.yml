@@ -13,6 +13,20 @@ concurrency:
   group: mandilink-scheduled-jobs
   cancel-in-progress: false
 
+# A management command serves no HTTP, so only SECRET_KEY and DATABASE_URL are
+# real requirements here. The production settings module still insists on the
+# host lists, so they fall back to the deployed hostname when the secrets are
+# absent. The preflight step names any secret that is genuinely missing.
+env:
+  DJANGO_SETTINGS_MODULE: config.settings.prod
+  SECRET_KEY: ${{ secrets.SECRET_KEY }}
+  DATABASE_URL: ${{ secrets.DATABASE_URL }}
+  ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS || 'mandilink-ejti.onrender.com' }}
+  CSRF_TRUSTED_ORIGINS: ${{ secrets.CSRF_TRUSTED_ORIGINS || 'https://mandilink-ejti.onrender.com' }}
+  CACHE_URL: locmemcache://
+  PGSSLMODE: require
+  LOG_LEVEL: INFO
+
 # The keyless Dharun mirror of the official Agmarknet resource is reachable
 # from GitHub-hosted runners, so no self-hosted runner is needed.
 jobs:
@@ -21,17 +35,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DJANGO_SETTINGS_MODULE: config.settings.prod
-      SECRET_KEY: ${{ secrets.SECRET_KEY }}
-      ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
-      CSRF_TRUSTED_ORIGINS: ${{ secrets.CSRF_TRUSTED_ORIGINS }}
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      CACHE_URL: locmemcache://
       HEALTH_MAX_SYNC_AGE_HOURS: "30"
-      LOG_LEVEL: INFO
-      PGSSLMODE: require
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        run: |
+          missing=()
+          for name in SECRET_KEY DATABASE_URL; do
+            if [ -z "${!name}" ]; then missing+=("$name"); fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing repository secrets: ${missing[*]}. Add them under Settings -> Secrets and variables -> Actions; see docs/scheduling.md."
+            exit 1
+          fi
 
       - uses: actions/setup-python@v5
         with:
@@ -43,24 +60,32 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: Verify database schema is migrated
+        run: python manage.py migrate --check --settings=config.settings.prod
+
       - name: Sync live Agmarknet prices
         run: python manage.py sync_prices --limit 1000 --settings=config.settings.prod
+
+      - name: Report data freshness
+        run: python manage.py healthcheck --settings=config.settings.prod
 
   expire-listings:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 21 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      DJANGO_SETTINGS_MODULE: config.settings.prod
-      SECRET_KEY: ${{ secrets.SECRET_KEY }}
-      ALLOWED_HOSTS: ${{ secrets.ALLOWED_HOSTS }}
-      CSRF_TRUSTED_ORIGINS: ${{ secrets.CSRF_TRUSTED_ORIGINS }}
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      CACHE_URL: locmemcache://
-      LOG_LEVEL: INFO
-      PGSSLMODE: require
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check required secrets
+        run: |
+          missing=()
+          for name in SECRET_KEY DATABASE_URL; do
+            if [ -z "${!name}" ]; then missing+=("$name"); fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing repository secrets: ${missing[*]}. Add them under Settings -> Secrets and variables -> Actions; see docs/scheduling.md."
+            exit 1
+          fi
 
       - uses: actions/setup-python@v5
         with:

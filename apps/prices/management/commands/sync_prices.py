@@ -1,12 +1,13 @@
 """Management command: python manage.py sync_prices [options]."""
-from django.core.management.base import BaseCommand
-from django.utils.translation import gettext_lazy as _
+from django.core.management.base import BaseCommand, CommandError
+from django.utils.translation import gettext as _
 
+from apps.prices.models import SyncStatus
 from apps.prices.services.sync import run_sync
 
 
 class Command(BaseCommand):
-    help=_("Fetch daily mandi prices from the Agmarknet mirror and upsert them idempotently.")
+    help = _("Fetch daily mandi prices from the Agmarknet mirror and upsert them idempotently.")
 
     def add_arguments(self, parser):
         parser.add_argument("--state", default=None, help=_("Only sync this state."))
@@ -39,3 +40,9 @@ class Command(BaseCommand):
         )
         if log.error:
             self.stderr.write(f"Sync error: {log.error}")
+        # The site keeps serving the previous day on failure, but a scheduler
+        # run must go red so the failure is not silent.
+        if log.status == SyncStatus.FAILED:
+            raise CommandError(
+                f"Sync #{log.pk} failed; stored prices were left unchanged."
+            )

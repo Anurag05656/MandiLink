@@ -1,7 +1,7 @@
 """Management command: python manage.py seed_demo_history --days 45 [--clear]."""
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext as _
 
 from apps.prices.services.demo import clear_demo_history, seed_demo_history
 

@@ -293,13 +293,17 @@ Postgres:
    `SECURE_HSTS_SECONDS`, `LOG_LEVEL`, `HEALTH_MAX_SYNC_AGE_HOURS` and the SMTP
    variables from `.env.example`. No price API key is needed.
 4. Add these GitHub repository secrets: `DATABASE_URL` (the same Neon pooled
-   string), `SECRET_KEY`, `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`. Remove old
-   `DATA_GOV_API_KEY`, `DATA_GOV_RESOURCE_ID`, `RENDER_URL`, `SYNC_TOKEN` and any
-   self-hosted runner.
+   string) and `SECRET_KEY`. `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` are
+   optional there because scheduled commands serve no HTTP; they fall back to
+   `mandilink-ejti.onrender.com` when unset. Remove old `DATA_GOV_API_KEY`,
+   `DATA_GOV_RESOURCE_ID`, `RENDER_URL`, `SYNC_TOKEN` and any self-hosted runner.
 5. [`scheduled-jobs.yml`](.github/workflows/scheduled-jobs.yml) runs
    `sync_prices --limit 1000` at 13:15 and 01:15 IST and `expire_listings` at
-   02:30 IST on `ubuntu-latest`. Trigger it once from **Actions → Scheduled jobs
-   → Run workflow**, then check `https://<your-host>/healthz`.
+   02:30 IST on `ubuntu-latest`. It fails with a named error if a required
+   secret is missing, checks that the schema is migrated, and prints the
+   health-check JSON afterwards so the log shows data freshness. Trigger it once
+   from **Actions → Scheduled jobs → Run workflow**, then check
+   `https://<your-host>/healthz`.
 
 See [`docs/scheduling.md`](docs/scheduling.md) for every value and verification
 steps.

@@ -8,6 +8,7 @@ from io import StringIO
 import httpx
 import pytest
 from django.core.management import call_command
+from django.core.management.base import CommandError
 
 from apps.prices.management.commands import sync_prices as command_module
 from apps.prices.models import Commodity, Market, PriceRecord, SyncLog
@@ -327,3 +328,30 @@ def test_command_delegates_to_run_sync(monkeypatch):
         "dry_run": True,
     }
     assert "success" in output.getvalue()
+
+
+def test_command_fails_when_sync_fails(monkeypatch):
+    class FailedLog:
+        pk = 8
+        status = "failed"
+        rows_fetched = 0
+        rows_created = 0
+        rows_updated = 0
+        rows_skipped = 0
+        error = "DharunAPIError: mirror unavailable"
+
+    monkeypatch.setattr(command_module, "run_sync", lambda **kwargs: FailedLog())
+
+    with pytest.raises(CommandError, match="Sync #8 failed"):
+        call_command("sync_prices", stdout=StringIO(), stderr=StringIO())
+
+
+def test_command_help_renders():
+    # argparse rejects lazy translation proxies in ``help=``, so the parser must
+    # build its help text from real strings.
+    help_text = (
+        command_module.Command().create_parser("manage.py", "sync_prices").format_help()
+    )
+
+    assert "--limit" in help_text
+    assert "--dry-run" in help_text

@@ -1,6 +1,6 @@
 """Management command: python manage.py import_msp path/to/file.csv."""
 from django.core.management.base import BaseCommand, CommandError
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext as _
 
 from apps.prices.services.msp import import_msp_csv
 
