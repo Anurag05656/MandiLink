@@ -33,7 +33,9 @@ jobs:
   sync-prices:
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '45 7,19 * * *'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # ~170 commodity requests plus ~18k row upserts on a remote free Postgres;
+    # a full first sync of a new day needs about 10 minutes, so leave slack.
+    timeout-minutes: 45
     env:
       HEALTH_MAX_SYNC_AGE_HOURS: "30"
     steps:

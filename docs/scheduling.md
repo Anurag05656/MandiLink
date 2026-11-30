@@ -79,9 +79,15 @@ is keyless. Also remove any old self-hosted runner from **Settings → Actions �
 Runners** once the GitHub-hosted workflow is green.
 
 The workflow sets `PGSSLMODE=require` for Neon and `HEALTH_MAX_SYNC_AGE_HOURS=30`.
-GitHub Actions free minutes are sufficient. A full sync makes about 168 small
-requests and normally finishes in a few minutes. The workflow can also be run
-manually from **Actions → Scheduled jobs → Run workflow**.
+GitHub Actions free minutes are sufficient, and public repositories get
+unlimited minutes. A full sync makes about 168 commodity requests and writes
+~18,000 rows; give the job a 45-minute timeout because a free Neon instance
+writes slowly over the network. The workflow can also be run manually from
+**Actions → Scheduled jobs → Run workflow**.
+
+A run that is killed before it finishes (CI timeout, cancelled job) leaves a
+`SyncLog` row in `running`. The next sync marks any run older than two hours as
+failed, so no run stays `running` forever.
 
 ## Render Blueprint
 

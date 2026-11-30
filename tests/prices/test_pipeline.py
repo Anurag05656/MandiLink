@@ -1,7 +1,7 @@
 """Phase 1 pipeline tests: normaliser, API client, sync service and command."""
 
 import logging
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from io import StringIO
 
@@ -9,6 +9,7 @@ import httpx
 import pytest
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.utils import timezone
 
 from apps.prices.management.commands import sync_prices as command_module
 from apps.prices.models import Commodity, Market, PriceRecord, SyncLog
@@ -291,6 +292,25 @@ def test_run_sync_records_errors_without_raising(db):
     assert "very-secret-key" not in log.error
     assert log.finished_at is not None
     assert PriceRecord.objects.count() == 0
+
+
+def test_run_sync_closes_abandoned_runs(db):
+    abandoned = SyncLog.objects.create(
+        status="running", started_at=timezone.now() - timedelta(hours=3)
+    )
+    in_progress = SyncLog.objects.create(
+        status="running", started_at=timezone.now()
+    )
+
+    log = run_sync(client=FakePriceClient([RAW_ROW]))
+
+    abandoned.refresh_from_db()
+    in_progress.refresh_from_db()
+    assert abandoned.status == "failed"
+    assert "Interrupted" in abandoned.error
+    assert abandoned.finished_at is not None
+    assert in_progress.status == "running"
+    assert log.status == "success"
 
 
 def test_command_delegates_to_run_sync(monkeypatch):
